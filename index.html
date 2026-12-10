@@ -3,27 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduGest Pro — Gestion Scolaire & Mobile Money (Afrique de l'Ouest)</title>
+  <title>EduGest Pro — Plateforme Scolaire SaaS (Afrique de l'Ouest)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
-    .fade-in { animation: fadeIn 0.25s ease-in-out; }
+    .fade-in { animation: fadeIn 0.22s ease-in-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @media print { .no-print { display: none !important; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- =====================================================================
-       CONFIGURATION PLATEFORME EDUGEST PRO (PRÊTE POUR PRODUCTION)
+       CONFIGURATION CENTRALE EDUGEST PRO
        ===================================================================== -->
   <script>
     const CONFIG = {
+      APP_NAME: "EduGest Pro",
       SUPABASE_URL: "https://xzfrbxtfwgqztfqnmfuj.supabase.co",
       SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6ZnJieHRmd2dxenRmcW5tZnVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTUxMjQsImV4cCI6MjA5MTI5MTEyNH0.1e2y3z4A5b6C7d8E9f0G1h2I3j4K5l6M7n8O9p0Q1r2",
+      WEBHOOK_URL: "https://xzfrbxtfwgqztfqnmfuj.supabase.co/functions/v1/fedapay-webhook",
+      RETURN_URL: "https://edugest-pro-seven.vercel.app",
       CREATOR_PIN: "202605",
-      CREATOR_EMAIL: "olivierdogo05@gmail.com",
+      CREATOR_EMAIL: "acmoliesso05@gmail.com",
+      SUPPORT_EMAIL: "acmoliesso05@gmail.com",
+      SUPPORT_WHATSAPP_DISPLAY: "+228 91705592",
+      SUPPORT_WHATSAPP_WA: "22891705592",
       FEDAPAY_LINKS: {
         basique_mensuel: "https://me.fedapay.com/edugest-basique-mois",
         basique_annuel: "https://me.fedapay.com/edugest-basique-an",
@@ -52,6 +59,12 @@
       { code: "MR", name: "Mauritanie", dial: "+222", currency: "MRU / FCFA" }
     ];
 
+    const SCHOOL_LEVELS = [
+      "Maternelle / Garderie", "CP1", "CP2", "CE1", "CE2", "CM1", "CM2",
+      "6ème", "5ème", "4ème", "3ème",
+      "2nde A", "2nde D", "1ère A", "1ère D", "Terminale A", "Terminale D"
+    ];
+
     const SUBSCRIPTION_PLANS = [
       {
         id: "basique",
@@ -64,7 +77,7 @@
           "Jusqu'à 350 élèves & classes illimitées",
           "Registre complet des élèves & présences quotidiennes",
           "Saisie des notes, annonces & espace parent",
-          "Exportation des listes en CSV"
+          "Exportation des listes & reçus"
         ]
       },
       {
@@ -72,7 +85,7 @@
         name: "Pro",
         badge: "Le plus choisi",
         popular: true,
-        desc: "Jusqu'à 1 200 élèves et classes illimitées : tout Basique + suivi d'écolage Mobile Money, reçus automatiques et bulletins.",
+        desc: "Jusqu'à 1 200 élèves et classes illimitées : tout Basique + suivi d'écolage Mobile Money, reçus, bulletins et permissions.",
         monthlyPrice: 30000,
         annualPrice: 300000,
         features: [
@@ -99,8 +112,10 @@
     ];
   </script>
 
-  <!-- BARRE DE NAVIGATION SUPÉRIEURE -->
-  <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
+  <!-- =====================================================================
+       EN-TÊTE SÉCURISÉ
+       ===================================================================== -->
+  <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md no-print">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center font-extrabold text-slate-950 text-lg">
@@ -113,192 +128,269 @@
               Afrique de l'Ouest
             </span>
           </div>
-          <p id="header-school-subtitle" class="text-xs text-slate-400">
-            Aucun établissement configuré — Espace neutre
+          <p id="header-session-status" class="text-xs text-slate-400">
+            Session non connectée — Authentification requise
           </p>
         </div>
       </div>
 
-      <!-- MENU PUBLIC (ESPACE PROPRIÉTAIRE STRICTEMENT MASQUÉ) -->
       <nav class="flex flex-wrap items-center gap-1.5 bg-slate-800 p-1 rounded-xl text-xs font-medium">
-        <button onclick="switchRole('accueil')" id="nav-accueil" class="px-3 py-1.5 rounded-lg transition bg-emerald-500 text-slate-950 font-semibold">
-          Accueil & Établissement
+        <button onclick="navigateTo('auth')" id="nav-auth" class="px-3 py-1.5 rounded-lg transition bg-emerald-500 text-slate-950 font-semibold">
+          Connexion / Inscription
         </button>
-        <button onclick="switchRole('direction')" id="nav-direction" class="px-3 py-1.5 rounded-lg transition text-slate-300 hover:text-white">
-          Direction
+        <button onclick="navigateTo('ecole')" id="nav-ecole" class="hidden px-3 py-1.5 rounded-lg transition text-slate-300 hover:text-white">
+          Tableau École
         </button>
-        <button onclick="switchRole('enseignant')" id="nav-enseignant" class="px-3 py-1.5 rounded-lg transition text-slate-300 hover:text-white">
-          Enseignant
+        <button onclick="navigateTo('enseignant')" id="nav-enseignant" class="hidden px-3 py-1.5 rounded-lg transition text-slate-300 hover:text-white">
+          Espace Enseignant
         </button>
-        <button onclick="switchRole('parent')" id="nav-parent" class="px-3 py-1.5 rounded-lg transition text-slate-300 hover:text-white">
-          Parent / Élève
+        <button onclick="navigateTo('parent')" id="nav-parent" class="hidden px-3 py-1.5 rounded-lg transition text-slate-300 hover:text-white">
+          Espace Parent
         </button>
-        <button onclick="switchRole('abonnements')" id="nav-abonnements" class="px-3 py-1.5 rounded-lg transition text-amber-300 hover:text-amber-200">
+        <button onclick="navigateTo('abonnements')" id="nav-abonnements" class="px-3 py-1.5 rounded-lg transition text-amber-300 hover:text-amber-200">
           Abonnements
         </button>
-        <button onclick="switchRole('createur')" id="nav-createur" class="hidden px-3 py-1.5 rounded-lg transition bg-purple-600 text-white font-semibold">
-          Espace Propriétaire
+        <button onclick="openSupportModal()" class="px-3 py-1.5 rounded-lg transition text-sky-300 hover:text-sky-200">
+          Support
+        </button>
+        <button onclick="navigateTo('proprietaire')" id="nav-proprietaire" class="hidden px-3 py-1.5 rounded-lg transition bg-purple-600 text-white font-semibold">
+          Dashboard Propriétaire
+        </button>
+        <button onclick="logoutSession()" id="nav-logout" class="hidden px-3 py-1.5 rounded-lg transition bg-rose-600/80 hover:bg-rose-600 text-white font-semibold">
+          Déconnexion
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- CONTENU PRINCIPAL -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+  <!-- =====================================================================
+       CONTENU PRINCIPAL
+       ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
 
-    <!-- ===================================================================
-         VUE 1 : ACCUEIL & CONFIGURATION NEUTRE DE L'ÉTABLISSEMENT
-         =================================================================== -->
-    <section id="view-accueil" class="fade-in space-y-6">
+    <!-- VUE 1 : CONNEXION & INSCRIPTION (E-MAIL OU TÉLÉPHONE, ÉCOLE & PARENT) -->
+    <section id="view-auth" class="fade-in space-y-6">
       <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white rounded-2xl p-6 md:p-8 shadow-lg">
-        <div class="max-w-3xl space-y-3">
+        <div class="max-w-3xl space-y-2">
           <span class="inline-block text-xs uppercase tracking-wider font-semibold text-emerald-400">
-            Plateforme SaaS de Gestion Scolaire • Zone CEDEAO / UEMOA
+            Accès Sécurisé Multi-Établissements • E-mail ou Numéro de Téléphone
           </span>
           <h2 class="text-2xl md:text-3xl font-extrabold leading-tight">
-            Configurez votre établissement et gérez élèves, notes et paiements Mobile Money.
+            Connectez-vous ou inscrivez votre établissement / compte parent.
           </h2>
-          <p class="text-slate-300 text-sm md:text-base">
-            Chaque établissement dispose de son propre espace vierge et isolé. Renseignez les informations de votre école ci-dessous pour démarrer immédiatement.
+          <p class="text-slate-300 text-sm">
+            Chaque école dispose d'un espace isolé et vierge à l'inscription. Les parents accèdent uniquement au dossier de leur(s) enfant(s) rattaché(s).
           </p>
         </div>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Formulaire de paramétrage de l'établissement -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-slate-900">1. Paramétrer mon établissement</h3>
-            <span id="school-status-badge" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-medium">
-              Non configuré
-            </span>
-          </div>
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-slate-900">Se connecter</h3>
           <p class="text-xs text-slate-500">
-            Les données saisies ici sont propres à votre établissement et isolées des autres écoles.
+            Connectez-vous avec votre <strong>adresse e-mail</strong> ou votre <strong>numéro de téléphone</strong> enregistré.
           </p>
 
-          <form onsubmit="saveSchoolSetup(event)" class="space-y-3">
+          <form onsubmit="handleLogin(event)" class="space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Nom de l'établissement *</label>
-              <input type="text" id="setup-school-name" required placeholder="Ex: Complexe Scolaire Les Étoiles"
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Type de compte</label>
+              <select id="login-role" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                <option value="ecole">Direction / École</option>
+                <option value="parent">Parent d'élève</option>
+                <option value="enseignant">Enseignant</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail ou Numéro de téléphone *</label>
+              <input type="text" id="login-identifier" required placeholder="Ex: direction@ecole.tg ou +228 91 00 00 00"
                 class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Pays (Afrique de l'Ouest) *</label>
-                <select id="setup-school-country" onchange="updateCountryDial()"
-                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Ville / Commune *</label>
-                <input type="text" id="setup-school-city" required placeholder="Ex: Lomé, Cotonou, Abidjan..."
-                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-              </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Mot de passe / Code d'accès *</label>
+              <input type="password" id="login-password" required placeholder="••••••••"
+                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail de la direction *</label>
-                <input type="email" id="setup-school-email" required placeholder="direction@monecole.org"
-                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Numéro Mobile Money (Écolage)</label>
-                <input type="text" id="setup-school-momo" placeholder="+228 90 00 00 00"
-                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-              </div>
-            </div>
+            <p id="login-error" class="hidden text-xs text-rose-600 font-medium"></p>
 
-            <div class="pt-2 flex flex-wrap gap-2">
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
-                Enregistrer mon établissement
-              </button>
-              <button type="button" onclick="resetCurrentSchool()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-medium transition">
-                Réinitialiser l'espace vierge
-              </button>
-            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
+              Connexion sécurisée
+            </button>
           </form>
         </div>
 
-        <!-- Résumé neutre & accès rapide -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <h3 class="text-lg font-bold text-slate-900">2. État actuel de votre espace</h3>
-            <div id="neutral-school-card" class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-sm text-slate-600">
-              Aucun établissement enregistré sur cet appareil. Remplissez le formulaire à gauche pour créer votre tableau de bord vierge.
-            </div>
-
-            <div class="grid grid-cols-3 gap-3 text-center">
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div id="stat-classes" class="text-2xl font-extrabold text-slate-900">0</div>
-                <div class="text-xs text-slate-500">Classes</div>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div id="stat-students" class="text-2xl font-extrabold text-slate-900">0</div>
-                <div class="text-xs text-slate-500">Élèves</div>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div id="stat-payments" class="text-2xl font-extrabold text-emerald-600">0</div>
-                <div class="text-xs text-slate-500">Paiements</div>
-              </div>
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-slate-900">Créer un compte</h3>
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+              <button type="button" id="reg-tab-ecole" onclick="switchRegisterTab('ecole')"
+                class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white">
+                Inscription Établissement
+              </button>
+              <button type="button" id="reg-tab-parent" onclick="switchRegisterTab('parent')"
+                class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">
+                Inscription Parent
+              </button>
             </div>
           </div>
 
-          <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-2">
-            <button onclick="switchRole('direction')" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
-              Ouvrir le tableau de bord Direction →
+          <form id="form-register-ecole" onsubmit="handleRegisterSchool(event)" class="space-y-3">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nom de l'établissement *</label>
+                <input type="text" id="reg-school-name" required placeholder="Ex: Groupe Scolaire Lumière"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Pays (Afrique de l'Ouest) *</label>
+                <select id="reg-school-country" onchange="syncCountryPhone('reg-school-country', 'reg-school-phone')"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Ville / Localité *</label>
+                <input type="text" id="reg-school-city" required placeholder="Ex: Lomé"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Numéro de téléphone / Mobile Money *</label>
+                <input type="tel" id="reg-school-phone" required placeholder="+228 90 00 00 00"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Adresse e-mail officielle *</label>
+                <input type="email" id="reg-school-email" required placeholder="contact@etablissement.org"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Mot de passe *</label>
+                <input type="password" id="reg-school-password" required minlength="6" placeholder="Minimum 6 caractères"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+              Créer l'espace vierge de mon établissement
             </button>
-            <button onclick="switchRole('abonnements')" class="px-4 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-semibold hover:bg-amber-200">
-              Voir les offres d'abonnement
+          </form>
+
+          <form id="form-register-parent" onsubmit="handleRegisterParent(event)" class="hidden space-y-3">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nom complet du parent *</label>
+                <input type="text" id="reg-parent-name" required placeholder="Ex: Kodjo Mensah"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Numéro de téléphone *</label>
+                <input type="tel" id="reg-parent-phone" required placeholder="+228 91 00 00 00"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Adresse e-mail *</label>
+                <input type="email" id="reg-parent-email" required placeholder="parent@exemple.com"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Matricule de l'élève (si connu)</label>
+                <input type="text" id="reg-parent-matricule" placeholder="Ex: ELV-001"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Mot de passe *</label>
+              <input type="password" id="reg-parent-password" required minlength="6" placeholder="Minimum 6 caractères"
+                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
+              Créer mon compte Parent
             </button>
-          </div>
+          </form>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         VUE 2 : DIRECTION (TABLEAU DE BORD NEUTRE PAR ÉCOLE)
-         =================================================================== -->
-    <section id="view-direction" class="hidden fade-in space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+    <!-- VUE 2 : TABLEAU DE BORD ÉCOLE (ISOLÉ & VIERGE AU DÉPART) -->
+    <section id="view-ecole" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 class="text-xl font-extrabold text-slate-900" id="dir-school-title">Tableau de bord Direction</h2>
-          <p class="text-xs text-slate-500">Gérez uniquement les classes, élèves et frais de votre propre établissement.</p>
+          <span class="text-xs font-semibold uppercase text-emerald-600">Espace Établissement Isolé</span>
+          <h2 id="ecole-dash-title" class="text-xl font-extrabold text-slate-900">Établissement</h2>
+          <p id="ecole-dash-meta" class="text-xs text-slate-500"></p>
         </div>
-        <span id="dir-plan-badge" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-200 text-slate-800">
-          Formule : Essai / Non souscrit
-        </span>
+        <div class="flex items-center gap-2">
+          <span id="ecole-plan-badge" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-100 text-amber-900">
+            Plan : En attente d'abonnement
+          </span>
+          <button onclick="navigateTo('abonnements')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">
+            Choisir / Gérer mon plan
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200">
+          <div class="text-xs text-slate-500">Classes créées</div>
+          <div id="kpi-classes" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200">
+          <div class="text-xs text-slate-500">Élèves inscrits</div>
+          <div id="kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200">
+          <div class="text-xs text-slate-500">Écolages réglés</div>
+          <div id="kpi-paid" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200">
+          <div class="text-xs text-slate-500">Recettes enregistrées</div>
+          <div id="kpi-revenue" class="text-xl font-extrabold text-slate-900 mt-1">0 FCFA</div>
+        </div>
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <h3 class="font-bold text-sm text-slate-900">Ajouter une classe</h3>
-          <form onsubmit="addClass(event)" class="flex flex-wrap sm:flex-nowrap gap-2">
-            <input type="text" id="new-class-name" required placeholder="Ex: 6ème A, CM2, Terminale D..."
-              class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-            <input type="number" id="new-class-tuition" required placeholder="Écolage (FCFA)"
-              class="w-36 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-            <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
-              Ajouter
-            </button>
+          <h3 class="font-bold text-sm text-slate-900">Créer une classe (Niveaux Afrique de l'Ouest)</h3>
+          <form onsubmit="handleAddClass(event)" class="space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="class-level" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+              <input type="text" id="class-label" required placeholder="Intitulé (Ex: 6ème A, CM2)"
+                class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div class="flex gap-2">
+              <input type="number" id="class-fee" required min="0" placeholder="Montant écolage (FCFA)"
+                class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+                Ajouter classe
+              </button>
+            </div>
           </form>
-          <div id="classes-list" class="pt-2 space-y-1.5 text-xs text-slate-600">
-            <p class="italic text-slate-400">Aucune classe enregistrée pour le moment.</p>
-          </div>
+          <div id="ecole-classes-list" class="pt-2 space-y-1.5 text-xs"></div>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <h3 class="font-bold text-sm text-slate-900">Inscrire un élève</h3>
-          <form onsubmit="addStudent(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input type="text" id="new-student-name" required placeholder="Nom & Prénoms"
-              class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-            <select id="new-student-class" required class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="">-- Classe --</option>
-            </select>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
-              Inscrire l'élève
+          <h3 class="font-bold text-sm text-slate-900">Inscrire un nouvel élève</h3>
+          <form onsubmit="handleAddStudent(event)" class="space-y-2.5">
+            <input type="text" id="student-fullname" required placeholder="Nom & Prénoms de l'élève"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="student-class" required class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+              <input type="tel" id="student-parent-phone" placeholder="Tél. parent (+228...)"
+                class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+              Inscrire l'élève & Générer matricule
             </button>
           </form>
         </div>
@@ -306,8 +398,8 @@
 
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 class="font-bold text-sm text-slate-900">Liste des élèves de l'établissement</h3>
-          <span id="students-count-label" class="text-xs text-slate-500">0 élève(s)</span>
+          <h3 class="font-bold text-sm text-slate-900">Registre des élèves de l'établissement</h3>
+          <span id="ecole-students-count" class="text-xs text-slate-500">0 élève</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm">
@@ -316,319 +408,602 @@
                 <th class="px-5 py-3">Matricule</th>
                 <th class="px-5 py-3">Élève</th>
                 <th class="px-5 py-3">Classe</th>
-                <th class="px-5 py-3">Statut Écolage</th>
+                <th class="px-5 py-3">Contact Parent</th>
+                <th class="px-5 py-3">Écolage</th>
                 <th class="px-5 py-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody id="students-table-body" class="divide-y divide-slate-100">
-              <tr>
-                <td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">
-                  Aucun élève enregistré. Utilisez le formulaire ci-dessus pour inscrire vos premiers élèves.
-                </td>
-              </tr>
-            </tbody>
+            <tbody id="ecole-students-tbody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         VUE 3 : ENSEIGNANT
-         =================================================================== -->
+    <!-- VUE 3 : ESPACE ENSEIGNANT -->
     <section id="view-enseignant" class="hidden fade-in space-y-4">
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-        <h2 class="text-lg font-bold text-slate-900">Espace Enseignant</h2>
-        <p class="text-sm text-slate-600">
-          Saisie des présences et des notes pour les classes de votre établissement.
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <h2 class="text-lg font-bold text-slate-900">Espace Enseignant — Présences & Notes</h2>
+        <p class="text-xs text-slate-500">
+          Marquez la présence du jour ou attribuez une note (sur 20) aux élèves inscrits dans l'établissement.
         </p>
-        <div id="teacher-empty-notice" class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-xs text-slate-500">
-          Aucune classe ou élève disponible pour le moment. La direction doit d'abord créer les classes et inscrire les élèves.
-        </div>
+        <div id="teacher-students-list" class="space-y-2 text-sm"></div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         VUE 4 : PARENT / ÉLÈVE
-         =================================================================== -->
+    <!-- VUE 4 : ESPACE PARENT -->
     <section id="view-parent" class="hidden fade-in space-y-4">
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h2 class="text-lg font-bold text-slate-900">Espace Parent & Suivi Scolaire</h2>
-        <p class="text-sm text-slate-600">
-          Recherchez le matricule communiqué par votre établissement pour consulter la situation de votre enfant.
+        <h2 class="text-lg font-bold text-slate-900">Espace Parent — Suivi Scolaire</h2>
+        <p class="text-xs text-slate-500">
+          Consultez les informations scolaires, présences, notes et statut d'écolage via le matricule de l'élève.
         </p>
         <div class="flex flex-wrap gap-2 max-w-md">
-          <input type="text" id="parent-search-matricule" placeholder="Ex: ELV-001"
+          <input type="text" id="parent-lookup-input" placeholder="Matricule élève (Ex: ELV-001)"
             class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <button onclick="searchStudentForParent()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">
-            Consulter
+          <button onclick="lookupStudentRecord()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">
+            Rechercher
           </button>
         </div>
-        <div id="parent-search-result" class="text-sm text-slate-500"></div>
+        <div id="parent-lookup-output" class="text-sm"></div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         VUE 5 : ABONNEMENTS ÉCOLES (BASIQUE, PRO, SUPER PRO — FEDAPAY)
-         =================================================================== -->
+    <!-- VUE 5 : ABONNEMENTS ÉCOLES (FEDAPAY) -->
     <section id="view-abonnements" class="hidden fade-in space-y-6">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">
           Tarifs Afrique de l'Ouest (FCFA / XOF)
         </span>
         <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">
-          Choisissez l'abonnement adapté à votre établissement
+          Offres d'abonnement EduGest Pro
         </h2>
         <p class="text-sm text-slate-600">
-          Paiement sécurisé via <strong>FedaPay</strong> (Mobile Money Togo, Bénin, Côte d'Ivoire, Sénégal, Burkina Faso & cartes bancaires). Économisez 2 mois avec la formule annuelle.
+          Paiement sécurisé via <strong>FedaPay</strong>. L'activation est automatisée via le webhook Supabase après validation de la transaction.
         </p>
 
-        <!-- Sélecteur Mensuel / Annuel -->
         <div class="pt-3 inline-flex items-center bg-slate-200 p-1 rounded-xl">
-          <button id="billing-monthly-btn" onclick="setBillingCycle('mensuel')"
-            class="px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">
-            Facturation Mensuelle
+          <button id="btn-cycle-mensuel" onclick="setBillingCycle('mensuel')"
+            class="px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm">
+            Mensuel
           </button>
-          <button id="billing-annual-btn" onclick="setBillingCycle('annuel')"
-            class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">
-            Facturation Annuelle (2 mois offerts)
+          <button id="btn-cycle-annuel" onclick="setBillingCycle('annuel')"
+            class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600">
+            Annuel (2 mois offerts)
           </button>
         </div>
       </div>
 
-      <!-- Cartes des 3 formules -->
-      <div id="plans-grid" class="grid md:grid-cols-3 gap-6"></div>
+      <div id="plans-container" class="grid md:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- ===================================================================
-         VUE 6 : ESPACE PROPRIÉTAIRE / CRÉATEUR (STRICTEMENT VERROUILLÉ)
-         =================================================================== -->
-    <section id="view-createur" class="hidden fade-in space-y-6">
+    <!-- VUE 6 : TABLEAU DE BORD PROPRIÉTAIRE (STRICTEMENT VERROUILLÉ) -->
+    <section id="view-proprietaire" class="hidden fade-in space-y-6">
       <div class="bg-purple-950 text-white rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="text-xs uppercase tracking-wider text-purple-300 font-semibold">Mode Propriétaire Vérifié</span>
-          <h2 class="text-xl font-extrabold">Espace Propriétaire — EduGest Pro</h2>
-          <p class="text-xs text-purple-200">Cet écran est strictement masqué et protégé par PIN pour tous les autres utilisateurs.</p>
+          <span class="text-xs uppercase tracking-wider text-purple-300 font-semibold">Administration Globale • Accès Propriétaire</span>
+          <h2 class="text-xl font-extrabold">Tableau de bord Propriétaire — EduGest Pro</h2>
+          <p class="text-xs text-purple-200">Supervision des établissements inscrits, comptes parents, liens FedaPay et webhook.</p>
         </div>
-        <button onclick="logoutCreator()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
-          Verrouiller & Quitter
+        <button onclick="lockOwnerDashboard()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
+          Verrouiller l'espace Propriétaire
         </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200">
+          <div class="text-xs text-slate-500">Établissements enregistrés</div>
+          <div id="owner-kpi-schools" class="text-2xl font-extrabold text-purple-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200">
+          <div class="text-xs text-slate-500">Comptes parents enregistrés</div>
+          <div id="owner-kpi-parents" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200">
+          <div class="text-xs text-slate-500">Contact Support Officiel</div>
+          <div class="text-xs font-bold text-emerald-700 mt-2">+228 91705592 • acmoliesso05@gmail.com</div>
+        </div>
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <h3 class="font-bold text-sm text-slate-900">Webhook FedaPay (Supabase Edge Function)</h3>
-          <p class="text-xs text-slate-600">
-            URL active pour la validation automatique des abonnements :
-          </p>
-          <code class="block p-3 rounded-xl bg-slate-100 text-xs text-slate-800 break-all">
-            https://xzfrbxtfwgqztfqnmfuj.supabase.co/functions/v1/fedapay-webhook
-          </code>
+          <h3 class="font-bold text-sm text-slate-900">Liste des établissements inscrits</h3>
+          <div id="owner-schools-list" class="space-y-2 text-xs text-slate-700"></div>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <h3 class="font-bold text-sm text-slate-900">Liens de paiement FedaPay actifs</h3>
-          <ul id="creator-links-status" class="text-xs space-y-1.5 text-slate-700"></ul>
+          <h3 class="font-bold text-sm text-slate-900">Webhook & Liens FedaPay actifs</h3>
+          <code class="block p-2.5 rounded-xl bg-slate-100 text-[11px] text-slate-800 break-all">
+            https://xzfrbxtfwgqztfqnmfuj.supabase.co/functions/v1/fedapay-webhook
+          </code>
+          <ul id="owner-fedapay-links" class="space-y-1 text-xs text-slate-700"></ul>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- MODALE D'AUTHENTIFICATION PROPRIÉTAIRE -->
-  <div id="creator-auth-modal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <!-- =====================================================================
+       MODALE PIN PROPRIÉTAIRE (STRICTEMENT PROTÉGÉE)
+       ===================================================================== -->
+  <div id="owner-pin-modal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base text-slate-900">Accès Propriétaire</h3>
-        <button onclick="closeCreatorModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">&times;</button>
+        <button onclick="closeOwnerModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
       </div>
       <p class="text-xs text-slate-500">
-        Zone réservée au créateur d'EduGest Pro. Saisissez votre code PIN propriétaire pour déverrouiller l'interface.
+        Cet espace est réservé au propriétaire d'EduGest Pro. Entrez votre code PIN pour ouvrir le tableau de bord propriétaire.
       </p>
-      <form onsubmit="verifyCreatorPin(event)" class="space-y-3">
-        <input type="password" id="creator-pin-input" required placeholder="Code PIN Propriétaire"
+      <form onsubmit="verifyOwnerPin(event)" class="space-y-3">
+        <input type="password" id="owner-pin-input" required placeholder="Code PIN Propriétaire"
           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-600 focus:outline-none" />
-        <p id="creator-pin-error" class="hidden text-xs text-red-600 font-medium">Code PIN incorrect.</p>
+        <p id="owner-pin-error" class="hidden text-xs text-rose-600 font-medium">Code PIN incorrect.</p>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-sm font-semibold">
-          Déverrouiller
+          Déverrouiller le Dashboard Propriétaire
         </button>
       </form>
     </div>
   </div>
 
-  <!-- PIED DE PAGE -->
-  <footer class="bg-white border-t border-slate-200 mt-12">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-      <span>© 2026 EduGest Pro — Solution de gestion scolaire pour l'Afrique de l'Ouest.</span>
-      <button onclick="openCreatorModal()" class="text-slate-400 hover:text-slate-700 transition">
-        Accès Propriétaire
+  <!-- =====================================================================
+       MODALE SUPPORT (WHATSAPP +228 91705592 & E-MAIL acmoliesso05@gmail.com)
+       ===================================================================== -->
+  <div id="support-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base text-slate-900">Assistance & Support EduGest Pro</h3>
+        <button onclick="closeSupportModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600">
+        Besoin d'aide pour configurer votre établissement, vos classes ou votre abonnement ? Contactez directement notre équipe support :
+      </p>
+
+      <div class="space-y-2.5">
+        <a href="https://wa.me/22891705592?text=Bonjour%20Support%20EduGest%20Pro%2C%20j%27ai%20besoin%20d%27aide."
+          target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between p-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+          <span>WhatsApp Direct (+228 91705592)</span>
+          <span>Ouvrir →</span>
+        </a>
+
+        <a href="mailto:acmoliesso05@gmail.com?subject=Support%20EduGest%20Pro"
+          class="flex items-center justify-between p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
+          <span>E-mail : acmoliesso05@gmail.com</span>
+          <span>Écrire →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       AGENT IA INTÉGRÉ DANS TOUTE L'APPLICATION
+       ===================================================================== -->
+  <div class="fixed bottom-5 right-5 z-40 no-print">
+    <button onclick="toggleAiChat()"
+      class="px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xl flex items-center gap-2 transition">
+      <span>Assistant IA</span>
+    </button>
+  </div>
+
+  <div id="ai-chat-panel" class="hidden fixed bottom-20 right-5 z-50 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden no-print">
+    <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+      <div>
+        <div class="text-xs font-bold text-emerald-400">Agent IA EduGest Pro</div>
+        <div class="text-[11px] text-slate-300">Répond à vos questions sur l'application</div>
+      </div>
+      <button onclick="toggleAiChat()" class="text-slate-400 hover:text-white text-lg font-bold">&times;</button>
+    </div>
+
+    <div id="ai-messages" class="p-3.5 h-64 overflow-y-auto space-y-2.5 text-xs bg-slate-50">
+      <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700">
+        Bonjour ! Je suis l'Agent IA d'EduGest Pro. Posez-moi une question sur l'inscription d'une école, le suivi des élèves/parents, les tarifs FedaPay ou le support.
+      </div>
+    </div>
+
+    <form onsubmit="sendAiQuestion(event)" class="p-2.5 border-t border-slate-200 bg-white flex gap-2">
+      <input type="text" id="ai-input" required placeholder="Écrivez votre question..."
+        class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+        Envoyer
       </button>
+    </form>
+  </div>
+
+  <!-- =====================================================================
+       PIED DE PAGE
+       ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200 mt-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+      <span>© 2026 EduGest Pro — Support : +228 91705592 • acmoliesso05@gmail.com</span>
+      <div class="flex items-center gap-4">
+        <button onclick="openSupportModal()" class="hover:text-slate-800 transition">Contact & Support</button>
+        <button onclick="openOwnerModal()" class="text-slate-400 hover:text-purple-700 transition">Accès Propriétaire</button>
+      </div>
     </div>
   </footer>
 
-  <!-- LOGIQUE APPLICATIVE -->
+  <!-- =====================================================================
+       LOGIQUE APPLICATIVE COMPLÈTE (AUTH, ISOLATION ÉCOLE, IA, PROPRIÉTAIRE)
+       ===================================================================== -->
   <script>
-    const STORAGE_KEY = "edugest_pro_tenant_v2";
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
-      school: null,
-      classes: [],
-      students: [],
-      paymentsCount: 0,
-      plan: null
+    const DB_KEY = "edugest_pro_platform_v3";
+    const SESSION_KEY = "edugest_pro_session_v3";
+
+    const defaultDb = {
+      schools: [],
+      parents: []
+    };
+
+    let db = JSON.parse(localStorage.getItem(DB_KEY) || "null") || structuredClone(defaultDb);
+    let session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null") || {
+      role: null,
+      schoolId: null,
+      parentEmail: null,
+      ownerUnlocked: false
     };
 
     let billingCycle = "mensuel";
-    let isCreatorAuthenticated = sessionStorage.getItem("edugest_creator_auth") === "true";
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function persistDb() {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
       renderAll();
     }
 
-    function initCountries() {
-      const select = document.getElementById("setup-school-country");
-      select.innerHTML = WEST_AFRICA_COUNTRIES.map(c =>
-        `<option value="${c.code}">${c.name} (${c.dial})</option>`
-      ).join("");
-      if (state.school?.country) {
-        select.value = state.school.country;
-      }
+    function persistSession() {
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      renderAll();
     }
 
-    function updateCountryDial() {
-      const code = document.getElementById("setup-school-country").value;
-      const country = WEST_AFRICA_COUNTRIES.find(c => c.code === code);
-      const momoInput = document.getElementById("setup-school-momo");
-      if (country && !momoInput.value) {
-        momoInput.placeholder = `${country.dial} 90 00 00 00`;
-      }
-    }
-
-    function switchRole(role) {
-      if (role === "createur" && !isCreatorAuthenticated) {
-        openCreatorModal();
-        return;
-      }
-
-      const views = ["accueil", "direction", "enseignant", "parent", "abonnements", "createur"];
-      views.forEach(v => {
-        document.getElementById(`view-${v}`).classList.add("hidden");
-        const navBtn = document.getElementById(`nav-${v}`);
-        if (navBtn && v !== "createur") {
-          navBtn.classList.remove("bg-emerald-500", "text-slate-950", "font-semibold");
-          navBtn.classList.add("text-slate-300");
+    function initSelects() {
+      const countrySelects = ["reg-school-country"];
+      countrySelects.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = WEST_AFRICA_COUNTRIES.map(c =>
+            `<option value="${c.code}">${c.name} (${c.dial})</option>`
+          ).join("");
         }
       });
 
-      document.getElementById(`view-${role}`).classList.remove("hidden");
-      const activeBtn = document.getElementById(`nav-${role}`);
-      if (activeBtn && role !== "createur") {
+      const levelEl = document.getElementById("class-level");
+      if (levelEl) {
+        levelEl.innerHTML = SCHOOL_LEVELS.map(l => `<option value="${l}">${l}</option>`).join("");
+      }
+    }
+
+    function syncCountryPhone(countrySelectId, phoneInputId) {
+      const code = document.getElementById(countrySelectId).value;
+      const country = WEST_AFRICA_COUNTRIES.find(c => c.code === code);
+      const phoneInput = document.getElementById(phoneInputId);
+      if (country && phoneInput && !phoneInput.value) {
+        phoneInput.placeholder = `${country.dial} 90 00 00 00`;
+      }
+    }
+
+    function switchRegisterTab(tab) {
+      const formEcole = document.getElementById("form-register-ecole");
+      const formParent = document.getElementById("form-register-parent");
+      const btnEcole = document.getElementById("reg-tab-ecole");
+      const btnParent = document.getElementById("reg-tab-parent");
+
+      if (tab === "ecole") {
+        formEcole.classList.remove("hidden");
+        formParent.classList.add("hidden");
+        btnEcole.className = "px-3 py-1.5 rounded-lg bg-emerald-600 text-white";
+        btnParent.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900";
+      } else {
+        formParent.classList.remove("hidden");
+        formEcole.classList.add("hidden");
+        btnParent.className = "px-3 py-1.5 rounded-lg bg-slate-900 text-white";
+        btnEcole.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900";
+      }
+    }
+
+    function handleRegisterSchool(e) {
+      e.preventDefault();
+      const name = document.getElementById("reg-school-name").value.trim();
+      const countryCode = document.getElementById("reg-school-country").value;
+      const countryObj = WEST_AFRICA_COUNTRIES.find(c => c.code === countryCode);
+      const city = document.getElementById("reg-school-city").value.trim();
+      const phone = document.getElementById("reg-school-phone").value.trim();
+      const email = document.getElementById("reg-school-email").value.trim().toLowerCase();
+      const password = document.getElementById("reg-school-password").value;
+
+      const newSchool = {
+        id: `SCH-${Date.now()}`,
+        name,
+        country: countryCode,
+        countryName: countryObj ? countryObj.name : countryCode,
+        city,
+        phone,
+        email,
+        password,
+        plan: "Essai / Vierge",
+        classes: [],
+        students: []
+      };
+
+      db.schools.push(newSchool);
+      session = { role: "ecole", schoolId: newSchool.id, parentEmail: null, ownerUnlocked: session.ownerUnlocked };
+      persistDb();
+      persistSession();
+      navigateTo("ecole");
+    }
+
+    function handleRegisterParent(e) {
+      e.preventDefault();
+      const fullName = document.getElementById("reg-parent-name").value.trim();
+      const phone = document.getElementById("reg-parent-phone").value.trim();
+      const email = document.getElementById("reg-parent-email").value.trim().toLowerCase();
+      const matricule = document.getElementById("reg-parent-matricule").value.trim().toUpperCase();
+      const password = document.getElementById("reg-parent-password").value;
+
+      db.parents.push({ fullName, phone, email, matricule, password });
+      session = { role: "parent", schoolId: null, parentEmail: email, ownerUnlocked: session.ownerUnlocked };
+      if (matricule) {
+        document.getElementById("parent-lookup-input").value = matricule;
+      }
+      persistDb();
+      persistSession();
+      navigateTo("parent");
+      if (matricule) lookupStudentRecord();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const role = document.getElementById("login-role").value;
+      const identifier = document.getElementById("login-identifier").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+      const errEl = document.getElementById("login-error");
+
+      if (role === "ecole" || role === "enseignant") {
+        const school = db.schools.find(s =>
+          (s.email.toLowerCase() === identifier || s.phone.replace(/\s+/g, "").toLowerCase() === identifier.replace(/\s+/g, "")) &&
+          s.password === password
+        );
+        if (!school) {
+          errEl.textContent = "Identifiants établissement invalides. Vérifiez l'e-mail/numéro ou créez un compte.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        errEl.classList.add("hidden");
+        session.role = role;
+        session.schoolId = school.id;
+        persistSession();
+        navigateTo(role === "ecole" ? "ecole" : "enseignant");
+        return;
+      }
+
+      if (role === "parent") {
+        const parent = db.parents.find(p =>
+          (p.email.toLowerCase() === identifier || p.phone.replace(/\s+/g, "").toLowerCase() === identifier.replace(/\s+/g, "")) &&
+          p.password === password
+        );
+        if (!parent) {
+          errEl.textContent = "Identifiants parent invalides. Vérifiez votre e-mail/numéro ou inscrivez-vous.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        errEl.classList.add("hidden");
+        session.role = "parent";
+        session.parentEmail = parent.email;
+        if (parent.matricule) {
+          document.getElementById("parent-lookup-input").value = parent.matricule;
+        }
+        persistSession();
+        navigateTo("parent");
+        if (parent.matricule) lookupStudentRecord();
+      }
+    }
+
+    function logoutSession() {
+      session.role = null;
+      session.schoolId = null;
+      session.parentEmail = null;
+      persistSession();
+      navigateTo("auth");
+    }
+
+    function getCurrentSchool() {
+      return db.schools.find(s => s.id === session.schoolId) || null;
+    }
+
+    function handleAddClass(e) {
+      e.preventDefault();
+      const school = getCurrentSchool();
+      if (!school) return;
+      const level = document.getElementById("class-level").value;
+      const label = document.getElementById("class-label").value.trim();
+      const fee = Number(document.getElementById("class-fee").value || 0);
+
+      school.classes.push({
+        id: `CLS-${Date.now()}`,
+        level,
+        label,
+        fee
+      });
+      document.getElementById("class-label").value = "";
+      document.getElementById("class-fee").value = "";
+      persistDb();
+    }
+
+    function handleAddStudent(e) {
+      e.preventDefault();
+      const school = getCurrentSchool();
+      if (!school) return;
+      const fullName = document.getElementById("student-fullname").value.trim();
+      const classId = document.getElementById("student-class").value;
+      const parentPhone = document.getElementById("student-parent-phone").value.trim();
+      const cls = school.classes.find(c => c.id === classId);
+      if (!cls) return;
+
+      const num = String(school.students.length + 1).padStart(3, "0");
+      school.students.push({
+        matricule: `ELV-${num}`,
+        fullName,
+        classId: cls.id,
+        classLabel: cls.label,
+        fee: cls.fee,
+        parentPhone,
+        paid: false,
+        presentToday: true,
+        grade: null
+      });
+
+      document.getElementById("student-fullname").value = "";
+      document.getElementById("student-parent-phone").value = "";
+      persistDb();
+    }
+
+    function togglePaidStatus(matricule) {
+      const school = getCurrentSchool();
+      if (!school) return;
+      const st = school.students.find(s => s.matricule === matricule);
+      if (!st) return;
+      st.paid = !st.paid;
+      persistDb();
+    }
+
+    function togglePresence(schoolId, matricule) {
+      const school = db.schools.find(s => s.id === schoolId);
+      if (!school) return;
+      const st = school.students.find(s => s.matricule === matricule);
+      if (!st) return;
+      st.presentToday = !st.presentToday;
+      persistDb();
+    }
+
+    function saveGrade(schoolId, matricule, val) {
+      const school = db.schools.find(s => s.id === schoolId);
+      if (!school) return;
+      const st = school.students.find(s => s.matricule === matricule);
+      if (!st) return;
+      st.grade = val === "" ? null : Number(val);
+      persistDb();
+    }
+
+    function lookupStudentRecord() {
+      const code = document.getElementById("parent-lookup-input").value.trim().toUpperCase();
+      const out = document.getElementById("parent-lookup-output");
+      let foundSchool = null;
+      let foundStudent = null;
+
+      for (const sch of db.schools) {
+        const st = sch.students.find(s => s.matricule.toUpperCase() === code);
+        if (st) {
+          foundSchool = sch;
+          foundStudent = st;
+          break;
+        }
+      }
+
+      if (!foundStudent) {
+        out.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 text-rose-700 text-xs font-medium">Aucun dossier élève trouvé pour le matricule <strong>${code || "saisi"}</strong>.</div>`;
+        return;
+      }
+
+      out.innerHTML = `
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1.5 text-xs text-slate-800">
+          <div class="font-bold text-sm text-slate-900">${foundStudent.fullName} (${foundStudent.matricule})</div>
+          <div>Établissement : <strong>${foundSchool.name}</strong> (${foundSchool.city}, ${foundSchool.countryName})</div>
+          <div>Classe : <strong>${foundStudent.classLabel}</strong></div>
+          <div>Présence du jour : <strong>${foundStudent.presentToday ? "Présent(e)" : "Absent(e)"}</strong></div>
+          <div>Note enregistrée : <strong>${foundStudent.grade !== null ? `${foundStudent.grade} / 20` : "Non saisie"}</strong></div>
+          <div>Situation écolage : <strong>${foundStudent.paid ? "À jour" : "En attente"}</strong> (${Number(foundStudent.fee).toLocaleString("fr-FR")} FCFA)</div>
+        </div>
+      `;
+    }
+
+    function navigateTo(viewName) {
+      if (viewName === "proprietaire" && !session.ownerUnlocked) {
+        openOwnerModal();
+        return;
+      }
+
+      const allViews = ["auth", "ecole", "enseignant", "parent", "abonnements", "proprietaire"];
+      allViews.forEach(v => {
+        document.getElementById(`view-${v}`).classList.add("hidden");
+        const btn = document.getElementById(`nav-${v}`);
+        if (btn && v !== "proprietaire") {
+          btn.classList.remove("bg-emerald-500", "text-slate-950", "font-semibold");
+          btn.classList.add("text-slate-300");
+        }
+      });
+
+      document.getElementById(`view-${viewName}`).classList.remove("hidden");
+      const activeBtn = document.getElementById(`nav-${viewName}`);
+      if (activeBtn && viewName !== "proprietaire") {
         activeBtn.classList.remove("text-slate-300");
         activeBtn.classList.add("bg-emerald-500", "text-slate-950", "font-semibold");
       }
     }
 
-    function saveSchoolSetup(e) {
-      e.preventDefault();
-      const countryCode = document.getElementById("setup-school-country").value;
-      const countryObj = WEST_AFRICA_COUNTRIES.find(c => c.code === countryCode);
-
-      state.school = {
-        id: state.school?.id || `ECOLE-${Date.now()}`,
-        name: document.getElementById("setup-school-name").value.trim(),
-        country: countryCode,
-        countryName: countryObj ? countryObj.name : countryCode,
-        city: document.getElementById("setup-school-city").value.trim(),
-        email: document.getElementById("setup-school-email").value.trim(),
-        momo: document.getElementById("setup-school-momo").value.trim()
-      };
-      saveState();
-    }
-
-    function resetCurrentSchool() {
-      if (!confirm("Voulez-vous réinitialiser cet espace pour repartir d'un établissement vierge ?")) return;
-      state = { school: null, classes: [], students: [], paymentsCount: 0, plan: null };
-      document.getElementById("setup-school-name").value = "";
-      document.getElementById("setup-school-city").value = "";
-      document.getElementById("setup-school-email").value = "";
-      document.getElementById("setup-school-momo").value = "";
-      saveState();
-    }
-
-    function addClass(e) {
-      e.preventDefault();
-      const name = document.getElementById("new-class-name").value.trim();
-      const tuition = Number(document.getElementById("new-class-tuition").value);
-      if (!name) return;
-      state.classes.push({ id: `CLS-${Date.now()}`, name, tuition });
-      document.getElementById("new-class-name").value = "";
-      document.getElementById("new-class-tuition").value = "";
-      saveState();
-    }
-
-    function addStudent(e) {
-      e.preventDefault();
-      const fullName = document.getElementById("new-student-name").value.trim();
-      const className = document.getElementById("new-student-class").value;
-      if (!fullName || !className) return;
-      const index = String(state.students.length + 1).padStart(3, "0");
-      state.students.push({
-        matricule: `ELV-${index}`,
-        fullName,
-        className,
-        paid: false
-      });
-      document.getElementById("new-student-name").value = "";
-      saveState();
-    }
-
-    function toggleStudentPaid(matricule) {
-      const student = state.students.find(s => s.matricule === matricule);
-      if (!student) return;
-      student.paid = !student.paid;
-      state.paymentsCount = state.students.filter(s => s.paid).length;
-      saveState();
-    }
-
-    function searchStudentForParent() {
-      const code = document.getElementById("parent-search-matricule").value.trim().toUpperCase();
-      const resultDiv = document.getElementById("parent-search-result");
-      const found = state.students.find(s => s.matricule === code);
-      if (!found) {
-        resultDiv.innerHTML = `<div class="p-4 rounded-xl bg-red-50 text-red-700 text-xs">Aucun élève trouvé avec le matricule <strong>${code || "saisi"}</strong> dans cet établissement.</div>`;
+    function openOwnerModal() {
+      if (session.ownerUnlocked) {
+        navigateTo("proprietaire");
         return;
       }
-      resultDiv.innerHTML = `
-        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-slate-800 space-y-1">
-          <div class="font-bold">${found.fullName} (${found.matricule})</div>
-          <div class="text-xs">Classe : <strong>${found.className}</strong></div>
-          <div class="text-xs">Statut écolage : <strong>${found.paid ? "À jour" : "En attente"}</strong></div>
-        </div>
-      `;
+      document.getElementById("owner-pin-error").classList.add("hidden");
+      document.getElementById("owner-pin-input").value = "";
+      document.getElementById("owner-pin-modal").classList.remove("hidden");
+    }
+
+    function closeOwnerModal() {
+      document.getElementById("owner-pin-modal").classList.add("hidden");
+    }
+
+    function verifyOwnerPin(e) {
+      e.preventDefault();
+      const entered = document.getElementById("owner-pin-input").value.trim();
+      if (entered === CONFIG.CREATOR_PIN) {
+        session.ownerUnlocked = true;
+        persistSession();
+        closeOwnerModal();
+        navigateTo("proprietaire");
+      } else {
+        document.getElementById("owner-pin-error").classList.remove("hidden");
+      }
+    }
+
+    function lockOwnerDashboard() {
+      session.ownerUnlocked = false;
+      persistSession();
+      navigateTo("auth");
+    }
+
+    function openSupportModal() {
+      document.getElementById("support-modal").classList.remove("hidden");
+    }
+
+    function closeSupportModal() {
+      document.getElementById("support-modal").classList.add("hidden");
     }
 
     function setBillingCycle(cycle) {
       billingCycle = cycle;
-      const mBtn = document.getElementById("billing-monthly-btn");
-      const aBtn = document.getElementById("billing-annual-btn");
+      const mBtn = document.getElementById("btn-cycle-mensuel");
+      const aBtn = document.getElementById("btn-cycle-annuel");
       if (cycle === "mensuel") {
-        mBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition";
-        aBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition";
+        mBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm";
+        aBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600";
       } else {
-        aBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition";
-        mBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition";
+        aBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm";
+        mBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600";
       }
       renderPlans();
     }
 
     function renderPlans() {
-      const grid = document.getElementById("plans-grid");
-      grid.innerHTML = SUBSCRIPTION_PLANS.map(plan => {
+      const container = document.getElementById("plans-container");
+      container.innerHTML = SUBSCRIPTION_PLANS.map(plan => {
         const price = billingCycle === "mensuel" ? plan.monthlyPrice : plan.annualPrice;
         const unit = billingCycle === "mensuel" ? "/ mois" : "/ an";
-        const borderClass = plan.popular ? "border-2 border-emerald-500 shadow-md" : "border border-slate-200 shadow-sm";
+        const key = `${plan.id}_${billingCycle}`;
+        const url = CONFIG.FEDAPAY_LINKS[key];
+        const cardStyle = plan.popular ? "border-2 border-emerald-500 shadow-md" : "border border-slate-200 shadow-sm";
 
         return `
-          <div class="bg-white rounded-2xl p-6 ${borderClass} flex flex-col justify-between space-y-5">
+          <div class="bg-white rounded-2xl p-6 ${cardStyle} flex flex-col justify-between space-y-5">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="text-lg font-extrabold text-slate-900">${plan.name}</h3>
@@ -645,150 +1020,186 @@
                 ${plan.features.map(f => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>${f}</span></li>`).join("")}
               </ul>
             </div>
-            <button onclick="subscribeWithFedaPay('${plan.id}')"
-              class="w-full py-2.5 rounded-xl ${plan.popular ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-slate-900 hover:bg-slate-800 text-white"} text-xs font-bold transition">
+            <a href="${url}" target="_blank" rel="noopener noreferrer"
+              class="block text-center w-full py-2.5 rounded-xl ${plan.popular ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-slate-900 hover:bg-slate-800 text-white"} text-xs font-bold transition">
               Souscrire (${plan.name} ${billingCycle})
-            </button>
+            </a>
           </div>
         `;
       }).join("");
     }
 
-    function subscribeWithFedaPay(planId) {
-      const key = `${planId}_${billingCycle}`;
-      const paymentUrl = CONFIG.FEDAPAY_LINKS[key];
-      if (paymentUrl && paymentUrl.startsWith("http")) {
-        window.open(paymentUrl, "_blank", "noopener,noreferrer");
+    function toggleAiChat() {
+      document.getElementById("ai-chat-panel").classList.toggle("hidden");
+    }
+
+    function buildAiAnswer(q) {
+      const text = q.toLowerCase();
+      if (text.includes("prix") || text.includes("tarif") || text.includes("abonnement") || text.includes("fedapay")) {
+        return "Nos formules en FCFA sont : Basique (15 000/mois ou 150 000/an, jusqu'à 350 élèves), Pro (30 000/mois ou 300 000/an, jusqu'à 1 200 élèves + Mobile Money) et Super Pro (55 000/mois ou 550 000/an, illimité). Le paiement passe par FedaPay.";
       }
-    }
-
-    function openCreatorModal() {
-      if (isCreatorAuthenticated) {
-        switchRole("createur");
-        return;
+      if (text.includes("inscri") || text.includes("connect") || text.includes("école") || text.includes("parent")) {
+        return "Vous pouvez vous inscrire ou vous connecter avec votre adresse e-mail ou votre numéro de téléphone dans l'onglet 'Connexion / Inscription' (en choisissant Établissement ou Parent). Chaque nouvelle école démarre avec un espace vierge et isolé.";
       }
-      document.getElementById("creator-pin-error").classList.add("hidden");
-      document.getElementById("creator-pin-input").value = "";
-      document.getElementById("creator-auth-modal").classList.remove("hidden");
+      if (text.includes("support") || text.includes("whatsapp") || text.includes("email") || text.includes("problème") || text.includes("aide")) {
+        return "Pour toute assistance, contactez le support EduGest Pro par WhatsApp au +228 91705592 ou par e-mail à acmoliesso05@gmail.com (bouton 'Support' en haut de page).";
+      }
+      return "Je peux vous aider sur l'inscription des écoles et parents, la connexion par e-mail ou téléphone, le suivi des élèves, les formules d'abonnement FedaPay ou le contact support (+228 91705592 / acmoliesso05@gmail.com).";
     }
 
-    function closeCreatorModal() {
-      document.getElementById("creator-auth-modal").classList.add("hidden");
-    }
-
-    function verifyCreatorPin(e) {
+    function sendAiQuestion(e) {
       e.preventDefault();
-      const entered = document.getElementById("creator-pin-input").value.trim();
-      if (entered === CONFIG.CREATOR_PIN) {
-        isCreatorAuthenticated = true;
-        sessionStorage.setItem("edugest_creator_auth", "true");
-        document.getElementById("nav-createur").classList.remove("hidden");
-        closeCreatorModal();
-        switchRole("createur");
-        renderCreatorStatus();
-      } else {
-        document.getElementById("creator-pin-error").classList.remove("hidden");
-      }
-    }
+      const input = document.getElementById("ai-input");
+      const box = document.getElementById("ai-messages");
+      const question = input.value.trim();
+      if (!question) return;
 
-    function logoutCreator() {
-      isCreatorAuthenticated = false;
-      sessionStorage.removeItem("edugest_creator_auth");
-      document.getElementById("nav-createur").classList.add("hidden");
-      switchRole("accueil");
-    }
-
-    function renderCreatorStatus() {
-      const list = document.getElementById("creator-links-status");
-      list.innerHTML = Object.entries(CONFIG.FEDAPAY_LINKS).map(([k, url]) => {
-        return `<li><strong>${k} :</strong> <a href="${url}" target="_blank" rel="noopener noreferrer" class="text-emerald-600 underline">${url}</a></li>`;
-      }).join("");
+      box.innerHTML += `<div class="p-2.5 rounded-xl bg-emerald-600 text-white ml-6">${question}</div>`;
+      const reply = buildAiAnswer(question);
+      box.innerHTML += `<div class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 mr-6">${reply}</div>`;
+      input.value = "";
+      box.scrollTop = box.scrollHeight;
     }
 
     function renderAll() {
-      const subtitle = document.getElementById("header-school-subtitle");
-      const badge = document.getElementById("school-status-badge");
-      const neutralCard = document.getElementById("neutral-school-card");
-      const dirTitle = document.getElementById("dir-school-title");
+      const statusEl = document.getElementById("header-session-status");
+      const navEcole = document.getElementById("nav-ecole");
+      const navEns = document.getElementById("nav-enseignant");
+      const navParent = document.getElementById("nav-parent");
+      const navOwner = document.getElementById("nav-proprietaire");
+      const navLogout = document.getElementById("nav-logout");
 
-      if (state.school) {
-        subtitle.textContent = `${state.school.name} • ${state.school.city} (${state.school.countryName})`;
-        badge.textContent = "Établissement actif";
-        badge.className = "text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold";
-        dirTitle.textContent = `Direction — ${state.school.name}`;
-        neutralCard.innerHTML = `
-          <div class="space-y-1 text-slate-800">
-            <div class="font-bold text-base">${state.school.name}</div>
-            <div class="text-xs text-slate-600">${state.school.city}, ${state.school.countryName} • ${state.school.email}</div>
-            ${state.school.momo ? `<div class="text-xs text-emerald-700 font-medium">Mobile Money : ${state.school.momo}</div>` : ""}
+      navEcole.classList.add("hidden");
+      navEns.classList.add("hidden");
+      navParent.classList.add("hidden");
+      navLogout.classList.add("hidden");
+
+      const currentSchool = getCurrentSchool();
+
+      if (session.role === "ecole" && currentSchool) {
+        statusEl.textContent = `École : ${currentSchool.name} (${currentSchool.city}, ${currentSchool.countryName})`;
+        navEcole.classList.remove("hidden");
+        navEns.classList.remove("hidden");
+        navLogout.classList.remove("hidden");
+      } else if (session.role === "enseignant" && currentSchool) {
+        statusEl.textContent = `Enseignant — ${currentSchool.name}`;
+        navEns.classList.remove("hidden");
+        navEcole.classList.remove("hidden");
+        navLogout.classList.remove("hidden");
+      } else if (session.role === "parent") {
+        statusEl.textContent = `Parent connecté (${session.parentEmail || ""})`;
+        navParent.classList.remove("hidden");
+        navLogout.classList.remove("hidden");
+      } else {
+        statusEl.textContent = "Session non connectée — Espace neutre";
+      }
+
+      if (session.ownerUnlocked) {
+        navOwner.classList.remove("hidden");
+      } else {
+        navOwner.classList.add("hidden");
+      }
+
+      if (currentSchool) {
+        document.getElementById("ecole-dash-title").textContent = currentSchool.name;
+        document.getElementById("ecole-dash-meta").textContent =
+          `${currentSchool.city}, ${currentSchool.countryName} • Tél : ${currentSchool.phone} • ${currentSchool.email}`;
+        document.getElementById("ecole-plan-badge").textContent = `Plan : ${currentSchool.plan}`;
+
+        const paidStudents = currentSchool.students.filter(s => s.paid);
+        const revenue = paidStudents.reduce((acc, s) => acc + Number(s.fee || 0), 0);
+
+        document.getElementById("kpi-classes").textContent = currentSchool.classes.length;
+        document.getElementById("kpi-students").textContent = currentSchool.students.length;
+        document.getElementById("kpi-paid").textContent = paidStudents.length;
+        document.getElementById("kpi-revenue").textContent = `${revenue.toLocaleString("fr-FR")} FCFA`;
+
+        const classesList = document.getElementById("ecole-classes-list");
+        const studentClassSelect = document.getElementById("student-class");
+
+        if (currentSchool.classes.length === 0) {
+          classesList.innerHTML = `<p class="italic text-slate-400">Aucune classe créée pour cet établissement.</p>`;
+          studentClassSelect.innerHTML = `<option value="">-- Créez une classe d'abord --</option>`;
+        } else {
+          classesList.innerHTML = currentSchool.classes.map(c => `
+            <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
+              <span><strong>${c.label}</strong> (${c.level})</span>
+              <span class="text-slate-600">${Number(c.fee).toLocaleString("fr-FR")} FCFA</span>
+            </div>
+          `).join("");
+          studentClassSelect.innerHTML = `<option value="">-- Choisir la classe --</option>` +
+            currentSchool.classes.map(c => `<option value="${c.id}">${c.label} (${c.level})</option>`).join("");
+        }
+
+        const tbody = document.getElementById("ecole-students-tbody");
+        document.getElementById("ecole-students-count").textContent = `${currentSchool.students.length} élève(s)`;
+        if (currentSchool.students.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-sm text-slate-400">Aucun élève inscrit pour le moment.</td></tr>`;
+        } else {
+          tbody.innerHTML = currentSchool.students.map(s => `
+            <tr>
+              <td class="px-5 py-3 font-mono text-xs">${s.matricule}</td>
+              <td class="px-5 py-3 font-semibold">${s.fullName}</td>
+              <td class="px-5 py-3">${s.classLabel}</td>
+              <td class="px-5 py-3 text-xs">${s.parentPhone || "—"}</td>
+              <td class="px-5 py-3">
+                <span class="text-xs px-2.5 py-0.5 rounded-full ${s.paid ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+                  ${s.paid ? "Réglé" : "En attente"}
+                </span>
+              </td>
+              <td class="px-5 py-3 text-right">
+                <button onclick="togglePaidStatus('${s.matricule}')" class="text-xs px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-50">
+                  ${s.paid ? "Marquer en attente" : "Valider écolage"}
+                </button>
+              </td>
+            </tr>
+          `).join("");
+        }
+
+        const teacherBox = document.getElementById("teacher-students-list");
+        if (currentSchool.students.length === 0) {
+          teacherBox.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-xs text-slate-500">Aucun élève inscrit dans l'établissement pour le moment.</div>`;
+        } else {
+          teacherBox.innerHTML = currentSchool.students.map(s => `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div>
+                <span class="font-bold">${s.fullName}</span> <span class="text-xs text-slate-500">(${s.matricule} • ${s.classLabel})</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="togglePresence('${currentSchool.id}', '${s.matricule}')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold ${s.presentToday ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+                  ${s.presentToday ? "Présent" : "Absent"}
+                </button>
+                <input type="number" min="0" max="20" step="0.5" value="${s.grade ?? ""}" placeholder="Note/20"
+                  onchange="saveGrade('${currentSchool.id}', '${s.matricule}', this.value)"
+                  class="w-24 px-2 py-1 rounded-lg border border-slate-300 text-xs" />
+              </div>
+            </div>
+          `).join("");
+        }
+      }
+
+      document.getElementById("owner-kpi-schools").textContent = db.schools.length;
+      document.getElementById("owner-kpi-parents").textContent = db.parents.length;
+
+      const ownerSchoolsList = document.getElementById("owner-schools-list");
+      if (db.schools.length === 0) {
+        ownerSchoolsList.innerHTML = `<p class="italic text-slate-400">Aucun établissement inscrit pour le moment.</p>`;
+      } else {
+        ownerSchoolsList.innerHTML = db.schools.map(sch => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900">${sch.name}</div>
+            <div class="text-[11px] text-slate-500">${sch.city}, ${sch.countryName} • ${sch.email} • ${sch.phone}</div>
+            <div class="text-[11px] text-emerald-700 mt-0.5">${sch.classes.length} classe(s) • ${sch.students.length} élève(s)</div>
           </div>
-        `;
-      } else {
-        subtitle.textContent = "Aucun établissement configuré — Espace neutre";
-        badge.textContent = "Non configuré";
-        badge.className = "text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-medium";
-        dirTitle.textContent = "Tableau de bord Direction";
-        neutralCard.innerHTML = "Aucun établissement enregistré sur cet appareil. Remplissez le formulaire à gauche pour créer votre tableau de bord vierge.";
-      }
-
-      document.getElementById("stat-classes").textContent = state.classes.length;
-      document.getElementById("stat-students").textContent = state.students.length;
-      document.getElementById("stat-payments").textContent = state.paymentsCount;
-
-      const classesList = document.getElementById("classes-list");
-      const classSelect = document.getElementById("new-student-class");
-      if (state.classes.length === 0) {
-        classesList.innerHTML = `<p class="italic text-slate-400">Aucune classe enregistrée pour le moment.</p>`;
-        classSelect.innerHTML = `<option value="">-- Créer une classe d'abord --</option>`;
-      } else {
-        classesList.innerHTML = state.classes.map(c =>
-          `<div class="flex justify-between items-center px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
-            <span class="font-semibold text-slate-800">${c.name}</span>
-            <span class="text-slate-500">${Number(c.tuition).toLocaleString("fr-FR")} FCFA</span>
-          </div>`
-        ).join("");
-        classSelect.innerHTML = `<option value="">-- Choisir la classe --</option>` +
-          state.classes.map(c => `<option value="${c.name}">${c.name}</option>`).join("");
-      }
-
-      const tbody = document.getElementById("students-table-body");
-      document.getElementById("students-count-label").textContent = `${state.students.length} élève(s)`;
-      if (state.students.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">Aucun élève enregistré. Utilisez le formulaire ci-dessus pour inscrire vos premiers élèves.</td></tr>`;
-      } else {
-        tbody.innerHTML = state.students.map(s => `
-          <tr>
-            <td class="px-5 py-3 font-mono text-xs text-slate-600">${s.matricule}</td>
-            <td class="px-5 py-3 font-semibold text-slate-900">${s.fullName}</td>
-            <td class="px-5 py-3 text-slate-600">${s.className}</td>
-            <td class="px-5 py-3">
-              <span class="text-xs px-2.5 py-0.5 rounded-full ${s.paid ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-                ${s.paid ? "Payé" : "En attente"}
-              </span>
-            </td>
-            <td class="px-5 py-3 text-right">
-              <button onclick="toggleStudentPaid('${s.matricule}')" class="text-xs px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium">
-                ${s.paid ? "Annuler paiement" : "Valider paiement"}
-              </button>
-            </td>
-          </tr>
         `).join("");
       }
 
-      const teacherNotice = document.getElementById("teacher-empty-notice");
-      if (state.classes.length > 0 && state.students.length > 0) {
-        teacherNotice.textContent = `${state.classes.length} classe(s) et ${state.students.length} élève(s) prêts pour le suivi pédagogique.`;
-      } else {
-        teacherNotice.textContent = "Aucune classe ou élève disponible pour le moment. La direction doit d'abord créer les classes et inscrire les élèves.";
-      }
-
-      if (isCreatorAuthenticated) {
-        document.getElementById("nav-createur").classList.remove("hidden");
-        renderCreatorStatus();
-      }
+      document.getElementById("owner-fedapay-links").innerHTML = Object.entries(CONFIG.FEDAPAY_LINKS)
+        .map(([k, u]) => `<li><strong>${k} :</strong> <span class="text-slate-600">${u}</span></li>`).join("");
     }
 
-    initCountries();
+    initSelects();
     renderPlans();
     renderAll();
   </script>
