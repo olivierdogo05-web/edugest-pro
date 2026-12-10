@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EduGest Pro — Plateforme Scolaire SaaS (Afrique de l'Ouest)</title>
+  <link rel="icon" href="logo.png.jpeg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,6 +23,7 @@
   <script>
     const CONFIG = {
       APP_NAME: "EduGest Pro",
+      LOGO_PATH: "logo.png.jpeg",
       SUPABASE_URL: "https://xzfrbxtfwgqztfqnmfuj.supabase.co",
       SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6ZnJieHRmd2dxenRmcW5tZnVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTUxMjQsImV4cCI6MjA5MTI5MTEyNH0.1e2y3z4A5b6C7d8E9f0G1h2I3j4K5l6M7n8O9p0Q1r2",
       WEBHOOK_URL: "https://xzfrbxtfwgqztfqnmfuj.supabase.co/functions/v1/fedapay-webhook",
@@ -31,6 +33,11 @@
       SUPPORT_EMAIL: "acmoliesso05@gmail.com",
       SUPPORT_WHATSAPP_DISPLAY: "+228 91705592",
       SUPPORT_WHATSAPP_WA: "22891705592",
+      FREE_TRIAL: {
+        days: 14,
+        maxStudents: 100,
+        label: "Essai Gratuit (14 jours • 100 élèves max)"
+      },
       FEDAPAY_LINKS: {
         basique_mensuel: "https://me.fedapay.com/edugest-basique-mois",
         basique_annuel: "https://me.fedapay.com/edugest-basique-an",
@@ -70,6 +77,7 @@
         id: "basique",
         name: "Basique",
         badge: "Démarrage",
+        maxStudents: 350,
         desc: "Jusqu'à 350 élèves et classes illimitées : gestion complète des élèves, présences, notes, annonces et espace parent.",
         monthlyPrice: 15000,
         annualPrice: 150000,
@@ -85,6 +93,7 @@
         name: "Pro",
         badge: "Le plus choisi",
         popular: true,
+        maxStudents: 1200,
         desc: "Jusqu'à 1 200 élèves et classes illimitées : tout Basique + suivi d'écolage Mobile Money, reçus, bulletins et permissions.",
         monthlyPrice: 30000,
         annualPrice: 300000,
@@ -99,6 +108,7 @@
         id: "superpro",
         name: "Super Pro",
         badge: "Multi-cycles",
+        maxStudents: Infinity,
         desc: "Élèves, classes, enseignants et multi-cycles illimités : comptabilité scolaire complète et assistance prioritaire 7j/7.",
         monthlyPrice: 55000,
         annualPrice: 550000,
@@ -113,19 +123,18 @@
   </script>
 
   <!-- =====================================================================
-       EN-TÊTE SÉCURISÉ
+       EN-TÊTE SÉCURISÉ AVEC LOGO EDUGEST PRO
        ===================================================================== -->
   <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md no-print">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center font-extrabold text-slate-950 text-lg">
-          EP
-        </div>
+        <img src="logo.png.jpeg" alt="EduGest Pro"
+          class="w-11 h-11 rounded-xl object-cover border border-slate-700 bg-slate-800 shrink-0" />
         <div>
           <div class="flex items-center gap-2">
             <h1 class="font-bold text-lg tracking-tight">EduGest Pro</h1>
             <span class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-medium">
-              Afrique de l'Ouest
+              Essai 14j • 100 élèves
             </span>
           </div>
           <p id="header-session-status" class="text-xs text-slate-400">
@@ -148,7 +157,7 @@
           Espace Parent
         </button>
         <button onclick="navigateTo('abonnements')" id="nav-abonnements" class="px-3 py-1.5 rounded-lg transition text-amber-300 hover:text-amber-200">
-          Abonnements
+          Abonnements & Free
         </button>
         <button onclick="openSupportModal()" class="px-3 py-1.5 rounded-lg transition text-sky-300 hover:text-sky-200">
           Support
@@ -170,16 +179,18 @@
 
     <!-- VUE 1 : CONNEXION & INSCRIPTION (E-MAIL OU TÉLÉPHONE, ÉCOLE & PARENT) -->
     <section id="view-auth" class="fade-in space-y-6">
-      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white rounded-2xl p-6 md:p-8 shadow-lg">
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white rounded-2xl p-6 md:p-8 shadow-lg flex flex-col md:flex-row items-start md:items-center gap-6">
+        <img src="logo.png.jpeg" alt="EduGest Pro"
+          class="w-20 h-20 md:w-24 md:h-24 rounded-2xl object-cover border-2 border-emerald-400/40 shadow-xl shrink-0" />
         <div class="max-w-3xl space-y-2">
           <span class="inline-block text-xs uppercase tracking-wider font-semibold text-emerald-400">
-            Accès Sécurisé Multi-Établissements • E-mail ou Numéro de Téléphone
+            Essai Gratuit 14 Jours • Jusqu'à 100 Élèves • Toutes Fonctionnalités Actives
           </span>
           <h2 class="text-2xl md:text-3xl font-extrabold leading-tight">
-            Connectez-vous ou inscrivez votre établissement / compte parent.
+            Testez EduGest Pro gratuitement pendant 14 jours avant de choisir votre abonnement.
           </h2>
           <p class="text-slate-300 text-sm">
-            Chaque école dispose d'un espace isolé et vierge à l'inscription. Les parents accèdent uniquement au dossier de leur(s) enfant(s) rattaché(s).
+            Chaque nouvel établissement démarre avec un espace isolé et vierge, 14 jours d'essai gratuit et jusqu'à 100 élèves pour essayer toutes les fonctionnalités.
           </p>
         </div>
       </div>
@@ -227,7 +238,7 @@
             <div class="inline-flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
               <button type="button" id="reg-tab-ecole" onclick="switchRegisterTab('ecole')"
                 class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white">
-                Inscription Établissement
+                Inscription Établissement (14j Free)
               </button>
               <button type="button" id="reg-tab-parent" onclick="switchRegisterTab('parent')"
                 class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">
@@ -277,7 +288,7 @@
             </div>
 
             <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
-              Créer l'espace vierge de mon établissement
+              Démarrer mon essai gratuit (14 jours • 100 élèves)
             </button>
           </form>
 
@@ -330,14 +341,23 @@
           <h2 id="ecole-dash-title" class="text-xl font-extrabold text-slate-900">Établissement</h2>
           <p id="ecole-dash-meta" class="text-xs text-slate-500"></p>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="ecole-plan-badge" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-100 text-amber-900">
-            Plan : En attente d'abonnement
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="ecole-plan-badge" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-900">
+            Free : 14 jours • 100 élèves max
           </span>
-          <button onclick="navigateTo('abonnements')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">
-            Choisir / Gérer mon plan
+          <button onclick="navigateTo('abonnements')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+            Passer à un abonnement
           </button>
         </div>
+      </div>
+
+      <div id="ecole-trial-banner" class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex flex-wrap items-center justify-between gap-2">
+        <span id="ecole-trial-text">
+          Vous utilisez l'essai gratuit de 14 jours (jusqu'à 100 élèves) avec toutes les fonctionnalités débloquées.
+        </span>
+        <button onclick="navigateTo('abonnements')" class="font-bold underline text-amber-900">
+          Voir les formules Basique / Pro / Super Pro →
+        </button>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -346,8 +366,8 @@
           <div id="kpi-classes" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-slate-200">
-          <div class="text-xs text-slate-500">Élèves inscrits</div>
-          <div id="kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          <div class="text-xs text-slate-500">Élèves / Quota</div>
+          <div id="kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 100</div>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-slate-200">
           <div class="text-xs text-slate-500">Écolages réglés</div>
@@ -389,6 +409,7 @@
               <input type="tel" id="student-parent-phone" placeholder="Tél. parent (+228...)"
                 class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
+            <p id="student-limit-msg" class="hidden text-xs text-rose-600 font-medium"></p>
             <button type="submit" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
               Inscrire l'élève & Générer matricule
             </button>
@@ -448,17 +469,17 @@
       </div>
     </section>
 
-    <!-- VUE 5 : ABONNEMENTS ÉCOLES (FEDAPAY) -->
+    <!-- VUE 5 : ABONNEMENTS & ESSAI GRATUIT FREE (FEDAPAY) -->
     <section id="view-abonnements" class="hidden fade-in space-y-6">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">
-          Tarifs Afrique de l'Ouest (FCFA / XOF)
+          Essai Gratuit 14 Jours (100 Élèves) & Formules FCFA
         </span>
         <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">
-          Offres d'abonnement EduGest Pro
+          Essayez gratuitement, puis choisissez votre formule
         </h2>
         <p class="text-sm text-slate-600">
-          Paiement sécurisé via <strong>FedaPay</strong>. L'activation est automatisée via le webhook Supabase après validation de la transaction.
+          Chaque nouvel établissement profite d'un <strong>essai gratuit de 14 jours jusqu'à 100 élèves</strong> avec toutes les fonctionnalités actives, puis passe sur <strong>Basique</strong>, <strong>Pro</strong> ou <strong>Super Pro</strong> via <strong>FedaPay</strong>.
         </p>
 
         <div class="pt-3 inline-flex items-center bg-slate-200 p-1 rounded-xl">
@@ -473,16 +494,34 @@
         </div>
       </div>
 
+      <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">Free</span>
+            <h3 class="font-bold text-base text-slate-900">Essai Gratuit — 14 jours • Jusqu'à 100 élèves</h3>
+          </div>
+          <p class="text-xs text-slate-700">
+            Testez toutes les fonctionnalités de l'application (classes, élèves, présences, notes, suivi d'écolage, espace parent, Agent IA) pendant 14 jours avant de souscrire.
+          </p>
+        </div>
+        <button onclick="navigateTo('auth')" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+          Activer l'essai gratuit →
+        </button>
+      </div>
+
       <div id="plans-container" class="grid md:grid-cols-3 gap-6"></div>
     </section>
 
     <!-- VUE 6 : TABLEAU DE BORD PROPRIÉTAIRE (STRICTEMENT VERROUILLÉ) -->
     <section id="view-proprietaire" class="hidden fade-in space-y-6">
       <div class="bg-purple-950 text-white rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <span class="text-xs uppercase tracking-wider text-purple-300 font-semibold">Administration Globale • Accès Propriétaire</span>
-          <h2 class="text-xl font-extrabold">Tableau de bord Propriétaire — EduGest Pro</h2>
-          <p class="text-xs text-purple-200">Supervision des établissements inscrits, comptes parents, liens FedaPay et webhook.</p>
+        <div class="flex items-center gap-3">
+          <img src="logo.png.jpeg" alt="EduGest Pro" class="w-12 h-12 rounded-xl object-cover border border-purple-400/30" />
+          <div>
+            <span class="text-xs uppercase tracking-wider text-purple-300 font-semibold">Administration Globale • Accès Propriétaire</span>
+            <h2 class="text-xl font-extrabold">Tableau de bord Propriétaire — EduGest Pro</h2>
+            <p class="text-xs text-purple-200">Supervision des établissements inscrits, essais gratuits (14j / 100 élèves), liens FedaPay et webhook.</p>
+          </div>
         </div>
         <button onclick="lockOwnerDashboard()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
           Verrouiller l'espace Propriétaire
@@ -555,7 +594,7 @@
         <button onclick="closeSupportModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
       </div>
       <p class="text-xs text-slate-600">
-        Besoin d'aide pour configurer votre établissement, vos classes ou votre abonnement ? Contactez directement notre équipe support :
+        Besoin d'aide pour votre essai gratuit (14 jours / 100 élèves), vos classes ou votre abonnement ? Contactez directement notre équipe support :
       </p>
 
       <div class="space-y-2.5">
@@ -587,16 +626,19 @@
 
   <div id="ai-chat-panel" class="hidden fixed bottom-20 right-5 z-50 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden no-print">
     <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
-      <div>
-        <div class="text-xs font-bold text-emerald-400">Agent IA EduGest Pro</div>
-        <div class="text-[11px] text-slate-300">Répond à vos questions sur l'application</div>
+      <div class="flex items-center gap-2">
+        <img src="logo.png.jpeg" alt="EduGest Pro" class="w-7 h-7 rounded-lg object-cover" />
+        <div>
+          <div class="text-xs font-bold text-emerald-400">Agent IA EduGest Pro</div>
+          <div class="text-[11px] text-slate-300">Répond à vos questions sur l'application</div>
+        </div>
       </div>
       <button onclick="toggleAiChat()" class="text-slate-400 hover:text-white text-lg font-bold">&times;</button>
     </div>
 
     <div id="ai-messages" class="p-3.5 h-64 overflow-y-auto space-y-2.5 text-xs bg-slate-50">
       <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700">
-        Bonjour ! Je suis l'Agent IA d'EduGest Pro. Posez-moi une question sur l'inscription d'une école, le suivi des élèves/parents, les tarifs FedaPay ou le support.
+        Bonjour ! Je suis l'Agent IA d'EduGest Pro. Chaque établissement démarre avec <strong>14 jours d'essai gratuit (jusqu'à 100 élèves)</strong> et toutes les fonctionnalités actives. Comment puis-je vous aider ?
       </div>
     </div>
 
@@ -614,7 +656,10 @@
        ===================================================================== -->
   <footer class="bg-white border-t border-slate-200 mt-12 no-print">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-      <span>© 2026 EduGest Pro — Support : +228 91705592 • acmoliesso05@gmail.com</span>
+      <div class="flex items-center gap-2">
+        <img src="logo.png.jpeg" alt="EduGest Pro" class="w-6 h-6 rounded-md object-cover" />
+        <span>© 2026 EduGest Pro — Support : +228 91705592 • acmoliesso05@gmail.com</span>
+      </div>
       <div class="flex items-center gap-4">
         <button onclick="openSupportModal()" class="hover:text-slate-800 transition">Contact & Support</button>
         <button onclick="openOwnerModal()" class="text-slate-400 hover:text-purple-700 transition">Accès Propriétaire</button>
@@ -623,11 +668,11 @@
   </footer>
 
   <!-- =====================================================================
-       LOGIQUE APPLICATIVE COMPLÈTE (AUTH, ISOLATION ÉCOLE, IA, PROPRIÉTAIRE)
+       LOGIQUE APPLICATIVE COMPLÈTE (FREE 14J/100 ÉLÈVES, AUTH, IA, OWNER)
        ===================================================================== -->
   <script>
-    const DB_KEY = "edugest_pro_platform_v3";
-    const SESSION_KEY = "edugest_pro_session_v3";
+    const DB_KEY = "edugest_pro_platform_v4";
+    const SESSION_KEY = "edugest_pro_session_v4";
 
     const defaultDb = {
       schools: [],
@@ -652,6 +697,29 @@
     function persistSession() {
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
       renderAll();
+    }
+
+    function getTrialInfo(school) {
+      const createdAt = school.trialStartAt || Date.now();
+      const elapsedDays = Math.floor((Date.now() - createdAt) / (1000 * 60 * 60 * 24));
+      const daysLeft = Math.max(0, CONFIG.FREE_TRIAL.days - elapsedDays);
+      const isPaidPlan = ["Basique", "Pro", "Super Pro"].includes(school.plan);
+      const maxStudents = isPaidPlan
+        ? (school.plan === "Basique" ? 350 : school.plan === "Pro" ? 1200 : Infinity)
+        : CONFIG.FREE_TRIAL.maxStudents;
+      const trialExpired = !isPaidPlan && daysLeft <= 0;
+
+      return {
+        isPaidPlan,
+        daysLeft,
+        maxStudents,
+        trialExpired,
+        badgeText: isPaidPlan
+          ? `Plan : ${school.plan}`
+          : trialExpired
+            ? "Essai Free expiré (14j)"
+            : `Free : ${daysLeft}j restants • ${school.students.length}/${CONFIG.FREE_TRIAL.maxStudents} élèves`
+      };
     }
 
     function initSelects() {
@@ -718,7 +786,8 @@
         phone,
         email,
         password,
-        plan: "Essai / Vierge",
+        plan: "Free (14 jours)",
+        trialStartAt: Date.now(),
         classes: [],
         students: []
       };
@@ -831,6 +900,18 @@
       e.preventDefault();
       const school = getCurrentSchool();
       if (!school) return;
+      const limitMsg = document.getElementById("student-limit-msg");
+      const info = getTrialInfo(school);
+
+      if (school.students.length >= info.maxStudents) {
+        limitMsg.textContent = !info.isPaidPlan
+          ? `Limite de l'essai gratuit atteinte (${CONFIG.FREE_TRIAL.maxStudents} élèves max). Passez sur un abonnement Basique, Pro ou Super Pro pour inscrire plus d'élèves.`
+          : `Capacité maximale de votre formule atteinte (${info.maxStudents} élèves). Passez à la formule supérieure.`;
+        limitMsg.classList.remove("hidden");
+        return;
+      }
+
+      limitMsg.classList.add("hidden");
       const fullName = document.getElementById("student-fullname").value.trim();
       const classId = document.getElementById("student-class").value;
       const parentPhone = document.getElementById("student-parent-phone").value.trim();
@@ -1035,16 +1116,19 @@
 
     function buildAiAnswer(q) {
       const text = q.toLowerCase();
+      if (text.includes("free") || text.includes("essai") || text.includes("gratuit") || text.includes("14")) {
+        return "Chaque nouvel établissement bénéficie d'un essai gratuit (Free) de 14 jours jusqu'à 100 élèves avec toutes les fonctionnalités actives pour tester l'application avant de s'abonner.";
+      }
       if (text.includes("prix") || text.includes("tarif") || text.includes("abonnement") || text.includes("fedapay")) {
-        return "Nos formules en FCFA sont : Basique (15 000/mois ou 150 000/an, jusqu'à 350 élèves), Pro (30 000/mois ou 300 000/an, jusqu'à 1 200 élèves + Mobile Money) et Super Pro (55 000/mois ou 550 000/an, illimité). Le paiement passe par FedaPay.";
+        return "Après l'essai gratuit de 14 jours (100 élèves max), nos formules en FCFA sont : Basique (15 000/mois ou 150 000/an, jusqu'à 350 élèves), Pro (30 000/mois ou 300 000/an, jusqu'à 1 200 élèves + Mobile Money) et Super Pro (55 000/mois ou 550 000/an, illimité).";
       }
       if (text.includes("inscri") || text.includes("connect") || text.includes("école") || text.includes("parent")) {
-        return "Vous pouvez vous inscrire ou vous connecter avec votre adresse e-mail ou votre numéro de téléphone dans l'onglet 'Connexion / Inscription' (en choisissant Établissement ou Parent). Chaque nouvelle école démarre avec un espace vierge et isolé.";
+        return "Vous pouvez vous inscrire ou vous connecter par e-mail ou numéro de téléphone dans 'Connexion / Inscription' (Établissement ou Parent). Chaque école démarre sur un espace vierge et isolé.";
       }
       if (text.includes("support") || text.includes("whatsapp") || text.includes("email") || text.includes("problème") || text.includes("aide")) {
-        return "Pour toute assistance, contactez le support EduGest Pro par WhatsApp au +228 91705592 ou par e-mail à acmoliesso05@gmail.com (bouton 'Support' en haut de page).";
+        return "Pour toute assistance, contactez le support EduGest Pro sur WhatsApp au +228 91705592 ou par e-mail à acmoliesso05@gmail.com.";
       }
-      return "Je peux vous aider sur l'inscription des écoles et parents, la connexion par e-mail ou téléphone, le suivi des élèves, les formules d'abonnement FedaPay ou le contact support (+228 91705592 / acmoliesso05@gmail.com).";
+      return "Je peux vous renseigner sur l'essai gratuit (14 jours • 100 élèves max), l'inscription école/parent, les formules FedaPay ou le support (+228 91705592 / acmoliesso05@gmail.com).";
     }
 
     function sendAiQuestion(e) {
@@ -1101,16 +1185,28 @@
       }
 
       if (currentSchool) {
+        const info = getTrialInfo(currentSchool);
         document.getElementById("ecole-dash-title").textContent = currentSchool.name;
         document.getElementById("ecole-dash-meta").textContent =
           `${currentSchool.city}, ${currentSchool.countryName} • Tél : ${currentSchool.phone} • ${currentSchool.email}`;
-        document.getElementById("ecole-plan-badge").textContent = `Plan : ${currentSchool.plan}`;
+        document.getElementById("ecole-plan-badge").textContent = info.badgeText;
+
+        const trialTextEl = document.getElementById("ecole-trial-text");
+        if (info.isPaidPlan) {
+          trialTextEl.textContent = `Abonnement ${currentSchool.plan} actif — toutes les fonctionnalités sont débloquées.`;
+        } else if (info.trialExpired) {
+          trialTextEl.textContent = "Votre essai gratuit de 14 jours est arrivé à échéance. Souscrivez à Basique, Pro ou Super Pro pour continuer sans interruption.";
+        } else {
+          trialTextEl.textContent = `Essai gratuit actif : ${info.daysLeft} jour(s) restant(s) et ${currentSchool.students.length}/${CONFIG.FREE_TRIAL.maxStudents} élève(s) utilisé(s). Toutes les fonctionnalités sont disponibles.`;
+        }
 
         const paidStudents = currentSchool.students.filter(s => s.paid);
         const revenue = paidStudents.reduce((acc, s) => acc + Number(s.fee || 0), 0);
 
         document.getElementById("kpi-classes").textContent = currentSchool.classes.length;
-        document.getElementById("kpi-students").textContent = currentSchool.students.length;
+        document.getElementById("kpi-students").textContent = info.maxStudents === Infinity
+          ? `${currentSchool.students.length} / ∞`
+          : `${currentSchool.students.length} / ${info.maxStudents}`;
         document.getElementById("kpi-paid").textContent = paidStudents.length;
         document.getElementById("kpi-revenue").textContent = `${revenue.toLocaleString("fr-FR")} FCFA`;
 
@@ -1186,13 +1282,16 @@
       if (db.schools.length === 0) {
         ownerSchoolsList.innerHTML = `<p class="italic text-slate-400">Aucun établissement inscrit pour le moment.</p>`;
       } else {
-        ownerSchoolsList.innerHTML = db.schools.map(sch => `
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="font-bold text-slate-900">${sch.name}</div>
-            <div class="text-[11px] text-slate-500">${sch.city}, ${sch.countryName} • ${sch.email} • ${sch.phone}</div>
-            <div class="text-[11px] text-emerald-700 mt-0.5">${sch.classes.length} classe(s) • ${sch.students.length} élève(s)</div>
-          </div>
-        `).join("");
+        ownerSchoolsList.innerHTML = db.schools.map(sch => {
+          const info = getTrialInfo(sch);
+          return `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">${sch.name} <span class="text-xs font-normal text-emerald-700">(${info.badgeText})</span></div>
+              <div class="text-[11px] text-slate-500">${sch.city}, ${sch.countryName} • ${sch.email} • ${sch.phone}</div>
+              <div class="text-[11px] text-slate-700 mt-0.5">${sch.classes.length} classe(s) • ${sch.students.length} élève(s)</div>
+            </div>
+          `;
+        }).join("");
       }
 
       document.getElementById("owner-fedapay-links").innerHTML = Object.entries(CONFIG.FEDAPAY_LINKS)
