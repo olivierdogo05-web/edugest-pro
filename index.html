@@ -22,7 +22,7 @@
 <body class="min-h-screen flex flex-col pb-24">
 
   <!-- =====================================================================
-       CONFIGURATION CENTRALE EDUGEST PRO (SUPABASE AUTH)
+       CONFIGURATION CENTRALE EDUGEST PRO (SUPABASE AUTH + ZAPIER INTÉGRÉ)
        ===================================================================== -->
   <script>
     const CONFIG = {
@@ -30,6 +30,7 @@
       LOGO_PATH: "logo.png.jpeg",
       SUPABASE_URL: "https://xzfrbxtfwgqztfqnmfuj.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_IwOUE-mITH3uEOV2n7I1Ug_wZlgEzdZ",
+      DEFAULT_ZAPIER_WEBHOOK_URL: "https://hooks.zapier.com/hooks/catch/28145486/4rx6cco/",
       WEBHOOK_URL: "https://xzfrbxtfwgqztfqnmfuj.supabase.co/functions/v1/fedapay-webhook",
       RETURN_URL: "https://edugest-pro-seven.vercel.app",
       OWNER_EMAIL: "acmoliesso05@gmail.com",
@@ -66,7 +67,7 @@
         secAccount: "Compte & Accès",
         navAuth: "Connexion / Inscription",
         secSchool: "Gestion Établissement",
-        navSchool: "Tableau École, Alertes & Zapier",
+        navSchool: "Tableau École & Alertes Cours",
         navClasses: "Élèves par Classe (CP1 → Terminale)",
         navTeacher: "Espace Enseignant (Présences & Notes)",
         navAnnouncements: "Annonces & Horaires Cours → Parents",
@@ -88,7 +89,7 @@
         subOwner: "Espace Propriétaire",
         heroTag: "Essai Gratuit 30 Jours • Jusqu'à 100 Élèves • Toutes Fonctionnalités Actives",
         heroTitle: "Testez EduGest Pro gratuitement pendant 30 jours avant de choisir votre abonnement.",
-        heroDesc: "Chaque établissement démarre sur son espace dédié avec 30 jours d'essai gratuit jusqu'à 100 élèves, notifications de début et fin des cours (matin & après-midi) pour les parents, connexion Zapier / Gmail, gestion par classe (CP1 à Terminale), reçus PDF et espace de discussion.",
+        heroDesc: "Chaque établissement démarre sur son espace dédié avec 30 jours d'essai gratuit jusqu'à 100 élèves, notifications automatiques de début et fin des cours (matin & après-midi) par e-mail aux parents, gestion par classe (CP1 à Terminale), reçus PDF et espace de discussion.",
         loginTitle: "Se connecter",
         loginSub: "Connectez-vous avec votre compte (e-mail et mot de passe).",
         accountType: "Type de compte",
@@ -117,9 +118,9 @@
         schoolSpaceTag: "Espace Établissement Isolé",
         viewByClassBtn: "Voir par classe (CP1 → Terminale)",
         plansBtn: "Abonnements",
-        bellTag: "Alerte Parents en Temps Réel",
+        bellTag: "Alerte Parents en Temps Réel (Envoi E-mail Automatique)",
         bellTitle: "Notifier les parents : Début & Fin des cours (Matin / Après-midi)",
-        bellDesc: "Envoyez un signal instantané aux parents (dans l'application et via Zapier / Gmail) pour qu'ils viennent chercher leur enfant.",
+        bellDesc: "Un simple clic envoie automatiquement un e-mail et une notification aux parents pour les prévenir.",
         allClassesOpt: "Toutes les classes",
         btnMorningStart: "🌅 Début cours (Matin)",
         subMorningStart: "Notifier l'entrée du matin",
@@ -129,11 +130,6 @@
         subAfternoonStart: "Reprise de l'après-midi",
         btnAfternoonEnd: "🌆 Fin cours (Après-midi)",
         subAfternoonEnd: "Appel aux parents pour sortie",
-        zapTag: "Automatisation E-mail (Zapier • Gmail)",
-        zapTitle: "Connecter votre Webhook Zapier / Gmail",
-        zapDesc: "Collez l'URL générée dans Zapier puis cliquez sur Enregistrer et Tester Zapier.",
-        saveBtn: "Enregistrer",
-        testZapBtn: "Tester Zapier",
         kpiClasses: "Classes créées",
         kpiStudents: "Élèves / Quota",
         kpiPaid: "Écolages réglés",
@@ -159,7 +155,7 @@
         aiBtn: "Assistant IA",
         aiHeaderTitle: "Assistant IA EduGest Pro",
         aiHeaderSub: "Analyse & assistance en direct",
-        aiWelcome: "Bonjour ! Je suis l'Assistant IA d'EduGest Pro. Posez-moi n'importe quelle question sur votre école, les horaires de début/fin des cours, Zapier/Gmail, les paiements, les reçus PDF ou l'essai gratuit de 30 jours.",
+        aiWelcome: "Bonjour ! Je suis l'Assistant IA d'EduGest Pro. Posez-moi n'importe quelle question sur votre école, les horaires de début/fin des cours, les paiements, les reçus PDF ou l'essai gratuit de 30 jours.",
         aiQuick1: "Bilan école",
         aiQuick2: "Écolages",
         aiQuick3: "Alertes cours",
@@ -177,7 +173,7 @@
         secAccount: "Account & Access",
         navAuth: "Sign In / Sign Up",
         secSchool: "School Management",
-        navSchool: "School Dashboard, Alerts & Zapier",
+        navSchool: "School Dashboard & Class Alerts",
         navClasses: "Students by Class (CP1 → Terminale)",
         navTeacher: "Teacher Portal (Attendance & Grades)",
         navAnnouncements: "Announcements & Class Bell → Parents",
@@ -199,7 +195,7 @@
         subOwner: "Owner Space",
         heroTag: "30-Day Free Trial • Up to 100 Students • All Features Unlocked",
         heroTitle: "Try EduGest Pro free for 30 days before choosing your subscription plan.",
-        heroDesc: "Every school starts in its isolated workspace with a 30-day free trial up to 100 students, morning & afternoon class start/end notifications for parents, Zapier / Gmail integration, class directories (CP1 to Terminale), PDF receipts, and school discussions.",
+        heroDesc: "Every school starts in its isolated workspace with a 30-day free trial up to 100 students, automatic email notifications for morning & afternoon class start/end, class directories (CP1 to Terminale), PDF receipts, and school discussions.",
         loginTitle: "Sign In",
         loginSub: "Sign in with your account (email and password).",
         accountType: "Account type",
@@ -228,9 +224,9 @@
         schoolSpaceTag: "Isolated School Workspace",
         viewByClassBtn: "View by class (CP1 → Terminale)",
         plansBtn: "Subscriptions",
-        bellTag: "Real-Time Parent Alerts",
+        bellTag: "Real-Time Parent Alerts (Automatic Email)",
         bellTitle: "Notify Parents: Class Start & Dismissal (Morning / Afternoon)",
-        bellDesc: "Send an instant alert to parents (in-app and via Zapier / Gmail) so they know when to pick up their child.",
+        bellDesc: "One click automatically sends an email and in-app notification to parents.",
         allClassesOpt: "All classes",
         btnMorningStart: "🌅 Morning Classes Start",
         subMorningStart: "Notify morning arrival",
@@ -240,11 +236,6 @@
         subAfternoonStart: "Afternoon session resumed",
         btnAfternoonEnd: "🌆 Afternoon Dismissal",
         subAfternoonEnd: "Notify parents for pickup",
-        zapTag: "Email Automation (Zapier • Gmail)",
-        zapTitle: "Connect your Zapier / Gmail Webhook",
-        zapDesc: "Paste your Zapier Catch Hook URL below, then click Save and Test Zapier.",
-        saveBtn: "Save",
-        testZapBtn: "Test Zapier",
         kpiClasses: "Classes created",
         kpiStudents: "Students / Quota",
         kpiPaid: "Tuition paid",
@@ -270,7 +261,7 @@
         aiBtn: "AI Assistant",
         aiHeaderTitle: "EduGest Pro AI Assistant",
         aiHeaderSub: "Live analytics & help",
-        aiWelcome: "Hello! I am the EduGest Pro AI Assistant. Ask me anything about your school stats, morning/afternoon class dismissal alerts, Zapier/Gmail, tuition payments, PDF receipts, or the 30-day free trial.",
+        aiWelcome: "Hello! I am the EduGest Pro AI Assistant. Ask me anything about your school stats, morning/afternoon class dismissal alerts, tuition payments, PDF receipts, or the 30-day free trial.",
         aiQuick1: "School summary",
         aiQuick2: "Tuition status",
         aiQuick3: "Class alerts",
@@ -472,7 +463,7 @@
       <div id="drawer-school-section" class="hidden space-y-1 text-xs font-semibold">
         <div data-i18n="secSchool" class="px-2 py-1 text-[10px] uppercase tracking-wider text-emerald-400">Gestion Établissement</div>
         <button type="button" onclick="selectDrawerView('ecole')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
-          <span data-i18n="navSchool">Tableau École, Alertes & Zapier</span>
+          <span data-i18n="navSchool">Tableau École & Alertes Cours</span>
           <span class="text-emerald-400">→</span>
         </button>
         <button type="button" onclick="selectDrawerView('classes')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
@@ -582,7 +573,7 @@
             Testez EduGest Pro gratuitement pendant 30 jours avant de choisir votre abonnement.
           </h2>
           <p data-i18n="heroDesc" class="text-slate-300 text-sm">
-            Chaque établissement démarre sur son espace dédié avec 30 jours d'essai gratuit jusqu'à 100 élèves, notifications de début et fin des cours (matin & après-midi) pour les parents, connexion Zapier / Gmail, gestion par classe (CP1 à Terminale), reçus PDF et espace de discussion.
+            Chaque établissement démarre sur son espace dédié avec 30 jours d'essai gratuit jusqu'à 100 élèves, notifications automatiques de début et fin des cours (matin & après-midi) par e-mail aux parents, gestion par classe (CP1 à Terminale), reçus PDF et espace de discussion.
           </p>
         </div>
       </div>
@@ -752,9 +743,9 @@
       <div class="bg-gradient-to-r from-sky-950 via-slate-900 to-emerald-950 text-white rounded-2xl p-5 shadow-md space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span data-i18n="bellTag" class="text-[11px] uppercase tracking-wider font-bold text-emerald-400">Alerte Parents en Temps Réel</span>
+            <span data-i18n="bellTag" class="text-[11px] uppercase tracking-wider font-bold text-emerald-400">Alerte Parents en Temps Réel (Envoi E-mail Automatique)</span>
             <h3 data-i18n="bellTitle" class="text-base font-extrabold">Notifier les parents : Début & Fin des cours (Matin / Après-midi)</h3>
-            <p data-i18n="bellDesc" class="text-xs text-slate-300">Envoyez un signal instantané aux parents (dans l'application et via Zapier / Gmail) pour qu'ils viennent chercher leur enfant.</p>
+            <p data-i18n="bellDesc" class="text-xs text-slate-300">Un simple clic envoie automatiquement un e-mail et une notification aux parents pour les prévenir.</p>
           </div>
           <select id="bell-target-class" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-semibold text-white">
             <option value="ALL" data-i18n="allClassesOpt">Toutes les classes</option>
@@ -784,27 +775,6 @@
             class="p-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-left transition shadow-sm">
             <div data-i18n="btnAfternoonEnd">🌆 Fin cours (Après-midi)</div>
             <div data-i18n="subAfternoonEnd" class="text-[11px] font-normal text-rose-100 mt-0.5">Appel aux parents pour sortie</div>
-          </button>
-        </div>
-      </div>
-
-      <div class="bg-white p-5 rounded-2xl border-2 border-orange-200 shadow-sm space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span data-i18n="zapTag" class="text-[11px] font-bold uppercase text-orange-600">Automatisation E-mail (Zapier • Gmail)</span>
-            <h3 data-i18n="zapTitle" class="font-bold text-sm text-slate-900">Connecter votre Webhook Zapier / Gmail</h3>
-            <p data-i18n="zapDesc" class="text-xs text-slate-500">Collez l'URL générée dans Zapier puis cliquez sur Enregistrer et Tester Zapier.</p>
-          </div>
-          <span id="zapier-status-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Non configuré</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <input type="url" id="zapier-webhook-url" placeholder="https://hooks.zapier.com/hooks/catch/..."
-            class="flex-1 min-w-[240px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none" />
-          <button type="button" onclick="saveZapierUrl()" data-i18n="saveBtn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">
-            Enregistrer
-          </button>
-          <button type="button" onclick="sendZapierTest()" data-i18n="testZapBtn" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold">
-            Tester Zapier
           </button>
         </div>
       </div>
@@ -1121,8 +1091,13 @@
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <h3 class="font-bold text-sm text-slate-900">Webhook & FedaPay Links</h3>
+          <h3 class="font-bold text-sm text-slate-900">Intégrations Actives (Zapier & FedaPay)</h3>
           <div class="text-xs text-emerald-700 font-semibold">Support : +228 91705592 • acmoliesso05@gmail.com</div>
+          <div class="text-[11px] text-slate-500 font-semibold">Zapier E-mail Webhook :</div>
+          <code class="block p-2.5 rounded-xl bg-orange-50 text-[11px] text-orange-900 break-all">
+            https://hooks.zapier.com/hooks/catch/28145486/4rx6cco/
+          </code>
+          <div class="text-[11px] text-slate-500 font-semibold">FedaPay Webhook :</div>
           <code class="block p-2.5 rounded-xl bg-slate-100 text-[11px] text-slate-800 break-all">
             https://xzfrbxtfwgqztfqnmfuj.supabase.co/functions/v1/fedapay-webhook
           </code>
@@ -1212,7 +1187,7 @@
 
     <div id="ai-messages" class="p-3.5 h-64 overflow-y-auto space-y-2.5 text-xs bg-slate-50">
       <div id="ai-welcome-bubble" data-i18n="aiWelcome" class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700">
-        Bonjour ! Je suis l'Assistant IA d'EduGest Pro. Posez-moi n'importe quelle question sur votre école, les horaires de début/fin des cours, Zapier/Gmail, les paiements, les reçus PDF ou l'essai gratuit de 30 jours.
+        Bonjour ! Je suis l'Assistant IA d'EduGest Pro. Posez-moi n'importe quelle question sur votre école, les horaires de début/fin des cours, les paiements, les reçus PDF ou l'essai gratuit de 30 jours.
       </div>
     </div>
 
@@ -1248,7 +1223,7 @@
   </footer>
 
   <!-- =====================================================================
-       LOGIQUE APPLICATIVE ANTI-DOUBLONS + REDIRECTION IMMÉDIATE
+       LOGIQUE APPLICATIVE ANTI-DOUBLONS + ZAPIER AUTOMATIQUE
        ===================================================================== -->
   <script>
     const DB_KEY = "edugest_pro_platform_v11";
@@ -1264,13 +1239,15 @@
     let authUser = null;
     let isSubmittingRegistration = false;
 
-    // Nettoyage automatique d'éventuels doublons d'écoles ou parents déjà en cache
-    (function deduplicateExistingRecords() {
+    (function normalizeExistingRecords() {
       const seenSchoolEmails = new Set();
       db.schools = (db.schools || []).filter(s => {
         const key = (s.email || s.name || "").trim().toLowerCase();
         if (!key || seenSchoolEmails.has(key)) return false;
         seenSchoolEmails.add(key);
+        if (!s.zapierWebhookUrl) {
+          s.zapierWebhookUrl = CONFIG.DEFAULT_ZAPIER_WEBHOOK_URL;
+        }
         return true;
       });
       const seenParentEmails = new Set();
@@ -1543,7 +1520,6 @@
       const phone = document.getElementById("reg-school-phone").value.trim();
       const email = document.getElementById("reg-school-email").value.trim().toLowerCase();
 
-      // Vérification anti-doublon par adresse e-mail ou nom d'établissement
       const existingSchool = db.schools.find(
         s => (s.email || "").trim().toLowerCase() === email
       );
@@ -1571,7 +1547,7 @@
           email,
           plan: "Free (30 jours)",
           trialStartAt: Date.now(),
-          zapierWebhookUrl: "",
+          zapierWebhookUrl: CONFIG.DEFAULT_ZAPIER_WEBHOOK_URL,
           classes: [],
           students: [],
           announcements: [],
@@ -1767,18 +1743,9 @@
       return null;
     }
 
-    function saveZapierUrl() {
-      const school = getCurrentSchool();
-      if (!school) return;
-      const input = document.getElementById("zapier-webhook-url");
-      school.zapierWebhookUrl = input ? input.value.trim() : "";
-      persistDb();
-      showNotice(session.lang === "en" ? "Zapier Webhook URL saved." : "URL Webhook Zapier enregistrée.");
-    }
-
     async function sendToZapier(payload) {
       const school = getCurrentSchool();
-      const url = (school && school.zapierWebhookUrl) ? school.zapierWebhookUrl.trim() : "";
+      const url = ((school && school.zapierWebhookUrl) || CONFIG.DEFAULT_ZAPIER_WEBHOOK_URL || "").trim();
       if (!url) return false;
       try {
         await fetch(url, {
@@ -1788,34 +1755,9 @@
           body: JSON.stringify(payload)
         });
         return true;
-      } catch (err) {
+      } catch (_err) {
         return false;
       }
-    }
-
-    async function sendZapierTest() {
-      const school = getCurrentSchool();
-      const input = document.getElementById("zapier-webhook-url");
-      if (school && input && input.value.trim()) {
-        school.zapierWebhookUrl = input.value.trim();
-        persistDb();
-      }
-      const firstParent = db.parents[0];
-      const ok = await sendToZapier({
-        event: "schedule_alert",
-        schoolName: school ? school.name : "EduGest Pro",
-        moment: session.lang === "en" ? "Afternoon Dismissal (Test)" : "Fin des cours — Après-midi (Test)",
-        target: t("allClassesOpt"),
-        message: session.lang === "en"
-          ? "Classes have ended for the day. Please come pick up your child."
-          : "Les cours de la journée sont terminés. Merci de venir chercher votre enfant.",
-        parentEmail: firstParent ? firstParent.email : CONFIG.SUPPORT_EMAIL,
-        date: new Date().toLocaleDateString(session.lang === "en" ? "en-US" : "fr-FR"),
-        time: new Date().toLocaleTimeString(session.lang === "en" ? "en-US" : "fr-FR", { hour: "2-digit", minute: "2-digit" })
-      });
-      showNotice(ok
-        ? (session.lang === "en" ? "Test sent to Zapier!" : "Test envoyé à Zapier !")
-        : (session.lang === "en" ? "Please paste your Zapier URL first." : "Collez d'abord votre URL Zapier."));
     }
 
     function triggerBell(type) {
@@ -2431,8 +2373,8 @@
       }
 
       return isEn
-        ? `I received your question ("${escapeHtml(question)}"). Ask me about school summary, tuition, class alerts, or Zapier/Gmail.`
-        : `J'ai bien noté votre question (« ${escapeHtml(question)} »). Demandez-moi : bilan école, écolages, alertes cours ou Zapier/Gmail.`;
+        ? `I received your question ("${escapeHtml(question)}"). Ask me about school summary, tuition, or class alerts.`
+        : `J'ai bien noté votre question (« ${escapeHtml(question)} »). Demandez-moi : bilan école, écolages ou alertes cours.`;
     }
 
     function handleAiSend() {
@@ -2534,20 +2476,6 @@
         currentSchool.announcements = currentSchool.announcements || [];
         currentSchool.scheduleAlerts = currentSchool.scheduleAlerts || [];
         currentSchool.discussions = currentSchool.discussions || [];
-
-        const zapInput = document.getElementById("zapier-webhook-url");
-        const zapBadge = document.getElementById("zapier-status-badge");
-        if (zapInput && document.activeElement !== zapInput) {
-          zapInput.value = currentSchool.zapierWebhookUrl || "";
-        }
-        if (zapBadge) {
-          zapBadge.textContent = currentSchool.zapierWebhookUrl
-            ? (isEn ? "Zapier Connected" : "Zapier connecté")
-            : (isEn ? "Not configured" : "Non configuré");
-          zapBadge.className = currentSchool.zapierWebhookUrl
-            ? "text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800"
-            : "text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700";
-        }
 
         const bellTarget = document.getElementById("bell-target-class");
         if (bellTarget) {
