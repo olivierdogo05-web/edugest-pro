@@ -22,7 +22,7 @@
 <body class="min-h-screen flex flex-col pb-24">
 
   <!-- =====================================================================
-       CONFIGURATION CENTRALE EDUGEST PRO (SANS PIN EN DUR)
+       CONFIGURATION CENTRALE EDUGEST PRO (SUPABASE AUTH)
        ===================================================================== -->
   <script>
     const CONFIG = {
@@ -49,6 +49,10 @@
         superpro_annuel: "https://me.fedapay.com/edugest-superpro-an"
       }
     };
+
+    const sbClient = (window.supabase && CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY)
+      ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY)
+      : null;
 
     const I18N = {
       fr: {
@@ -86,12 +90,13 @@
         heroTitle: "Testez EduGest Pro gratuitement pendant 30 jours avant de choisir votre abonnement.",
         heroDesc: "Chaque établissement démarre sur son espace dédié avec 30 jours d'essai gratuit jusqu'à 100 élèves, notifications de début et fin des cours (matin & après-midi) pour les parents, connexion Zapier / Gmail, gestion par classe (CP1 à Terminale), reçus PDF et espace de discussion.",
         loginTitle: "Se connecter",
-        loginSub: "Connectez-vous avec votre adresse e-mail ou votre numéro de téléphone enregistré.",
+        loginSub: "Connectez-vous avec votre compte Supabase Auth (e-mail et mot de passe).",
         accountType: "Type de compte",
         roleSchool: "Direction / École",
         roleTeacher: "Enseignant",
         roleParent: "Parent d'élève",
-        emailOrPhone: "E-mail ou Numéro de téléphone *",
+        roleOwner: "Propriétaire (Supabase Auth)",
+        emailOrPhone: "Adresse e-mail *",
         passwordLabel: "Mot de passe *",
         loginSubmit: "Connexion sécurisée",
         registerTitle: "Créer un compte",
@@ -196,12 +201,13 @@
         heroTitle: "Try EduGest Pro free for 30 days before choosing your subscription plan.",
         heroDesc: "Every school starts in its isolated workspace with a 30-day free trial up to 100 students, morning & afternoon class start/end notifications for parents, Zapier / Gmail integration, class directories (CP1 to Terminale), PDF receipts, and school discussions.",
         loginTitle: "Sign In",
-        loginSub: "Sign in with your registered email address or phone number.",
+        loginSub: "Sign in with your Supabase Auth account (email and password).",
         accountType: "Account type",
         roleSchool: "Principal / School",
         roleTeacher: "Teacher",
         roleParent: "Parent",
-        emailOrPhone: "Email or Phone Number *",
+        roleOwner: "Owner (Supabase Auth)",
+        emailOrPhone: "Email address *",
         passwordLabel: "Password *",
         loginSubmit: "Secure Sign In",
         registerTitle: "Create an Account",
@@ -372,7 +378,7 @@
   </script>
 
   <!-- =====================================================================
-       EN-TÊTE AVEC MENU TROIS BARRES + SÉLECTEUR FR/EN + ACCÈS PROPRIÉTAIRE
+       EN-TÊTE AVEC MENU TROIS BARRES + SÉLECTEUR FR/EN
        ===================================================================== -->
   <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md no-print">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
@@ -412,13 +418,14 @@
           </button>
         </div>
 
-        <button type="button" onclick="openOwnerWorkspace()" data-i18n="ownerSpaceBtn"
-          class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition">
+        <!-- Visible uniquement quand votre compte propriétaire est connecté via Supabase Auth -->
+        <button type="button" id="header-owner-btn" onclick="openOwnerWorkspace()" data-i18n="ownerSpaceBtn"
+          class="hidden px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition">
           Espace Propriétaire
         </button>
 
         <button type="button" onclick="openSupportModal()" data-i18n="supportBtn"
-          class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-semibold transition">
+          class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-semibold transition">
           Support
         </button>
       </div>
@@ -457,7 +464,7 @@
           <span data-i18n="navAuth">Connexion / Inscription</span>
           <span class="text-slate-500">→</span>
         </button>
-        <button type="button" onclick="toggleDrawer(); openOwnerWorkspace();" class="w-full text-left px-3 py-2.5 rounded-xl bg-purple-950/70 hover:bg-purple-900/70 text-purple-200 border border-purple-700/40 flex items-center justify-between">
+        <button type="button" id="drawer-owner-btn" onclick="toggleDrawer(); openOwnerWorkspace();" class="hidden w-full text-left px-3 py-2.5 rounded-xl bg-purple-950/70 hover:bg-purple-900/70 text-purple-200 border border-purple-700/40 flex items-center justify-between">
           <span data-i18n="navOwner">Espace Propriétaire</span>
           <span>→</span>
         </button>
@@ -522,12 +529,12 @@
   </aside>
 
   <!-- =====================================================================
-       BANDEAU DE RACCOURCIS RAPIDES
+       BANDEAU DE RACCOURCIS RAPIDES (S'AFFICHE QUAND CONNECTÉ)
        ===================================================================== -->
-  <div id="quick-subnav" class="bg-white border-b border-slate-200 no-print">
+  <div id="quick-subnav" class="hidden bg-white border-b border-slate-200 no-print">
     <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto text-xs font-semibold">
-      <button type="button" onclick="openOwnerWorkspace()" id="subnav-proprietaire" data-i18n="subOwner"
-        class="px-3 py-1.5 rounded-lg whitespace-nowrap bg-purple-900 text-white">
+      <button type="button" id="subnav-proprietaire" onclick="openOwnerWorkspace()" data-i18n="subOwner"
+        class="hidden px-3 py-1.5 rounded-lg whitespace-nowrap text-purple-900 bg-purple-100 hover:bg-purple-200">
         Espace Propriétaire
       </button>
       <span id="school-subnav-items" class="hidden items-center gap-2">
@@ -585,7 +592,7 @@
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <h3 data-i18n="loginTitle" class="text-lg font-bold text-slate-900">Se connecter</h3>
           <p data-i18n="loginSub" class="text-xs text-slate-500">
-            Connectez-vous avec votre adresse e-mail ou votre numéro de téléphone enregistré.
+            Connectez-vous avec votre compte Supabase Auth (e-mail et mot de passe).
           </p>
 
           <form onsubmit="handleLogin(event)" class="space-y-3">
@@ -595,12 +602,13 @@
                 <option value="ecole" data-i18n="roleSchool">Direction / École</option>
                 <option value="enseignant" data-i18n="roleTeacher">Enseignant</option>
                 <option value="parent" data-i18n="roleParent">Parent d'élève</option>
+                <option value="owner" data-i18n="roleOwner">Propriétaire (Supabase Auth)</option>
               </select>
             </div>
 
             <div>
-              <label data-i18n="emailOrPhone" class="block text-xs font-semibold text-slate-700 mb-1">E-mail ou Numéro de téléphone *</label>
-              <input type="text" id="login-identifier" required placeholder="direction@ecole.tg / +228 91 00 00 00"
+              <label data-i18n="emailOrPhone" class="block text-xs font-semibold text-slate-700 mb-1">Adresse e-mail *</label>
+              <input type="email" id="login-identifier" required placeholder="exemple@domaine.com"
                 class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
             </div>
 
@@ -1059,18 +1067,18 @@
       <div id="plans-container" class="grid md:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- VUE 6 : ESPACE PROPRIÉTAIRE (DIRECTEMENT VISIBLE POUR LE PROPRIÉTAIRE) -->
+    <!-- VUE 6 : ESPACE PROPRIÉTAIRE (UNIQUEMENT QUAND CONNECTÉ AVEC CONFIG.OWNER_EMAIL VIA SUPABASE AUTH) -->
     <section id="view-proprietaire" class="hidden fade-in space-y-6">
       <div class="bg-purple-950 text-white rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <img src="logo.png.jpeg" alt="EduGest Pro" class="w-12 h-12 rounded-xl object-cover border border-purple-400/30" />
           <div>
-            <span class="text-xs uppercase tracking-wider text-purple-300 font-semibold">Owner Space • acmoliesso05@gmail.com</span>
+            <span id="owner-auth-badge" class="text-xs uppercase tracking-wider text-purple-300 font-semibold">Supabase Auth • acmoliesso05@gmail.com</span>
             <h2 data-i18n="navOwner" class="text-xl font-extrabold">Espace Propriétaire — EduGest Pro</h2>
           </div>
         </div>
-        <button type="button" onclick="navigateTo('auth')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
-          ← Accueil / Home
+        <button type="button" onclick="logoutSession()" data-i18n="logoutBtn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
+          Déconnexion
         </button>
       </div>
 
@@ -1234,17 +1242,16 @@
       </div>
       <div class="flex items-center gap-4">
         <button type="button" onclick="openSupportModal()" data-i18n="navSupport" class="hover:text-slate-800 transition">Contact & Support</button>
-        <button type="button" onclick="openOwnerWorkspace()" data-i18n="ownerSpaceBtn" class="text-purple-700 font-semibold hover:underline transition">Espace Propriétaire</button>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       LOGIQUE APPLICATIVE
+       LOGIQUE APPLICATIVE AVEC SUPABASE AUTH
        ===================================================================== -->
   <script>
-    const DB_KEY = "edugest_pro_platform_v10";
-    const SESSION_KEY = "edugest_pro_session_v10";
+    const DB_KEY = "edugest_pro_platform_v11";
+    const SESSION_KEY = "edugest_pro_session_v11";
 
     const defaultDb = {
       schools: [],
@@ -1253,17 +1260,26 @@
     };
 
     let db = JSON.parse(localStorage.getItem(DB_KEY) || "null") || structuredClone(defaultDb);
+    let authUser = null;
     let session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null") || {
       lang: "fr",
       role: null,
       schoolId: null,
       parentEmail: null,
-      activeView: "proprietaire",
+      activeView: "auth",
       selectedClassFilter: "ALL",
       ownerFilter: "ALL"
     };
 
     let billingCycle = "mensuel";
+
+    function isOwnerAuthenticated() {
+      return Boolean(
+        authUser &&
+        authUser.email &&
+        authUser.email.trim().toLowerCase() === CONFIG.OWNER_EMAIL.trim().toLowerCase()
+      );
+    }
 
     function t(key) {
       const lang = session.lang || "fr";
@@ -1362,7 +1378,48 @@
     }
 
     function openOwnerWorkspace() {
+      if (!isOwnerAuthenticated()) {
+        navigateTo("auth");
+        showNotice(session.lang === "en"
+          ? "Please sign in with your owner Supabase Auth account first."
+          : "Connectez-vous d'abord avec votre compte propriétaire Supabase Auth.");
+        return;
+      }
       navigateTo("proprietaire");
+    }
+
+    async function syncAuthSession(user) {
+      authUser = user || null;
+      if (isOwnerAuthenticated()) {
+        session.role = "owner";
+        session.activeView = "proprietaire";
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        renderAll();
+        navigateTo("proprietaire");
+      } else if (session.role === "owner") {
+        session.role = null;
+        session.activeView = "auth";
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        renderAll();
+        navigateTo("auth");
+      } else {
+        renderAll();
+      }
+    }
+
+    async function initSupabaseAuth() {
+      if (!sbClient) return;
+      try {
+        const { data } = await sbClient.auth.getSession();
+        if (data && data.session && data.session.user) {
+          await syncAuthSession(data.session.user);
+        }
+        sbClient.auth.onAuthStateChange((_event, newSession) => {
+          syncAuthSession(newSession ? newSession.user : null);
+        });
+      } catch (_err) {
+        // Ignore network errors when offline
+      }
     }
 
     function getTrialInfo(school) {
@@ -1497,26 +1554,50 @@
       showNotice(session.lang === "en" ? `Parent account created for ${fullName}.` : `Compte parent créé pour ${fullName}.`);
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       const role = document.getElementById("login-role").value;
       const identifier = document.getElementById("login-identifier").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
       const errEl = document.getElementById("login-error");
+      const isEn = session.lang === "en";
 
-      if (identifier === CONFIG.OWNER_EMAIL.toLowerCase()) {
+      if (role === "owner" || identifier === CONFIG.OWNER_EMAIL.toLowerCase()) {
+        if (!sbClient) {
+          errEl.textContent = isEn ? "Supabase client not initialized." : "Client Supabase non initialisé.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        const { data, error } = await sbClient.auth.signInWithPassword({
+          email: identifier,
+          password
+        });
+        if (error || !data || !data.user) {
+          errEl.textContent = error
+            ? error.message
+            : (isEn ? "Supabase Auth sign-in failed." : "Échec de connexion Supabase Auth.");
+          errEl.classList.remove("hidden");
+          return;
+        }
+        if (data.user.email.trim().toLowerCase() !== CONFIG.OWNER_EMAIL.trim().toLowerCase()) {
+          errEl.textContent = isEn
+            ? "This account does not have owner privileges."
+            : "Ce compte n'a pas les droits propriétaire.";
+          errEl.classList.remove("hidden");
+          return;
+        }
         errEl.classList.add("hidden");
-        openOwnerWorkspace();
+        await syncAuthSession(data.user);
+        showNotice(isEn ? "Signed in as Owner via Supabase Auth." : "Connecté en tant que Propriétaire via Supabase Auth.");
         return;
       }
 
       if (role === "ecole" || role === "enseignant") {
-        const school = db.schools.find(s =>
-          s.email.toLowerCase() === identifier || s.phone.replace(/\s+/g, "").toLowerCase() === identifier.replace(/\s+/g, "")
-        );
+        const school = db.schools.find(s => s.email.toLowerCase() === identifier);
         if (!school) {
-          errEl.textContent = session.lang === "en"
-            ? "No school found with this email or phone. Please create an account."
-            : "Aucun établissement trouvé avec cet e-mail ou numéro. Créez un compte.";
+          errEl.textContent = isEn
+            ? "No school found with this email. Please create an account."
+            : "Aucun établissement trouvé avec cet e-mail. Créez un compte.";
           errEl.classList.remove("hidden");
           return;
         }
@@ -1526,18 +1607,16 @@
         session.activeView = role === "ecole" ? "ecole" : "enseignant";
         persistSession();
         navigateTo(session.activeView);
-        showNotice(`${session.lang === "en" ? "Welcome to" : "Bienvenue sur"} ${school.name}.`);
+        showNotice(`${isEn ? "Welcome to" : "Bienvenue sur"} ${school.name}.`);
         return;
       }
 
       if (role === "parent") {
-        const parent = db.parents.find(p =>
-          p.email.toLowerCase() === identifier || p.phone.replace(/\s+/g, "").toLowerCase() === identifier.replace(/\s+/g, "")
-        );
+        const parent = db.parents.find(p => p.email.toLowerCase() === identifier);
         if (!parent) {
-          errEl.textContent = session.lang === "en"
-            ? "No parent account found with this email or phone."
-            : "Aucun compte parent trouvé avec cet e-mail ou numéro.";
+          errEl.textContent = isEn
+            ? "No parent account found with this email."
+            : "Aucun compte parent trouvé avec cet e-mail.";
           errEl.classList.remove("hidden");
           return;
         }
@@ -1554,13 +1633,22 @@
       }
     }
 
-    function logoutSession() {
+    async function logoutSession() {
+      if (sbClient && authUser) {
+        try {
+          await sbClient.auth.signOut();
+        } catch (_err) {
+          // Ignore network errors
+        }
+      }
+      authUser = null;
       session.role = null;
       session.schoolId = null;
       session.parentEmail = null;
-      session.activeView = "proprietaire";
-      persistSession();
-      navigateTo("proprietaire");
+      session.activeView = "auth";
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      renderAll();
+      navigateTo("auth");
     }
 
     function getCurrentSchool() {
@@ -2095,6 +2183,10 @@
     }
 
     function navigateTo(viewName) {
+      if (viewName === "proprietaire" && !isOwnerAuthenticated()) {
+        viewName = "auth";
+      }
+
       session.activeView = viewName;
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
 
@@ -2217,8 +2309,8 @@
       if (q.includes("bilan") || q.includes("résumé") || q.includes("summary") || q.includes("stat") || q.includes("combien") || q.includes("how many")) {
         if (!school) {
           return isEn
-            ? `Owner overview: ${db.schools.length} school(s), ${db.parents.length} parent(s).`
-            : `Vue propriétaire : ${db.schools.length} établissement(s), ${db.parents.length} parent(s).`;
+            ? "No school is signed in yet. Create a school account (30-day free trial) to view live statistics."
+            : "Aucun établissement n'est encore connecté. Créez un compte établissement (essai gratuit 30 jours) pour voir les statistiques en direct.";
         }
         const students = school.students || [];
         const classes = school.classes || [];
@@ -2259,29 +2351,43 @@
     function renderAll() {
       applyTranslations();
       const statusEl = document.getElementById("header-session-status");
+      const subnav = document.getElementById("quick-subnav");
       const schoolSubnav = document.getElementById("school-subnav-items");
+      const subnavOwner = document.getElementById("subnav-proprietaire");
+      const headerOwnerBtn = document.getElementById("header-owner-btn");
+      const drawerOwnerBtn = document.getElementById("drawer-owner-btn");
       const drawerSchool = document.getElementById("drawer-school-section");
       const drawerParent = document.getElementById("drawer-parent-section");
       const drawerComm = document.getElementById("drawer-community-section");
       const drawerLogout = document.getElementById("drawer-logout-btn");
 
       const currentSchool = getCurrentSchool();
-      const isConnected = Boolean(session.role);
+      const ownerAuthed = isOwnerAuthenticated();
+      const isConnected = Boolean(session.role) || ownerAuthed;
       const isEn = session.lang === "en";
 
+      headerOwnerBtn.classList.toggle("hidden", !ownerAuthed);
+      drawerOwnerBtn.classList.toggle("hidden", !ownerAuthed);
+      subnavOwner.classList.toggle("hidden", !ownerAuthed);
+
       if (isConnected) {
-        schoolSubnav.classList.remove("hidden");
-        schoolSubnav.classList.add("flex");
+        subnav.classList.remove("hidden");
         drawerLogout.classList.remove("hidden");
-        drawerComm.classList.remove("hidden");
       } else {
-        schoolSubnav.classList.add("hidden");
-        schoolSubnav.classList.remove("flex");
+        subnav.classList.add("hidden");
         drawerLogout.classList.add("hidden");
-        drawerComm.classList.add("hidden");
       }
 
-      if ((session.role === "ecole" || session.role === "enseignant") && currentSchool) {
+      const hasSchoolSession = (session.role === "ecole" || session.role === "enseignant") && Boolean(currentSchool);
+      schoolSubnav.classList.toggle("hidden", !hasSchoolSession);
+      schoolSubnav.classList.toggle("flex", hasSchoolSession);
+      drawerComm.classList.toggle("hidden", !isConnected);
+
+      if (ownerAuthed) {
+        statusEl.textContent = `${t("navOwner")} • ${authUser.email}`;
+        drawerSchool.classList.add("hidden");
+        drawerParent.classList.add("hidden");
+      } else if (hasSchoolSession) {
         statusEl.textContent = `${session.role === "ecole" ? (isEn ? "School" : "École") : (isEn ? "Teacher" : "Enseignant")} : ${currentSchool.name} (${currentSchool.city})`;
         drawerSchool.classList.remove("hidden");
         drawerParent.classList.add("hidden");
@@ -2290,7 +2396,7 @@
         drawerParent.classList.remove("hidden");
         drawerSchool.classList.add("hidden");
       } else {
-        statusEl.textContent = `${t("navOwner")} • ${CONFIG.OWNER_EMAIL}`;
+        statusEl.textContent = t("neutralSession");
         drawerSchool.classList.add("hidden");
         drawerParent.classList.add("hidden");
       }
@@ -2514,7 +2620,10 @@
     initSelects();
     renderPlans();
     renderAll();
-    navigateTo(session.activeView || "proprietaire");
+    initSupabaseAuth();
+    if (session.activeView && session.activeView !== "auth") {
+      navigateTo(session.activeView);
+    }
   </script>
 </body>
 </html>
