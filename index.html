@@ -29,7 +29,7 @@
       APP_NAME: "EduGest Pro",
       LOGO_PATH: "logo.png.jpeg",
       SUPABASE_URL: "https://xzfrbxtfwgqztfqnmfuj.supabase.co",
-      SUPABASE_ANON_KEY: "sb_publishable_IwOUE-mITH3uEOV2n7I1Ug_wZlgEzdZ",
+      SUPABASE_ANON_KEY: "sb_publishable_IWOUE-W1TH3uEOV2n7I1Ug_wZ1gE_7Q",
       WEBHOOK_URL: "https://xzfrbxtfwgqztfqnmfuj.supabase.co/functions/v1/fedapay-webhook",
       RETURN_URL: "https://edugest-pro-seven.vercel.app",
       OWNER_EMAIL: "acmoliesso05@gmail.com",
@@ -90,7 +90,7 @@
         heroTitle: "Testez EduGest Pro gratuitement pendant 30 jours avant de choisir votre abonnement.",
         heroDesc: "Chaque établissement démarre sur son espace dédié avec 30 jours d'essai gratuit jusqu'à 100 élèves, notifications de début et fin des cours (matin & après-midi) pour les parents, connexion Zapier / Gmail, gestion par classe (CP1 à Terminale), reçus PDF et espace de discussion.",
         loginTitle: "Se connecter",
-        loginSub: "Connectez-vous avec votre compte Supabase Auth (e-mail et mot de passe).",
+        loginSub: "Connectez-vous avec votre compte (e-mail et mot de passe).",
         accountType: "Type de compte",
         roleSchool: "Direction / École",
         roleTeacher: "Enseignant",
@@ -201,7 +201,7 @@
         heroTitle: "Try EduGest Pro free for 30 days before choosing your subscription plan.",
         heroDesc: "Every school starts in its isolated workspace with a 30-day free trial up to 100 students, morning & afternoon class start/end notifications for parents, Zapier / Gmail integration, class directories (CP1 to Terminale), PDF receipts, and school discussions.",
         loginTitle: "Sign In",
-        loginSub: "Sign in with your Supabase Auth account (email and password).",
+        loginSub: "Sign in with your account (email and password).",
         accountType: "Account type",
         roleSchool: "Principal / School",
         roleTeacher: "Teacher",
@@ -418,7 +418,6 @@
           </button>
         </div>
 
-        <!-- Visible uniquement quand votre compte propriétaire est connecté via Supabase Auth -->
         <button type="button" id="header-owner-btn" onclick="openOwnerWorkspace()" data-i18n="ownerSpaceBtn"
           class="hidden px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition">
           Espace Propriétaire
@@ -529,7 +528,7 @@
   </aside>
 
   <!-- =====================================================================
-       BANDEAU DE RACCOURCIS RAPIDES (S'AFFICHE QUAND CONNECTÉ)
+       BANDEAU DE RACCOURCIS RAPIDES
        ===================================================================== -->
   <div id="quick-subnav" class="hidden bg-white border-b border-slate-200 no-print">
     <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto text-xs font-semibold">
@@ -592,7 +591,7 @@
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <h3 data-i18n="loginTitle" class="text-lg font-bold text-slate-900">Se connecter</h3>
           <p data-i18n="loginSub" class="text-xs text-slate-500">
-            Connectez-vous avec votre compte Supabase Auth (e-mail et mot de passe).
+            Connectez-vous avec votre compte (e-mail et mot de passe).
           </p>
 
           <form onsubmit="handleLogin(event)" class="space-y-3">
@@ -641,6 +640,8 @@
             </div>
           </div>
 
+          <p id="register-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-semibold"></p>
+
           <form id="form-register-ecole" onsubmit="handleRegisterSchool(event)" class="space-y-3">
             <div class="grid sm:grid-cols-2 gap-3">
               <div>
@@ -681,7 +682,7 @@
               </div>
             </div>
 
-            <button type="submit" data-i18n="regSchoolSubmit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+            <button type="submit" id="btn-submit-school" data-i18n="regSchoolSubmit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
               Démarrer mon essai gratuit (30 jours • 100 élèves)
             </button>
           </form>
@@ -719,7 +720,7 @@
                 class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
 
-            <button type="submit" data-i18n="regParentSubmit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
+            <button type="submit" id="btn-submit-parent" data-i18n="regParentSubmit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
               Créer mon compte Parent
             </button>
           </form>
@@ -1247,7 +1248,7 @@
   </footer>
 
   <!-- =====================================================================
-       LOGIQUE APPLICATIVE AVEC SUPABASE AUTH
+       LOGIQUE APPLICATIVE ANTI-DOUBLONS + REDIRECTION IMMÉDIATE
        ===================================================================== -->
   <script>
     const DB_KEY = "edugest_pro_platform_v11";
@@ -1261,6 +1262,27 @@
 
     let db = JSON.parse(localStorage.getItem(DB_KEY) || "null") || structuredClone(defaultDb);
     let authUser = null;
+    let isSubmittingRegistration = false;
+
+    // Nettoyage automatique d'éventuels doublons d'écoles ou parents déjà en cache
+    (function deduplicateExistingRecords() {
+      const seenSchoolEmails = new Set();
+      db.schools = (db.schools || []).filter(s => {
+        const key = (s.email || s.name || "").trim().toLowerCase();
+        if (!key || seenSchoolEmails.has(key)) return false;
+        seenSchoolEmails.add(key);
+        return true;
+      });
+      const seenParentEmails = new Set();
+      db.parents = (db.parents || []).filter(p => {
+        const key = (p.email || "").trim().toLowerCase();
+        if (!key || seenParentEmails.has(key)) return false;
+        seenParentEmails.add(key);
+        return true;
+      });
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+    })();
+
     let session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null") || {
       lang: "fr",
       role: null,
@@ -1359,6 +1381,18 @@
       box.classList.remove("hidden");
     }
 
+    function showRegisterError(message) {
+      const errEl = document.getElementById("register-error");
+      if (!errEl) return;
+      errEl.textContent = message;
+      errEl.classList.remove("hidden");
+    }
+
+    function clearRegisterError() {
+      const errEl = document.getElementById("register-error");
+      if (errEl) errEl.classList.add("hidden");
+    }
+
     function toggleDrawer() {
       const drawer = document.getElementById("nav-drawer");
       const backdrop = document.getElementById("drawer-backdrop");
@@ -1385,26 +1419,31 @@
           : "Connectez-vous d'abord avec votre compte propriétaire Supabase Auth.");
         return;
       }
+      session.role = "owner";
+      persistSession();
       navigateTo("proprietaire");
     }
 
     async function syncAuthSession(user) {
       authUser = user || null;
       if (isOwnerAuthenticated()) {
-        session.role = "owner";
-        session.activeView = "proprietaire";
-        sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-        renderAll();
-        navigateTo("proprietaire");
+        if (session.role !== "ecole" && session.role !== "enseignant" && session.role !== "parent") {
+          session.role = "owner";
+          session.activeView = "proprietaire";
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+          renderAll();
+          navigateTo("proprietaire");
+          return;
+        }
       } else if (session.role === "owner") {
         session.role = null;
         session.activeView = "auth";
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
         renderAll();
         navigateTo("auth");
-      } else {
-        renderAll();
+        return;
       }
+      renderAll();
     }
 
     async function initSupabaseAuth() {
@@ -1472,6 +1511,7 @@
     }
 
     function switchRegisterTab(tab) {
+      clearRegisterError();
       const formEcole = document.getElementById("form-register-ecole");
       const formParent = document.getElementById("form-register-parent");
       const btnEcole = document.getElementById("reg-tab-ecole");
@@ -1492,6 +1532,10 @@
 
     function handleRegisterSchool(e) {
       e.preventDefault();
+      if (isSubmittingRegistration) return;
+      clearRegisterError();
+
+      const isEn = session.lang === "en";
       const name = document.getElementById("reg-school-name").value.trim();
       const countryCode = document.getElementById("reg-school-country").value;
       const countryObj = WEST_AFRICA_COUNTRIES.find(c => c.code === countryCode);
@@ -1499,59 +1543,116 @@
       const phone = document.getElementById("reg-school-phone").value.trim();
       const email = document.getElementById("reg-school-email").value.trim().toLowerCase();
 
-      const newSchool = {
-        id: `SCH-${Date.now()}`,
-        name,
-        country: countryCode,
-        countryName: countryObj ? countryObj.name : countryCode,
-        city,
-        phone,
-        email,
-        plan: "Free (30 jours)",
-        trialStartAt: Date.now(),
-        zapierWebhookUrl: "",
-        classes: [],
-        students: [],
-        announcements: [],
-        scheduleAlerts: [],
-        discussions: []
-      };
+      // Vérification anti-doublon par adresse e-mail ou nom d'établissement
+      const existingSchool = db.schools.find(
+        s => (s.email || "").trim().toLowerCase() === email
+      );
+      if (existingSchool) {
+        showRegisterError(
+          isEn
+            ? `An account with email "${email}" already exists (${existingSchool.name}). Please use "Sign In" on the left.`
+            : `Un compte avec l'adresse "${email}" existe déjà (${existingSchool.name}). Utilisez le formulaire « Se connecter » à gauche.`
+        );
+        return;
+      }
 
-      db.schools.push(newSchool);
-      logActivity(`Nouvel établissement / New school: ${name} (${city}, ${newSchool.countryName})`);
-      session.role = "ecole";
-      session.schoolId = newSchool.id;
-      session.parentEmail = null;
-      session.activeView = "ecole";
-      persistDb();
-      persistSession();
-      navigateTo("ecole");
-      showNotice(session.lang === "en"
-        ? `Account created for "${name}" with a 30-day free trial (up to 100 students).`
-        : `Compte créé pour "${name}" avec 30 jours d'essai gratuit (jusqu'à 100 élèves).`);
+      isSubmittingRegistration = true;
+      const submitBtn = document.getElementById("btn-submit-school");
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const newSchool = {
+          id: `SCH-${Date.now()}`,
+          name,
+          country: countryCode,
+          countryName: countryObj ? countryObj.name : countryCode,
+          city,
+          phone,
+          email,
+          plan: "Free (30 jours)",
+          trialStartAt: Date.now(),
+          zapierWebhookUrl: "",
+          classes: [],
+          students: [],
+          announcements: [],
+          scheduleAlerts: [],
+          discussions: []
+        };
+
+        db.schools.push(newSchool);
+        logActivity(`Nouvel établissement / New school: ${name} (${city}, ${newSchool.countryName})`);
+
+        session.role = "ecole";
+        session.schoolId = newSchool.id;
+        session.parentEmail = null;
+        session.activeView = "ecole";
+
+        document.getElementById("form-register-ecole").reset();
+        persistDb();
+        persistSession();
+        navigateTo("ecole");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showNotice(
+          isEn
+            ? `Account created for "${name}" with a 30-day free trial (up to 100 students).`
+            : `Compte créé pour "${name}" avec 30 jours d'essai gratuit (jusqu'à 100 élèves).`
+        );
+      } finally {
+        isSubmittingRegistration = false;
+        if (submitBtn) submitBtn.disabled = false;
+      }
     }
 
     function handleRegisterParent(e) {
       e.preventDefault();
+      if (isSubmittingRegistration) return;
+      clearRegisterError();
+
+      const isEn = session.lang === "en";
       const fullName = document.getElementById("reg-parent-name").value.trim();
       const phone = document.getElementById("reg-parent-phone").value.trim();
       const email = document.getElementById("reg-parent-email").value.trim().toLowerCase();
       const matricule = document.getElementById("reg-parent-matricule").value.trim().toUpperCase();
 
-      db.parents.push({ fullName, phone, email, matricule });
-      logActivity(`Parent registered: ${fullName} (${email}).`);
-      session.role = "parent";
-      session.schoolId = null;
-      session.parentEmail = email;
-      session.activeView = "parent";
-      if (matricule) {
-        document.getElementById("parent-lookup-input").value = matricule;
+      const existingParent = db.parents.find(
+        p => (p.email || "").trim().toLowerCase() === email
+      );
+      if (existingParent) {
+        showRegisterError(
+          isEn
+            ? `A parent account with email "${email}" already exists. Please use "Sign In" on the left.`
+            : `Un compte parent avec l'adresse "${email}" existe déjà. Utilisez « Se connecter » à gauche.`
+        );
+        return;
       }
-      persistDb();
-      persistSession();
-      navigateTo("parent");
-      if (matricule) lookupStudentRecord();
-      showNotice(session.lang === "en" ? `Parent account created for ${fullName}.` : `Compte parent créé pour ${fullName}.`);
+
+      isSubmittingRegistration = true;
+      const submitBtn = document.getElementById("btn-submit-parent");
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        db.parents.push({ fullName, phone, email, matricule });
+        logActivity(`Parent registered: ${fullName} (${email}).`);
+
+        session.role = "parent";
+        session.schoolId = null;
+        session.parentEmail = email;
+        session.activeView = "parent";
+        if (matricule) {
+          document.getElementById("parent-lookup-input").value = matricule;
+        }
+
+        document.getElementById("form-register-parent").reset();
+        persistDb();
+        persistSession();
+        navigateTo("parent");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (matricule) lookupStudentRecord();
+        showNotice(isEn ? `Parent account created for ${fullName}.` : `Compte parent créé pour ${fullName}.`);
+      } finally {
+        isSubmittingRegistration = false;
+        if (submitBtn) submitBtn.disabled = false;
+      }
     }
 
     async function handleLogin(e) {
@@ -1562,7 +1663,7 @@
       const errEl = document.getElementById("login-error");
       const isEn = session.lang === "en";
 
-      if (role === "owner" || identifier === CONFIG.OWNER_EMAIL.toLowerCase()) {
+      if (role === "owner") {
         if (!sbClient) {
           errEl.textContent = isEn ? "Supabase client not initialized." : "Client Supabase non initialisé.";
           errEl.classList.remove("hidden");
@@ -1587,7 +1688,13 @@
           return;
         }
         errEl.classList.add("hidden");
-        await syncAuthSession(data.user);
+        authUser = data.user;
+        session.role = "owner";
+        session.schoolId = null;
+        session.parentEmail = null;
+        session.activeView = "proprietaire";
+        persistSession();
+        navigateTo("proprietaire");
         showNotice(isEn ? "Signed in as Owner via Supabase Auth." : "Connecté en tant que Propriétaire via Supabase Auth.");
         return;
       }
@@ -1604,6 +1711,7 @@
         errEl.classList.add("hidden");
         session.role = role;
         session.schoolId = school.id;
+        session.parentEmail = null;
         session.activeView = role === "ecole" ? "ecole" : "enseignant";
         persistSession();
         navigateTo(session.activeView);
@@ -1622,6 +1730,7 @@
         }
         errEl.classList.add("hidden");
         session.role = "parent";
+        session.schoolId = null;
         session.parentEmail = parent.email;
         session.activeView = "parent";
         if (parent.matricule) {
@@ -1655,7 +1764,7 @@
       if (session.schoolId) {
         return db.schools.find(s => s.id === session.schoolId) || null;
       }
-      return db.schools[0] || null;
+      return null;
     }
 
     function saveZapierUrl() {
@@ -2363,7 +2472,9 @@
 
       const currentSchool = getCurrentSchool();
       const ownerAuthed = isOwnerAuthenticated();
-      const isConnected = Boolean(session.role) || ownerAuthed;
+      const hasSchoolSession = (session.role === "ecole" || session.role === "enseignant") && Boolean(currentSchool);
+      const hasParentSession = session.role === "parent";
+      const isConnected = hasSchoolSession || hasParentSession || ownerAuthed;
       const isEn = session.lang === "en";
 
       headerOwnerBtn.classList.toggle("hidden", !ownerAuthed);
@@ -2378,23 +2489,22 @@
         drawerLogout.classList.add("hidden");
       }
 
-      const hasSchoolSession = (session.role === "ecole" || session.role === "enseignant") && Boolean(currentSchool);
       schoolSubnav.classList.toggle("hidden", !hasSchoolSession);
       schoolSubnav.classList.toggle("flex", hasSchoolSession);
-      drawerComm.classList.toggle("hidden", !isConnected);
+      drawerComm.classList.toggle("hidden", !hasSchoolSession && !hasParentSession);
 
-      if (ownerAuthed) {
-        statusEl.textContent = `${t("navOwner")} • ${authUser.email}`;
-        drawerSchool.classList.add("hidden");
-        drawerParent.classList.add("hidden");
-      } else if (hasSchoolSession) {
+      if (hasSchoolSession) {
         statusEl.textContent = `${session.role === "ecole" ? (isEn ? "School" : "École") : (isEn ? "Teacher" : "Enseignant")} : ${currentSchool.name} (${currentSchool.city})`;
         drawerSchool.classList.remove("hidden");
         drawerParent.classList.add("hidden");
-      } else if (session.role === "parent") {
+      } else if (hasParentSession) {
         statusEl.textContent = `Parent (${session.parentEmail || ""})`;
         drawerParent.classList.remove("hidden");
         drawerSchool.classList.add("hidden");
+      } else if (ownerAuthed) {
+        statusEl.textContent = `${t("navOwner")} • ${authUser.email}`;
+        drawerSchool.classList.add("hidden");
+        drawerParent.classList.add("hidden");
       } else {
         statusEl.textContent = t("neutralSession");
         drawerSchool.classList.add("hidden");
