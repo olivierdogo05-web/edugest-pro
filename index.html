@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduGest Pro — Plateforme Scolaire SaaS (Afrique de l'Ouest)</title>
+  <title>EduGest Pro — Plateforme Scolaire SaaS / School Management</title>
   <link rel="icon" href="logo.png.jpeg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -22,7 +22,7 @@
 <body class="min-h-screen flex flex-col pb-24">
 
   <!-- =====================================================================
-       CONFIGURATION CENTRALE EDUGEST PRO (ESSAI 30 JOURS • 100 ÉLÈVES)
+       CONFIGURATION CENTRALE EDUGEST PRO (SANS PIN EN DUR)
        ===================================================================== -->
   <script>
     const CONFIG = {
@@ -32,15 +32,13 @@
       SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6ZnJieHRmd2dxenRmcW5tZnVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTUxMjQsImV4cCI6MjA5MTI5MTEyNH0.1e2y3z4A5b6C7d8E9f0G1h2I3j4K5l6M7n8O9p0Q1r2",
       WEBHOOK_URL: "https://xzfrbxtfwgqztfqnmfuj.supabase.co/functions/v1/fedapay-webhook",
       RETURN_URL: "https://edugest-pro-seven.vercel.app",
-      CREATOR_PIN: "202605",
-      CREATOR_EMAIL: "acmoliesso05@gmail.com",
+      OWNER_EMAIL: "acmoliesso05@gmail.com",
       SUPPORT_EMAIL: "acmoliesso05@gmail.com",
       SUPPORT_WHATSAPP_DISPLAY: "+228 91705592",
       SUPPORT_WHATSAPP_WA: "22891705592",
       FREE_TRIAL: {
         days: 30,
-        maxStudents: 100,
-        label: "Essai Gratuit (30 jours • 100 élèves max)"
+        maxStudents: 100
       },
       FEDAPAY_LINKS: {
         basique_mensuel: "https://me.fedapay.com/edugest-basique-mois",
@@ -49,6 +47,229 @@
         pro_annuel: "https://me.fedapay.com/edugest-pro-an",
         superpro_mensuel: "https://me.fedapay.com/edugest-superpro-mois",
         superpro_annuel: "https://me.fedapay.com/edugest-superpro-an"
+      }
+    };
+
+    const I18N = {
+      fr: {
+        headerBadge: "Essai 30j • 100 élèves",
+        neutralSession: "Session non connectée — Espace neutre",
+        tariffsBtn: "30j Free & Tarifs",
+        supportBtn: "Support",
+        ownerSpaceBtn: "Espace Propriétaire",
+        menuTitle: "Menu EduGest Pro",
+        menuSub: "Toutes les fonctionnalités",
+        secAccount: "Compte & Accès",
+        navAuth: "Connexion / Inscription",
+        secSchool: "Gestion Établissement",
+        navSchool: "Tableau École, Alertes & Zapier",
+        navClasses: "Élèves par Classe (CP1 → Terminale)",
+        navTeacher: "Espace Enseignant (Présences & Notes)",
+        navAnnouncements: "Annonces & Horaires Cours → Parents",
+        secParent: "Espace Famille",
+        navParent: "Suivi Élève, Alertes Cours & Annonces",
+        secComm: "Communication",
+        navDiscussion: "Lieu de Discussion (École / Parents / Élèves)",
+        secAdmin: "Offres & Administration",
+        navPlans: "Essai 30j & Abonnements FedaPay",
+        navSupport: "Support WhatsApp & E-mail",
+        navOwner: "Espace Propriétaire",
+        logoutBtn: "Déconnexion",
+        subEcole: "Tableau École",
+        subClasses: "Élèves par Classe",
+        subTeacher: "Enseignants",
+        subAnn: "Annonces & Horaires Cours",
+        subDisc: "Discussion",
+        subParent: "Espace Parent",
+        subOwner: "Espace Propriétaire",
+        heroTag: "Essai Gratuit 30 Jours • Jusqu'à 100 Élèves • Toutes Fonctionnalités Actives",
+        heroTitle: "Testez EduGest Pro gratuitement pendant 30 jours avant de choisir votre abonnement.",
+        heroDesc: "Chaque établissement démarre sur son espace dédié avec 30 jours d'essai gratuit jusqu'à 100 élèves, notifications de début et fin des cours (matin & après-midi) pour les parents, connexion Zapier / Gmail, gestion par classe (CP1 à Terminale), reçus PDF et espace de discussion.",
+        loginTitle: "Se connecter",
+        loginSub: "Connectez-vous avec votre adresse e-mail ou votre numéro de téléphone enregistré.",
+        accountType: "Type de compte",
+        roleSchool: "Direction / École",
+        roleTeacher: "Enseignant",
+        roleParent: "Parent d'élève",
+        emailOrPhone: "E-mail ou Numéro de téléphone *",
+        passwordLabel: "Mot de passe *",
+        loginSubmit: "Connexion sécurisée",
+        registerTitle: "Créer un compte",
+        tabRegSchool: "Inscription Établissement (30j Free)",
+        tabRegParent: "Inscription Parent",
+        schoolNameLabel: "Nom de l'établissement *",
+        countryLabel: "Pays (Afrique de l'Ouest) *",
+        cityLabel: "Ville / Localité *",
+        phoneLabel: "Numéro de téléphone / Mobile Money *",
+        officialEmailLabel: "Adresse e-mail officielle *",
+        passwordMinLabel: "Mot de passe *",
+        regSchoolSubmit: "Démarrer mon essai gratuit (30 jours • 100 élèves)",
+        parentNameLabel: "Nom complet du parent *",
+        parentPhoneLabel: "Numéro de téléphone *",
+        parentEmailLabel: "Adresse e-mail *",
+        parentMatLabel: "Matricule de l'élève (si connu)",
+        regParentSubmit: "Créer mon compte Parent",
+        schoolSpaceTag: "Espace Établissement Isolé",
+        viewByClassBtn: "Voir par classe (CP1 → Terminale)",
+        plansBtn: "Abonnements",
+        bellTag: "Alerte Parents en Temps Réel",
+        bellTitle: "Notifier les parents : Début & Fin des cours (Matin / Après-midi)",
+        bellDesc: "Envoyez un signal instantané aux parents (dans l'application et via Zapier / Gmail) pour qu'ils viennent chercher leur enfant.",
+        allClassesOpt: "Toutes les classes",
+        btnMorningStart: "🌅 Début cours (Matin)",
+        subMorningStart: "Notifier l'entrée du matin",
+        btnMorningEnd: "☀️ Fin cours (Matin)",
+        subMorningEnd: "Sortie de midi / pause",
+        btnAfternoonStart: "🌤️ Début cours (Après-midi)",
+        subAfternoonStart: "Reprise de l'après-midi",
+        btnAfternoonEnd: "🌆 Fin cours (Après-midi)",
+        subAfternoonEnd: "Appel aux parents pour sortie",
+        zapTag: "Automatisation E-mail (Zapier • Gmail)",
+        zapTitle: "Connecter votre Webhook Zapier / Gmail",
+        zapDesc: "Collez l'URL générée dans Zapier puis cliquez sur Enregistrer et Tester Zapier.",
+        saveBtn: "Enregistrer",
+        testZapBtn: "Tester Zapier",
+        kpiClasses: "Classes créées",
+        kpiStudents: "Élèves / Quota",
+        kpiPaid: "Écolages réglés",
+        kpiRevenue: "Recettes enregistrées",
+        addClassTitle: "Créer une classe (Niveaux Afrique de l'Ouest)",
+        addClassBtn: "Ajouter classe",
+        addStudentTitle: "Inscrire un nouvel élève",
+        addStudentBtn: "Inscrire l'élève & Générer matricule",
+        proofsTitle: "Preuves & Reçus envoyés par les parents (À vérifier)",
+        proofsSub: "Vérifiez si l'argent a bien été reçu avant de valider et débloquer le reçu PDF.",
+        registryTitle: "Registre des élèves & Reçus PDF",
+        thMatricule: "Matricule",
+        thStudent: "Élève",
+        thClass: "Classe",
+        thFee: "Écolage",
+        thActions: "Validation & Reçu PDF",
+        thPresence: "Présence",
+        thGrade: "Note / 20",
+        statusPaid: "Réglé",
+        statusPending: "En attente",
+        presentLabel: "Présent(e)",
+        absentLabel: "Absent(e)",
+        aiBtn: "Assistant IA",
+        aiHeaderTitle: "Assistant IA EduGest Pro",
+        aiHeaderSub: "Analyse & assistance en direct",
+        aiWelcome: "Bonjour ! Je suis l'Assistant IA d'EduGest Pro. Posez-moi n'importe quelle question sur votre école, les horaires de début/fin des cours, Zapier/Gmail, les paiements, les reçus PDF ou l'essai gratuit de 30 jours.",
+        aiQuick1: "Bilan école",
+        aiQuick2: "Écolages",
+        aiQuick3: "Alertes cours",
+        aiPlaceholder: "Posez votre question ici...",
+        aiSend: "Envoyer"
+      },
+      en: {
+        headerBadge: "30-Day Trial • 100 Students",
+        neutralSession: "Not signed in — Neutral workspace",
+        tariffsBtn: "30d Free & Pricing",
+        supportBtn: "Support",
+        ownerSpaceBtn: "Owner Space",
+        menuTitle: "EduGest Pro Menu",
+        menuSub: "All features",
+        secAccount: "Account & Access",
+        navAuth: "Sign In / Sign Up",
+        secSchool: "School Management",
+        navSchool: "School Dashboard, Alerts & Zapier",
+        navClasses: "Students by Class (CP1 → Terminale)",
+        navTeacher: "Teacher Portal (Attendance & Grades)",
+        navAnnouncements: "Announcements & Class Bell → Parents",
+        secParent: "Family Portal",
+        navParent: "Student Tracking, Class Alerts & News",
+        secComm: "Communication",
+        navDiscussion: "Discussion Room (School / Parents / Students)",
+        secAdmin: "Plans & Administration",
+        navPlans: "30d Free Trial & FedaPay Plans",
+        navSupport: "WhatsApp & Email Support",
+        navOwner: "Owner Space",
+        logoutBtn: "Log Out",
+        subEcole: "School Dashboard",
+        subClasses: "Students by Class",
+        subTeacher: "Teachers",
+        subAnn: "Announcements & Bell",
+        subDisc: "Discussion",
+        subParent: "Parent Portal",
+        subOwner: "Owner Space",
+        heroTag: "30-Day Free Trial • Up to 100 Students • All Features Unlocked",
+        heroTitle: "Try EduGest Pro free for 30 days before choosing your subscription plan.",
+        heroDesc: "Every school starts in its isolated workspace with a 30-day free trial up to 100 students, morning & afternoon class start/end notifications for parents, Zapier / Gmail integration, class directories (CP1 to Terminale), PDF receipts, and school discussions.",
+        loginTitle: "Sign In",
+        loginSub: "Sign in with your registered email address or phone number.",
+        accountType: "Account type",
+        roleSchool: "Principal / School",
+        roleTeacher: "Teacher",
+        roleParent: "Parent",
+        emailOrPhone: "Email or Phone Number *",
+        passwordLabel: "Password *",
+        loginSubmit: "Secure Sign In",
+        registerTitle: "Create an Account",
+        tabRegSchool: "School Registration (30d Free)",
+        tabRegParent: "Parent Registration",
+        schoolNameLabel: "School Name *",
+        countryLabel: "Country (West Africa) *",
+        cityLabel: "City / Town *",
+        phoneLabel: "Phone / Mobile Money Number *",
+        officialEmailLabel: "Official Email Address *",
+        passwordMinLabel: "Password *",
+        regSchoolSubmit: "Start my free trial (30 days • 100 students)",
+        parentNameLabel: "Parent Full Name *",
+        parentPhoneLabel: "Phone Number *",
+        parentEmailLabel: "Email Address *",
+        parentMatLabel: "Student ID / Matricule (if known)",
+        regParentSubmit: "Create Parent Account",
+        schoolSpaceTag: "Isolated School Workspace",
+        viewByClassBtn: "View by class (CP1 → Terminale)",
+        plansBtn: "Subscriptions",
+        bellTag: "Real-Time Parent Alerts",
+        bellTitle: "Notify Parents: Class Start & Dismissal (Morning / Afternoon)",
+        bellDesc: "Send an instant alert to parents (in-app and via Zapier / Gmail) so they know when to pick up their child.",
+        allClassesOpt: "All classes",
+        btnMorningStart: "🌅 Morning Classes Start",
+        subMorningStart: "Notify morning arrival",
+        btnMorningEnd: "☀️ Morning Classes End",
+        subMorningEnd: "Midday break / pickup",
+        btnAfternoonStart: "🌤️ Afternoon Classes Start",
+        subAfternoonStart: "Afternoon session resumed",
+        btnAfternoonEnd: "🌆 Afternoon Dismissal",
+        subAfternoonEnd: "Notify parents for pickup",
+        zapTag: "Email Automation (Zapier • Gmail)",
+        zapTitle: "Connect your Zapier / Gmail Webhook",
+        zapDesc: "Paste your Zapier Catch Hook URL below, then click Save and Test Zapier.",
+        saveBtn: "Save",
+        testZapBtn: "Test Zapier",
+        kpiClasses: "Classes created",
+        kpiStudents: "Students / Quota",
+        kpiPaid: "Tuition paid",
+        kpiRevenue: "Recorded revenue",
+        addClassTitle: "Create a Class (West Africa Levels)",
+        addClassBtn: "Add Class",
+        addStudentTitle: "Enroll a New Student",
+        addStudentBtn: "Enroll Student & Generate ID",
+        proofsTitle: "Payment Proofs Sent by Parents (To Verify)",
+        proofsSub: "Confirm funds were received before approving and unlocking the PDF receipt.",
+        registryTitle: "Student Registry & PDF Receipts",
+        thMatricule: "Student ID",
+        thStudent: "Student",
+        thClass: "Class",
+        thFee: "Tuition",
+        thActions: "Approval & PDF Receipt",
+        thPresence: "Attendance",
+        thGrade: "Grade / 20",
+        statusPaid: "Paid",
+        statusPending: "Pending",
+        presentLabel: "Present",
+        absentLabel: "Absent",
+        aiBtn: "AI Assistant",
+        aiHeaderTitle: "EduGest Pro AI Assistant",
+        aiHeaderSub: "Live analytics & help",
+        aiWelcome: "Hello! I am the EduGest Pro AI Assistant. Ask me anything about your school stats, morning/afternoon class dismissal alerts, Zapier/Gmail, tuition payments, PDF receipts, or the 30-day free trial.",
+        aiQuick1: "School summary",
+        aiQuick2: "Tuition status",
+        aiQuick3: "Class alerts",
+        aiPlaceholder: "Type your question here...",
+        aiSend: "Send"
       }
     };
 
@@ -71,7 +292,7 @@
     ];
 
     const SCHOOL_LEVELS = [
-      "Maternelle / Garderie", "CP1", "CP2", "CE1", "CE2", "CM1", "CM2",
+      "CP1", "CP2", "CE1", "CE2", "CM1", "CM2",
       "6ème", "5ème", "4ème", "3ème",
       "2nde A", "2nde D", "1ère A", "1ère D", "Terminale A", "Terminale D"
     ];
@@ -81,58 +302,82 @@
         id: "basique",
         name: "Basique",
         badge: "Démarrage",
+        badgeEn: "Starter",
         maxStudents: 350,
-        desc: "Jusqu'à 350 élèves et classes illimitées : gestion par classe (CP1 à Terminale), présences, notes, annonces, reçus PDF et espace parent.",
+        desc: "Jusqu'à 350 élèves et classes illimitées : gestion par classe (CP1 à Terminale), notifications horaires cours, reçus PDF et espace parent.",
+        descEn: "Up to 350 students and unlimited classes: class management (CP1 to Terminale), class start/end alerts, PDF receipts, and parent portal.",
         monthlyPrice: 15000,
         annualPrice: 150000,
         features: [
           "Jusqu'à 350 élèves & classes illimitées",
-          "Vue par classe (CP1 à Terminale) & matricules",
+          "Notifications début & fin des cours (Matin / Après-midi)",
           "Reçus d'écolage PDF, annonces & discussion",
           "Espace parent & suivi pédagogique"
+        ],
+        featuresEn: [
+          "Up to 350 students & unlimited classes",
+          "Morning & afternoon class start/dismissal alerts",
+          "PDF tuition receipts, announcements & discussion",
+          "Parent portal & academic tracking"
         ]
       },
       {
         id: "pro",
         name: "Pro",
         badge: "Le plus choisi",
+        badgeEn: "Most Popular",
         popular: true,
         maxStudents: 1200,
-        desc: "Jusqu'à 1 200 élèves et classes illimitées : tout Basique + validation des paiements parents, reçus PDF, bulletins et discussions de classe.",
+        desc: "Jusqu'à 1 200 élèves et classes illimitées : tout Basique + validation des paiements parents, alertes horaires par classe et reçus PDF.",
+        descEn: "Up to 1,200 students and unlimited classes: everything in Basique + parent payment proof approval, class bell alerts, and PDF receipts.",
         monthlyPrice: 30000,
         annualPrice: 300000,
         features: [
           "Jusqu'à 1 200 élèves & classes illimitées",
+          "Alertes horaires début/fin cours & sortie des élèves",
           "Validation des preuves de paiement & reçus PDF",
-          "Annonces instantanées aux parents & discussions",
           "Suivi des présences, notes & espace parent"
+        ],
+        featuresEn: [
+          "Up to 1,200 students & unlimited classes",
+          "Real-time class start & dismissal alerts",
+          "Parent payment proof verification & PDF receipts",
+          "Attendance, grades & parent portal"
         ]
       },
       {
         id: "superpro",
         name: "Super Pro",
         badge: "Multi-cycles",
+        badgeEn: "Multi-campus",
         maxStudents: Infinity,
         desc: "Élèves, classes, enseignants et multi-cycles illimités : comptabilité scolaire complète et assistance prioritaire 7j/7.",
+        descEn: "Unlimited students, classes, teachers, and cycles: complete school accounting and 7/7 priority support.",
         monthlyPrice: 55000,
         annualPrice: 550000,
         features: [
           "Élèves, classes, enseignants & multi-cycles illimités",
           "Multi-comptes direction, enseignants & parents",
-          "Reçus PDF illimités, annonces & salons de discussion",
+          "Notifications horaires illimitées, reçus PDF & discussion",
           "Assistance prioritaire WhatsApp & téléphone 7j/7"
+        ],
+        featuresEn: [
+          "Unlimited students, classes, teachers & cycles",
+          "Multi-account principal, teacher & parent access",
+          "Unlimited class bell alerts, PDF receipts & discussion",
+          "Priority WhatsApp & phone support 7/7"
         ]
       }
     ];
   </script>
 
   <!-- =====================================================================
-       EN-TÊTE AVEC BOUTON TROIS BARRES (MENU HAMBURGER)
+       EN-TÊTE AVEC MENU TROIS BARRES + SÉLECTEUR FR/EN + ACCÈS PROPRIÉTAIRE
        ===================================================================== -->
   <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md no-print">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <button onclick="toggleDrawer()" aria-label="Ouvrir le menu des fonctionnalités"
+        <button type="button" onclick="toggleDrawer()" aria-label="Menu"
           class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition shrink-0 flex flex-col justify-center gap-1.5 w-10 h-10">
           <span class="block w-5 h-0.5 bg-emerald-400 rounded"></span>
           <span class="block w-5 h-0.5 bg-white rounded"></span>
@@ -145,7 +390,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="font-bold text-base sm:text-lg tracking-tight truncate">EduGest Pro</h1>
-            <span class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-medium">
+            <span data-i18n="headerBadge" class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-medium">
               Essai 30j • 100 élèves
             </span>
           </div>
@@ -156,12 +401,24 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="navigateTo('abonnements')"
-          class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-amber-400/15 text-amber-300 border border-amber-400/30 text-xs font-semibold hover:bg-amber-400/25 transition">
-          30j Free & Tarifs
+        <div class="inline-flex bg-slate-800 p-0.5 rounded-xl border border-slate-700 text-[11px] font-bold">
+          <button type="button" id="lang-btn-fr" onclick="setAppLanguage('fr')"
+            class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white transition">
+            FR
+          </button>
+          <button type="button" id="lang-btn-en" onclick="setAppLanguage('en')"
+            class="px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">
+            EN
+          </button>
+        </div>
+
+        <button type="button" onclick="openOwnerWorkspace()" data-i18n="ownerSpaceBtn"
+          class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition">
+          Espace Propriétaire
         </button>
-        <button onclick="openSupportModal()"
-          class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-semibold transition">
+
+        <button type="button" onclick="openSupportModal()" data-i18n="supportBtn"
+          class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-semibold transition">
           Support
         </button>
       </div>
@@ -169,7 +426,7 @@
   </header>
 
   <!-- =====================================================================
-       TIROIR LATÉRAL DES TROIS BARRES (TOUTES LES FONCTIONNALITÉS)
+       TIROIR LATÉRAL DES TROIS BARRES
        ===================================================================== -->
   <div id="drawer-backdrop" onclick="toggleDrawer()" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 no-print"></div>
   <aside id="nav-drawer"
@@ -179,77 +436,85 @@
         <div class="flex items-center gap-2.5">
           <img src="logo.png.jpeg" alt="EduGest Pro" class="w-9 h-9 rounded-lg object-cover border border-slate-700" />
           <div>
-            <div class="font-bold text-sm">Menu EduGest Pro</div>
-            <div class="text-[11px] text-emerald-400">Toutes les fonctionnalités</div>
+            <div data-i18n="menuTitle" class="font-bold text-sm">Menu EduGest Pro</div>
+            <div data-i18n="menuSub" class="text-[11px] text-emerald-400">Toutes les fonctionnalités</div>
           </div>
         </div>
-        <button onclick="toggleDrawer()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+        <button type="button" onclick="toggleDrawer()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-xs">
+        <span class="text-slate-300 font-semibold">Langue / Language</span>
+        <div class="inline-flex bg-slate-900 p-0.5 rounded-lg">
+          <button type="button" onclick="setAppLanguage('fr')" id="drawer-lang-fr" class="px-2.5 py-1 rounded-md bg-emerald-600 text-white font-bold">Français</button>
+          <button type="button" onclick="setAppLanguage('en')" id="drawer-lang-en" class="px-2.5 py-1 rounded-md text-slate-300 font-bold">English</button>
+        </div>
       </div>
 
       <div class="space-y-1 text-xs font-semibold">
-        <div class="px-2 py-1 text-[10px] uppercase tracking-wider text-slate-400">Compte & Accès</div>
-        <button onclick="selectDrawerView('auth')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
-          <span>Connexion / Inscription</span>
+        <div data-i18n="secAccount" class="px-2 py-1 text-[10px] uppercase tracking-wider text-slate-400">Compte & Accès</div>
+        <button type="button" onclick="selectDrawerView('auth')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
+          <span data-i18n="navAuth">Connexion / Inscription</span>
           <span class="text-slate-500">→</span>
+        </button>
+        <button type="button" onclick="toggleDrawer(); openOwnerWorkspace();" class="w-full text-left px-3 py-2.5 rounded-xl bg-purple-950/70 hover:bg-purple-900/70 text-purple-200 border border-purple-700/40 flex items-center justify-between">
+          <span data-i18n="navOwner">Espace Propriétaire</span>
+          <span>→</span>
         </button>
       </div>
 
       <div id="drawer-school-section" class="hidden space-y-1 text-xs font-semibold">
-        <div class="px-2 py-1 text-[10px] uppercase tracking-wider text-emerald-400">Gestion Établissement</div>
-        <button onclick="selectDrawerView('ecole')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
-          <span>Tableau École & Validation Paiements</span>
+        <div data-i18n="secSchool" class="px-2 py-1 text-[10px] uppercase tracking-wider text-emerald-400">Gestion Établissement</div>
+        <button type="button" onclick="selectDrawerView('ecole')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
+          <span data-i18n="navSchool">Tableau École, Alertes & Zapier</span>
           <span class="text-emerald-400">→</span>
         </button>
-        <button onclick="selectDrawerView('classes')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
-          <span>Élèves par Classe (CP1 → Terminale)</span>
+        <button type="button" onclick="selectDrawerView('classes')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
+          <span data-i18n="navClasses">Élèves par Classe (CP1 → Terminale)</span>
           <span class="text-emerald-400">→</span>
         </button>
-        <button onclick="selectDrawerView('enseignant')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
-          <span>Espace Enseignant (Présences & Notes)</span>
+        <button type="button" onclick="selectDrawerView('enseignant')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
+          <span data-i18n="navTeacher">Espace Enseignant (Présences & Notes)</span>
           <span class="text-emerald-400">→</span>
         </button>
-        <button onclick="selectDrawerView('annonces')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
-          <span>Annonces Direction → Parents</span>
+        <button type="button" onclick="selectDrawerView('annonces')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
+          <span data-i18n="navAnnouncements">Annonces & Horaires Cours → Parents</span>
           <span class="text-emerald-400">→</span>
         </button>
       </div>
 
       <div id="drawer-parent-section" class="hidden space-y-1 text-xs font-semibold">
-        <div class="px-2 py-1 text-[10px] uppercase tracking-wider text-sky-400">Espace Famille</div>
-        <button onclick="selectDrawerView('parent')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
-          <span>Suivi Élève, Preuve Paiement & Annonces</span>
+        <div data-i18n="secParent" class="px-2 py-1 text-[10px] uppercase tracking-wider text-sky-400">Espace Famille</div>
+        <button type="button" onclick="selectDrawerView('parent')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
+          <span data-i18n="navParent">Suivi Élève, Alertes Cours & Annonces</span>
           <span class="text-sky-400">→</span>
         </button>
       </div>
 
       <div id="drawer-community-section" class="hidden space-y-1 text-xs font-semibold">
-        <div class="px-2 py-1 text-[10px] uppercase tracking-wider text-amber-400">Communication</div>
-        <button onclick="selectDrawerView('discussion')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
-          <span>Lieu de Discussion (École / Parents / Élèves)</span>
+        <div data-i18n="secComm" class="px-2 py-1 text-[10px] uppercase tracking-wider text-amber-400">Communication</div>
+        <button type="button" onclick="selectDrawerView('discussion')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
+          <span data-i18n="navDiscussion">Lieu de Discussion (École / Parents / Élèves)</span>
           <span class="text-amber-400">→</span>
         </button>
       </div>
 
       <div class="space-y-1 text-xs font-semibold">
-        <div class="px-2 py-1 text-[10px] uppercase tracking-wider text-slate-400">Offres & Administration</div>
-        <button onclick="selectDrawerView('abonnements')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 text-amber-300 flex items-center justify-between">
-          <span>Essai 30j & Abonnements FedaPay</span>
+        <div data-i18n="secAdmin" class="px-2 py-1 text-[10px] uppercase tracking-wider text-slate-400">Offres & Administration</div>
+        <button type="button" onclick="selectDrawerView('abonnements')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 text-amber-300 flex items-center justify-between">
+          <span data-i18n="navPlans">Essai 30j & Abonnements FedaPay</span>
           <span>→</span>
         </button>
-        <button onclick="toggleDrawer(); openSupportModal();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 text-sky-300 flex items-center justify-between">
-          <span>Support WhatsApp & E-mail</span>
+        <button type="button" onclick="toggleDrawer(); openSupportModal();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 text-sky-300 flex items-center justify-between">
+          <span data-i18n="navSupport">Support WhatsApp & E-mail</span>
           <span>→</span>
-        </button>
-        <button onclick="toggleDrawer(); openOwnerModal();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 text-purple-300 flex items-center justify-between">
-          <span>Dashboard Propriétaire</span>
-          <span>🔒</span>
         </button>
       </div>
     </div>
 
     <div class="p-4 border-t border-slate-800 space-y-2 text-xs">
       <div class="text-[11px] text-slate-400">Support : +228 91705592</div>
-      <button id="drawer-logout-btn" onclick="logoutSession(); toggleDrawer();"
+      <button type="button" id="drawer-logout-btn" onclick="logoutSession(); toggleDrawer();" data-i18n="logoutBtn"
         class="hidden w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold">
         Déconnexion
       </button>
@@ -257,28 +522,34 @@
   </aside>
 
   <!-- =====================================================================
-       BANDEAU DE RACCOURCIS RAPIDES (S'AFFICHE QUAND CONNECTÉ)
+       BANDEAU DE RACCOURCIS RAPIDES
        ===================================================================== -->
-  <div id="quick-subnav" class="hidden bg-white border-b border-slate-200 no-print">
+  <div id="quick-subnav" class="bg-white border-b border-slate-200 no-print">
     <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto text-xs font-semibold">
-      <button onclick="navigateTo('ecole')" id="subnav-ecole" class="px-3 py-1.5 rounded-lg whitespace-nowrap bg-slate-900 text-white">
-        Tableau École
+      <button type="button" onclick="openOwnerWorkspace()" id="subnav-proprietaire" data-i18n="subOwner"
+        class="px-3 py-1.5 rounded-lg whitespace-nowrap bg-purple-900 text-white">
+        Espace Propriétaire
       </button>
-      <button onclick="navigateTo('classes')" id="subnav-classes" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
-        Élèves par Classe
-      </button>
-      <button onclick="navigateTo('enseignant')" id="subnav-enseignant" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
-        Enseignants
-      </button>
-      <button onclick="navigateTo('annonces')" id="subnav-annonces" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
-        Annonces
-      </button>
-      <button onclick="navigateTo('discussion')" id="subnav-discussion" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
-        Discussion
-      </button>
-      <button onclick="navigateTo('parent')" id="subnav-parent" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
-        Espace Parent
-      </button>
+      <span id="school-subnav-items" class="hidden items-center gap-2">
+        <button type="button" onclick="navigateTo('ecole')" id="subnav-ecole" data-i18n="subEcole" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
+          Tableau École
+        </button>
+        <button type="button" onclick="navigateTo('classes')" id="subnav-classes" data-i18n="subClasses" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
+          Élèves par Classe
+        </button>
+        <button type="button" onclick="navigateTo('enseignant')" id="subnav-enseignant" data-i18n="subTeacher" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
+          Enseignants
+        </button>
+        <button type="button" onclick="navigateTo('annonces')" id="subnav-annonces" data-i18n="subAnn" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
+          Annonces & Horaires Cours
+        </button>
+        <button type="button" onclick="navigateTo('discussion')" id="subnav-discussion" data-i18n="subDisc" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
+          Discussion
+        </button>
+        <button type="button" onclick="navigateTo('parent')" id="subnav-parent" data-i18n="subParent" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
+          Espace Parent
+        </button>
+      </span>
     </div>
   </div>
 
@@ -289,7 +560,7 @@
 
     <div id="flash-notice" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium flex items-center justify-between gap-2 no-print">
       <span id="flash-notice-text"></span>
-      <button onclick="document.getElementById('flash-notice').classList.add('hidden')" class="font-bold text-emerald-700">&times;</button>
+      <button type="button" onclick="document.getElementById('flash-notice').classList.add('hidden')" class="font-bold text-emerald-700">&times;</button>
     </div>
 
     <!-- VUE 1 : CONNEXION & INSCRIPTION -->
@@ -298,50 +569,50 @@
         <img src="logo.png.jpeg" alt="EduGest Pro"
           class="w-20 h-20 md:w-24 md:h-24 rounded-2xl object-cover border-2 border-emerald-400/40 shadow-xl shrink-0" />
         <div class="max-w-3xl space-y-2">
-          <span class="inline-block text-xs uppercase tracking-wider font-semibold text-emerald-400">
+          <span data-i18n="heroTag" class="inline-block text-xs uppercase tracking-wider font-semibold text-emerald-400">
             Essai Gratuit 30 Jours • Jusqu'à 100 Élèves • Toutes Fonctionnalités Actives
           </span>
-          <h2 class="text-2xl md:text-3xl font-extrabold leading-tight">
+          <h2 data-i18n="heroTitle" class="text-2xl md:text-3xl font-extrabold leading-tight">
             Testez EduGest Pro gratuitement pendant 30 jours avant de choisir votre abonnement.
           </h2>
-          <p class="text-slate-300 text-sm">
-            Chaque établissement démarre sur son espace dédié avec 30 jours d'essai gratuit jusqu'à 100 élèves, gestion par classe (CP1 à Terminale), validation des preuves de paiement parents, reçus PDF, annonces et espace de discussion.
+          <p data-i18n="heroDesc" class="text-slate-300 text-sm">
+            Chaque établissement démarre sur son espace dédié avec 30 jours d'essai gratuit jusqu'à 100 élèves, notifications de début et fin des cours (matin & après-midi) pour les parents, connexion Zapier / Gmail, gestion par classe (CP1 à Terminale), reçus PDF et espace de discussion.
           </p>
         </div>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-          <h3 class="text-lg font-bold text-slate-900">Se connecter</h3>
-          <p class="text-xs text-slate-500">
-            Connectez-vous avec votre <strong>adresse e-mail</strong> ou votre <strong>numéro de téléphone</strong> enregistré.
+          <h3 data-i18n="loginTitle" class="text-lg font-bold text-slate-900">Se connecter</h3>
+          <p data-i18n="loginSub" class="text-xs text-slate-500">
+            Connectez-vous avec votre adresse e-mail ou votre numéro de téléphone enregistré.
           </p>
 
           <form onsubmit="handleLogin(event)" class="space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Type de compte</label>
+              <label data-i18n="accountType" class="block text-xs font-semibold text-slate-700 mb-1">Type de compte</label>
               <select id="login-role" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                <option value="ecole">Direction / École</option>
-                <option value="enseignant">Enseignant</option>
-                <option value="parent">Parent d'élève</option>
+                <option value="ecole" data-i18n="roleSchool">Direction / École</option>
+                <option value="enseignant" data-i18n="roleTeacher">Enseignant</option>
+                <option value="parent" data-i18n="roleParent">Parent d'élève</option>
               </select>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail ou Numéro de téléphone *</label>
-              <input type="text" id="login-identifier" required placeholder="Ex: direction@ecole.tg ou +228 91 00 00 00"
+              <label data-i18n="emailOrPhone" class="block text-xs font-semibold text-slate-700 mb-1">E-mail ou Numéro de téléphone *</label>
+              <input type="text" id="login-identifier" required placeholder="direction@ecole.tg / +228 91 00 00 00"
                 class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Mot de passe / Code d'accès *</label>
+              <label data-i18n="passwordLabel" class="block text-xs font-semibold text-slate-700 mb-1">Mot de passe *</label>
               <input type="password" id="login-password" required placeholder="••••••••"
                 class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
             </div>
 
             <p id="login-error" class="hidden text-xs text-rose-600 font-medium"></p>
 
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
+            <button type="submit" data-i18n="loginSubmit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
               Connexion sécurisée
             </button>
           </form>
@@ -349,13 +620,13 @@
 
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-lg font-bold text-slate-900">Créer un compte</h3>
+            <h3 data-i18n="registerTitle" class="text-lg font-bold text-slate-900">Créer un compte</h3>
             <div class="inline-flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
-              <button type="button" id="reg-tab-ecole" onclick="switchRegisterTab('ecole')"
+              <button type="button" id="reg-tab-ecole" onclick="switchRegisterTab('ecole')" data-i18n="tabRegSchool"
                 class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white">
                 Inscription Établissement (30j Free)
               </button>
-              <button type="button" id="reg-tab-parent" onclick="switchRegisterTab('parent')"
+              <button type="button" id="reg-tab-parent" onclick="switchRegisterTab('parent')" data-i18n="tabRegParent"
                 class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">
                 Inscription Parent
               </button>
@@ -365,12 +636,12 @@
           <form id="form-register-ecole" onsubmit="handleRegisterSchool(event)" class="space-y-3">
             <div class="grid sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nom de l'établissement *</label>
-                <input type="text" id="reg-school-name" required placeholder="Ex: Groupe Scolaire Lumière"
+                <label data-i18n="schoolNameLabel" class="block text-xs font-semibold text-slate-700 mb-1">Nom de l'établissement *</label>
+                <input type="text" id="reg-school-name" required placeholder="Groupe Scolaire Lumière"
                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Pays (Afrique de l'Ouest) *</label>
+                <label data-i18n="countryLabel" class="block text-xs font-semibold text-slate-700 mb-1">Pays (Afrique de l'Ouest) *</label>
                 <select id="reg-school-country" onchange="syncCountryPhone('reg-school-country', 'reg-school-phone')"
                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
               </div>
@@ -378,12 +649,12 @@
 
             <div class="grid sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Ville / Localité *</label>
-                <input type="text" id="reg-school-city" required placeholder="Ex: Lomé"
+                <label data-i18n="cityLabel" class="block text-xs font-semibold text-slate-700 mb-1">Ville / Localité *</label>
+                <input type="text" id="reg-school-city" required placeholder="Lomé"
                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Numéro de téléphone / Mobile Money *</label>
+                <label data-i18n="phoneLabel" class="block text-xs font-semibold text-slate-700 mb-1">Numéro de téléphone / Mobile Money *</label>
                 <input type="tel" id="reg-school-phone" required placeholder="+228 90 00 00 00"
                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
               </div>
@@ -391,18 +662,18 @@
 
             <div class="grid sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Adresse e-mail officielle *</label>
+                <label data-i18n="officialEmailLabel" class="block text-xs font-semibold text-slate-700 mb-1">Adresse e-mail officielle *</label>
                 <input type="email" id="reg-school-email" required placeholder="contact@etablissement.org"
                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Mot de passe *</label>
-                <input type="password" id="reg-school-password" required minlength="6" placeholder="Minimum 6 caractères"
+                <label data-i18n="passwordMinLabel" class="block text-xs font-semibold text-slate-700 mb-1">Mot de passe *</label>
+                <input type="password" id="reg-school-password" required minlength="6" placeholder="••••••••"
                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
               </div>
             </div>
 
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+            <button type="submit" data-i18n="regSchoolSubmit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
               Démarrer mon essai gratuit (30 jours • 100 élèves)
             </button>
           </form>
@@ -410,12 +681,12 @@
           <form id="form-register-parent" onsubmit="handleRegisterParent(event)" class="hidden space-y-3">
             <div class="grid sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nom complet du parent *</label>
-                <input type="text" id="reg-parent-name" required placeholder="Ex: Kodjo Mensah"
+                <label data-i18n="parentNameLabel" class="block text-xs font-semibold text-slate-700 mb-1">Nom complet du parent *</label>
+                <input type="text" id="reg-parent-name" required placeholder="Kodjo Mensah"
                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Numéro de téléphone *</label>
+                <label data-i18n="parentPhoneLabel" class="block text-xs font-semibold text-slate-700 mb-1">Numéro de téléphone *</label>
                 <input type="tel" id="reg-parent-phone" required placeholder="+228 91 00 00 00"
                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
               </div>
@@ -423,24 +694,24 @@
 
             <div class="grid sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Adresse e-mail *</label>
+                <label data-i18n="parentEmailLabel" class="block text-xs font-semibold text-slate-700 mb-1">Adresse e-mail *</label>
                 <input type="email" id="reg-parent-email" required placeholder="parent@exemple.com"
                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Matricule de l'élève (si connu)</label>
-                <input type="text" id="reg-parent-matricule" placeholder="Ex: ELV-001"
+                <label data-i18n="parentMatLabel" class="block text-xs font-semibold text-slate-700 mb-1">Matricule de l'élève (si connu)</label>
+                <input type="text" id="reg-parent-matricule" placeholder="ELV-001"
                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Mot de passe *</label>
-              <input type="password" id="reg-parent-password" required minlength="6" placeholder="Minimum 6 caractères"
+              <label data-i18n="passwordMinLabel" class="block text-xs font-semibold text-slate-700 mb-1">Mot de passe *</label>
+              <input type="password" id="reg-parent-password" required minlength="6" placeholder="••••••••"
                 class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
 
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
+            <button type="submit" data-i18n="regParentSubmit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
               Créer mon compte Parent
             </button>
           </form>
@@ -452,7 +723,7 @@
     <section id="view-ecole" class="hidden fade-in space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="text-xs font-semibold uppercase text-emerald-600">Espace Établissement Isolé</span>
+          <span data-i18n="schoolSpaceTag" class="text-xs font-semibold uppercase text-emerald-600">Espace Établissement Isolé</span>
           <h2 id="ecole-dash-title" class="text-xl font-extrabold text-slate-900">Établissement</h2>
           <p id="ecole-dash-meta" class="text-xs text-slate-500"></p>
         </div>
@@ -460,56 +731,107 @@
           <span id="ecole-plan-badge" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-900">
             Free : 30 jours • 100 élèves max
           </span>
-          <button onclick="navigateTo('classes')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
+          <button type="button" onclick="navigateTo('classes')" data-i18n="viewByClassBtn" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
             Voir par classe (CP1 → Terminale)
           </button>
-          <button onclick="navigateTo('abonnements')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+          <button type="button" onclick="navigateTo('abonnements')" data-i18n="plansBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
             Abonnements
           </button>
         </div>
       </div>
 
-      <div id="ecole-trial-banner" class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex flex-wrap items-center justify-between gap-2">
-        <span id="ecole-trial-text">
-          Vous utilisez l'essai gratuit de 30 jours (jusqu'à 100 élèves) avec toutes les fonctionnalités débloquées.
-        </span>
-        <button onclick="navigateTo('abonnements')" class="font-bold underline text-amber-900">
-          Voir les formules Basique / Pro / Super Pro →
-        </button>
+      <div class="bg-gradient-to-r from-sky-950 via-slate-900 to-emerald-950 text-white rounded-2xl p-5 shadow-md space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span data-i18n="bellTag" class="text-[11px] uppercase tracking-wider font-bold text-emerald-400">Alerte Parents en Temps Réel</span>
+            <h3 data-i18n="bellTitle" class="text-base font-extrabold">Notifier les parents : Début & Fin des cours (Matin / Après-midi)</h3>
+            <p data-i18n="bellDesc" class="text-xs text-slate-300">Envoyez un signal instantané aux parents (dans l'application et via Zapier / Gmail) pour qu'ils viennent chercher leur enfant.</p>
+          </div>
+          <select id="bell-target-class" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-semibold text-white">
+            <option value="ALL" data-i18n="allClassesOpt">Toutes les classes</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs font-bold">
+          <button type="button" onclick="triggerBell('morning_start')"
+            class="p-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-left transition shadow-sm">
+            <div data-i18n="btnMorningStart">🌅 Début cours (Matin)</div>
+            <div data-i18n="subMorningStart" class="text-[11px] font-normal text-emerald-100 mt-0.5">Notifier l'entrée du matin</div>
+          </button>
+
+          <button type="button" onclick="triggerBell('morning_end')"
+            class="p-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-left transition shadow-sm">
+            <div data-i18n="btnMorningEnd">☀️ Fin cours (Matin)</div>
+            <div data-i18n="subMorningEnd" class="text-[11px] font-normal text-amber-950 mt-0.5">Sortie de midi / pause</div>
+          </button>
+
+          <button type="button" onclick="triggerBell('afternoon_start')"
+            class="p-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-left transition shadow-sm">
+            <div data-i18n="btnAfternoonStart">🌤️ Début cours (Après-midi)</div>
+            <div data-i18n="subAfternoonStart" class="text-[11px] font-normal text-sky-100 mt-0.5">Reprise de l'après-midi</div>
+          </button>
+
+          <button type="button" onclick="triggerBell('afternoon_end')"
+            class="p-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-left transition shadow-sm">
+            <div data-i18n="btnAfternoonEnd">🌆 Fin cours (Après-midi)</div>
+            <div data-i18n="subAfternoonEnd" class="text-[11px] font-normal text-rose-100 mt-0.5">Appel aux parents pour sortie</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border-2 border-orange-200 shadow-sm space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span data-i18n="zapTag" class="text-[11px] font-bold uppercase text-orange-600">Automatisation E-mail (Zapier • Gmail)</span>
+            <h3 data-i18n="zapTitle" class="font-bold text-sm text-slate-900">Connecter votre Webhook Zapier / Gmail</h3>
+            <p data-i18n="zapDesc" class="text-xs text-slate-500">Collez l'URL générée dans Zapier puis cliquez sur Enregistrer et Tester Zapier.</p>
+          </div>
+          <span id="zapier-status-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Non configuré</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <input type="url" id="zapier-webhook-url" placeholder="https://hooks.zapier.com/hooks/catch/..."
+            class="flex-1 min-w-[240px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none" />
+          <button type="button" onclick="saveZapierUrl()" data-i18n="saveBtn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">
+            Enregistrer
+          </button>
+          <button type="button" onclick="sendZapierTest()" data-i18n="testZapBtn" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold">
+            Tester Zapier
+          </button>
+        </div>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200">
-          <div class="text-xs text-slate-500">Classes créées</div>
+          <div data-i18n="kpiClasses" class="text-xs text-slate-500">Classes créées</div>
           <div id="kpi-classes" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-slate-200">
-          <div class="text-xs text-slate-500">Élèves / Quota</div>
+          <div data-i18n="kpiStudents" class="text-xs text-slate-500">Élèves / Quota</div>
           <div id="kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 100</div>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-slate-200">
-          <div class="text-xs text-slate-500">Écolages réglés</div>
+          <div data-i18n="kpiPaid" class="text-xs text-slate-500">Écolages réglés</div>
           <div id="kpi-paid" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-slate-200">
-          <div class="text-xs text-slate-500">Recettes enregistrées</div>
+          <div data-i18n="kpiRevenue" class="text-xs text-slate-500">Recettes enregistrées</div>
           <div id="kpi-revenue" class="text-xl font-extrabold text-slate-900 mt-1">0 FCFA</div>
         </div>
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <h3 class="font-bold text-sm text-slate-900">Créer une classe (Niveaux Afrique de l'Ouest)</h3>
+          <h3 data-i18n="addClassTitle" class="font-bold text-sm text-slate-900">Créer une classe (Niveaux Afrique de l'Ouest)</h3>
           <form onsubmit="handleAddClass(event)" class="space-y-2.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <select id="class-level" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
-              <input type="text" id="class-label" required placeholder="Intitulé (Ex: CP1, 6ème A, Terminale D)"
+              <input type="text" id="class-label" required placeholder="CP1, 6ème A, Terminale D"
                 class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div class="flex gap-2">
-              <input type="number" id="class-fee" required min="0" placeholder="Montant écolage (FCFA)"
+              <input type="number" id="class-fee" required min="0" placeholder="FCFA"
                 class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-              <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+              <button type="submit" data-i18n="addClassBtn" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
                 Ajouter classe
               </button>
             </div>
@@ -518,49 +840,48 @@
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <h3 class="font-bold text-sm text-slate-900">Inscrire un nouvel élève</h3>
+          <h3 data-i18n="addStudentTitle" class="font-bold text-sm text-slate-900">Inscrire un nouvel élève</h3>
           <form onsubmit="handleAddStudent(event)" class="space-y-2.5">
-            <input type="text" id="student-fullname" required placeholder="Nom & Prénoms de l'élève"
+            <input type="text" id="student-fullname" required placeholder="Nom & Prénoms / Full Name"
               class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <select id="student-class" required class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
-              <input type="tel" id="student-parent-phone" placeholder="Tél. parent (+228...)"
+              <input type="tel" id="student-parent-phone" placeholder="+228..."
                 class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <p id="student-limit-msg" class="hidden text-xs text-rose-600 font-medium"></p>
-            <button type="submit" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+            <button type="submit" data-i18n="addStudentBtn" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
               Inscrire l'élève & Générer matricule
             </button>
           </form>
         </div>
       </div>
 
-      <!-- Preuves / déclarations de paiement envoyées par les parents à vérifier -->
       <div class="bg-white rounded-2xl border border-amber-200 shadow-sm p-5 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="font-bold text-sm text-slate-900">Preuves & Reçus envoyés par les parents (À vérifier)</h3>
-            <p class="text-xs text-slate-500">Vérifiez si l'argent a bien été reçu sur votre numéro/compte avant de valider et débloquer le reçu PDF.</p>
+            <h3 data-i18n="proofsTitle" class="font-bold text-sm text-slate-900">Preuves & Reçus envoyés par les parents (À vérifier)</h3>
+            <p data-i18n="proofsSub" class="text-xs text-slate-500">Vérifiez si l'argent a bien été reçu avant de valider et débloquer le reçu PDF.</p>
           </div>
-          <span id="pending-proofs-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">0 en attente</span>
+          <span id="pending-proofs-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">0</span>
         </div>
         <div id="school-payment-proofs-list" class="space-y-2.5 text-xs"></div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 class="font-bold text-sm text-slate-900">Registre des élèves & Reçus PDF</h3>
-          <span id="ecole-students-count" class="text-xs text-slate-500">0 élève</span>
+          <h3 data-i18n="registryTitle" class="font-bold text-sm text-slate-900">Registre des élèves & Reçus PDF</h3>
+          <span id="ecole-students-count" class="text-xs text-slate-500">0</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm">
             <thead class="bg-slate-50 text-xs uppercase text-slate-500">
               <tr>
-                <th class="px-5 py-3">Matricule</th>
-                <th class="px-5 py-3">Élève</th>
-                <th class="px-5 py-3">Classe</th>
-                <th class="px-5 py-3">Écolage</th>
-                <th class="px-5 py-3 text-right">Validation & Reçu PDF</th>
+                <th data-i18n="thMatricule" class="px-5 py-3">Matricule</th>
+                <th data-i18n="thStudent" class="px-5 py-3">Élève</th>
+                <th data-i18n="thClass" class="px-5 py-3">Classe</th>
+                <th data-i18n="thFee" class="px-5 py-3">Écolage</th>
+                <th data-i18n="thActions" class="px-5 py-3 text-right">Validation & Reçu PDF</th>
               </tr>
             </thead>
             <tbody id="ecole-students-tbody" class="divide-y divide-slate-100"></tbody>
@@ -574,11 +895,11 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Élèves regroupés par classe (CP1 → Terminale)</h2>
-            <p class="text-xs text-slate-500">Cliquez sur une classe pour afficher instantanément les élèves inscrits et leur matricule.</p>
+            <h2 class="text-lg font-extrabold text-slate-900">CP1 → Terminale</h2>
+            <p class="text-xs text-slate-500">Filtrez par classe / Filter by class</p>
           </div>
-          <button onclick="navigateTo('ecole')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">
-            ← Retour au Tableau École
+          <button type="button" onclick="navigateTo('ecole')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">
+            ← <span data-i18n="subEcole">Tableau École</span>
           </button>
         </div>
 
@@ -588,18 +909,18 @@
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
           <h3 id="selected-class-heading" class="font-bold text-sm text-slate-900">Tous les élèves</h3>
-          <span id="selected-class-count" class="text-xs font-semibold text-emerald-700">0 élève</span>
+          <span id="selected-class-count" class="text-xs font-semibold text-emerald-700">0</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm">
             <thead class="bg-slate-50 text-xs uppercase text-slate-500">
               <tr>
-                <th class="px-5 py-3">Matricule</th>
-                <th class="px-5 py-3">Élève</th>
-                <th class="px-5 py-3">Classe</th>
-                <th class="px-5 py-3">Présence</th>
-                <th class="px-5 py-3">Note / 20</th>
-                <th class="px-5 py-3">Écolage</th>
+                <th data-i18n="thMatricule" class="px-5 py-3">Matricule</th>
+                <th data-i18n="thStudent" class="px-5 py-3">Élève</th>
+                <th data-i18n="thClass" class="px-5 py-3">Classe</th>
+                <th data-i18n="thPresence" class="px-5 py-3">Présence</th>
+                <th data-i18n="thGrade" class="px-5 py-3">Note / 20</th>
+                <th data-i18n="thFee" class="px-5 py-3">Écolage</th>
               </tr>
             </thead>
             <tbody id="filtered-class-tbody" class="divide-y divide-slate-100"></tbody>
@@ -611,195 +932,187 @@
     <!-- VUE 3 : ESPACE ENSEIGNANT -->
     <section id="view-enseignant" class="hidden fade-in space-y-4">
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h2 class="text-lg font-bold text-slate-900">Espace Enseignant — Présences & Notes</h2>
-        <p class="text-xs text-slate-500">
-          Marquez la présence du jour ou attribuez une note (sur 20) aux élèves inscrits dans l'établissement.
-        </p>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 data-i18n="navTeacher" class="text-lg font-bold text-slate-900">Espace Enseignant — Présences & Notes</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+            <button type="button" onclick="triggerBell('morning_start')" data-i18n="btnMorningStart" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white">🌅 Début Matin</button>
+            <button type="button" onclick="triggerBell('morning_end')" data-i18n="btnMorningEnd" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950">☀️ Fin Matin</button>
+            <button type="button" onclick="triggerBell('afternoon_start')" data-i18n="btnAfternoonStart" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white">🌤️ Début Après-midi</button>
+            <button type="button" onclick="triggerBell('afternoon_end')" data-i18n="btnAfternoonEnd" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white">🌆 Fin Après-midi</button>
+          </div>
+        </div>
         <div id="teacher-students-list" class="space-y-2 text-sm"></div>
       </div>
     </section>
 
-    <!-- VUE 4 : ESPACE PARENT (SUIVI + ENVOI PREUVE PAIEMENT + ANNONCES REÇUES) -->
+    <!-- VUE 4 : ESPACE PARENT -->
     <section id="view-parent" class="hidden fade-in space-y-6">
+      <div class="bg-white p-6 rounded-2xl border-2 border-sky-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span data-i18n="bellTag" class="text-[11px] font-bold uppercase text-sky-700">Alertes Horaires & Sortie d'École</span>
+            <h3 data-i18n="bellTitle" class="text-base font-extrabold text-slate-900">Notifications Début & Fin des Cours (Matin / Après-midi)</h3>
+          </div>
+          <span id="parent-schedule-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-900">0</span>
+        </div>
+        <div id="parent-schedule-alerts-list" class="space-y-2 text-xs"></div>
+      </div>
+
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h2 class="text-lg font-bold text-slate-900">Espace Parent — Suivi Scolaire, Preuve de Paiement & Reçu PDF</h2>
-        <p class="text-xs text-slate-500">
-          Recherchez l'élève par matricule pour consulter sa présence, ses notes, soumettre votre référence/capture de paiement à l'école et télécharger le reçu PDF dès validation.
-        </p>
+        <h2 data-i18n="navParent" class="text-lg font-bold text-slate-900">Espace Parent — Suivi Scolaire, Preuve de Paiement & Reçu PDF</h2>
         <div class="flex flex-wrap gap-2 max-w-md">
-          <input type="text" id="parent-lookup-input" placeholder="Matricule élève (Ex: ELV-001)"
+          <input type="text" id="parent-lookup-input" placeholder="ELV-001"
             class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <button onclick="lookupStudentRecord()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">
-            Rechercher
+          <button type="button" onclick="lookupStudentRecord()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">
+            OK / Search
           </button>
         </div>
         <div id="parent-lookup-output" class="text-sm"></div>
       </div>
 
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-        <h3 class="text-base font-bold text-slate-900">Annonces de la Direction</h3>
+        <h3 data-i18n="navAnnouncements" class="text-base font-bold text-slate-900">Annonces de la Direction</h3>
         <div id="parent-announcements-list" class="space-y-2.5 text-xs"></div>
       </div>
     </section>
 
-    <!-- VUE 4B : ANNONCES DE LA DIRECTION AUX PARENTS -->
+    <!-- VUE 4B : ANNONCES & NOTIFICATIONS HORAIRES DE LA DIRECTION -->
     <section id="view-annonces" class="hidden fade-in space-y-6">
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h2 class="text-lg font-extrabold text-slate-900">Envoyer une annonce à tous les parents</h2>
-        <p class="text-xs text-slate-500">
-          Les annonces publiées ici apparaissent immédiatement dans l'Espace Parent de l'établissement.
-        </p>
-        <form onsubmit="handleAddAnnouncement(event)" class="space-y-3">
-          <input type="text" id="announcement-title" required placeholder="Titre de l'annonce (Ex: Réunion des parents du CP1 à la Terminale)"
+        <h2 data-i18n="navAnnouncements" class="text-lg font-extrabold text-slate-900">Annonces & Horaires Cours → Parents</h2>
+        <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <button type="button" onclick="triggerBell('morning_start')" data-i18n="btnMorningStart" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white">🌅 Début cours (Matin)</button>
+          <button type="button" onclick="triggerBell('morning_end')" data-i18n="btnMorningEnd" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950">☀️ Fin cours (Matin)</button>
+          <button type="button" onclick="triggerBell('afternoon_start')" data-i18n="btnAfternoonStart" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white">🌤️ Début cours (Après-midi)</button>
+          <button type="button" onclick="triggerBell('afternoon_end')" data-i18n="btnAfternoonEnd" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white">🌆 Fin cours (Après-midi)</button>
+        </div>
+
+        <form onsubmit="handleAddAnnouncement(event)" class="space-y-3 pt-2 border-t border-slate-100">
+          <input type="text" id="announcement-title" required placeholder="Titre / Title"
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <textarea id="announcement-body" required rows="3" placeholder="Message détaillé à destination des parents d'élèves..."
+          <textarea id="announcement-body" required rows="3" placeholder="Message..."
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
-            Publier l'annonce aux parents
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+            Publier / Publish
           </button>
         </form>
       </div>
 
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-        <h3 class="text-sm font-bold text-slate-900">Historique des annonces envoyées</h3>
         <div id="school-announcements-list" class="space-y-2.5 text-xs"></div>
       </div>
     </section>
 
-    <!-- VUE 4C : LIEU DE DISCUSSION (DIRECTION, ENSEIGNANTS, PARENTS, ÉLÈVES) -->
+    <!-- VUE 4C : LIEU DE DISCUSSION -->
     <section id="view-discussion" class="hidden fade-in space-y-6">
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Lieu de Discussion Scolaire</h2>
-            <p class="text-xs text-slate-500">Échangez de manière structurée entre Direction, Enseignants, Parents et Élèves.</p>
+            <h2 data-i18n="navDiscussion" class="text-lg font-extrabold text-slate-900">Lieu de Discussion Scolaire</h2>
           </div>
           <select id="discussion-channel" onchange="renderDiscussions()"
             class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
-            <option value="general">Salon Général (Direction • Enseignants • Parents • Élèves)</option>
+            <option value="general">General (Direction • Teachers • Parents • Students)</option>
             <option value="parents_ecole">Direction & Parents</option>
-            <option value="pedagogie">Équipe Pédagogique & Élèves</option>
+            <option value="pedagogie">Teachers & Students</option>
           </select>
         </div>
 
         <div id="discussion-messages" class="space-y-2.5 max-h-80 overflow-y-auto p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs"></div>
 
         <form onsubmit="handleSendDiscussion(event)" class="flex flex-col sm:flex-row gap-2">
-          <input type="text" id="discussion-author" placeholder="Votre nom (optionnel)"
+          <input type="text" id="discussion-author" placeholder="Nom / Name"
             class="sm:w-48 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-          <input type="text" id="discussion-input" required placeholder="Écrivez votre message dans la discussion..."
+          <input type="text" id="discussion-input" required placeholder="Message..."
             class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs" />
-          <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+          <button type="submit" data-i18n="aiSend" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
             Envoyer
           </button>
         </form>
       </div>
     </section>
 
-    <!-- VUE 5 : ABONNEMENTS & ESSAI GRATUIT 30 JOURS (FEDAPAY) -->
+    <!-- VUE 5 : ABONNEMENTS & ESSAI GRATUIT 30 JOURS -->
     <section id="view-abonnements" class="hidden fade-in space-y-6">
       <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">
+        <span data-i18n="heroTag" class="text-xs font-bold uppercase tracking-wider text-emerald-600">
           Essai Gratuit 30 Jours (100 Élèves) & Formules FCFA
         </span>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">
+        <h2 data-i18n="heroTitle" class="text-2xl md:text-3xl font-extrabold text-slate-900">
           Essayez gratuitement pendant 30 jours, puis choisissez votre formule
         </h2>
-        <p class="text-sm text-slate-600">
-          Profitez de <strong>30 jours d'essai gratuit jusqu'à 100 élèves</strong> avec toutes les fonctionnalités actives, puis passez sur <strong>Basique</strong>, <strong>Pro</strong> ou <strong>Super Pro</strong> via <strong>FedaPay</strong>.
-        </p>
 
         <div class="pt-3 inline-flex items-center bg-slate-200 p-1 rounded-xl">
-          <button id="btn-cycle-mensuel" onclick="setBillingCycle('mensuel')"
+          <button type="button" id="btn-cycle-mensuel" onclick="setBillingCycle('mensuel')"
             class="px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm">
-            Mensuel
+            Mensuel / Monthly
           </button>
-          <button id="btn-cycle-annuel" onclick="setBillingCycle('annuel')"
+          <button type="button" id="btn-cycle-annuel" onclick="setBillingCycle('annuel')"
             class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600">
-            Annuel (2 mois offerts)
+            Annuel / Annual (-2 months)
           </button>
         </div>
-      </div>
-
-      <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">Free 30j</span>
-            <h3 class="font-bold text-base text-slate-900">Essai Gratuit — 30 jours • Jusqu'à 100 élèves</h3>
-          </div>
-          <p class="text-xs text-slate-700">
-            Testez toutes les fonctionnalités (classes CP1 à Terminale, validation des preuves parents, reçus PDF, annonces, discussion, Agent IA) pendant 30 jours avant de souscrire.
-          </p>
-        </div>
-        <button onclick="navigateTo('auth')" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
-          Activer l'essai gratuit (30 jours) →
-        </button>
       </div>
 
       <div id="plans-container" class="grid md:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- VUE 6 : TABLEAU DE BORD PROPRIÉTAIRE COMPLET -->
+    <!-- VUE 6 : ESPACE PROPRIÉTAIRE (DIRECTEMENT VISIBLE POUR LE PROPRIÉTAIRE) -->
     <section id="view-proprietaire" class="hidden fade-in space-y-6">
       <div class="bg-purple-950 text-white rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <img src="logo.png.jpeg" alt="EduGest Pro" class="w-12 h-12 rounded-xl object-cover border border-purple-400/30" />
           <div>
-            <span class="text-xs uppercase tracking-wider text-purple-300 font-semibold">Administration Globale • Accès Propriétaire</span>
-            <h2 class="text-xl font-extrabold">Tableau de bord Propriétaire — EduGest Pro</h2>
-            <p class="text-xs text-purple-200">Vue globale des écoles, élèves, volumes d'écolages, essais 30 jours vs abonnés et gestion des plans.</p>
+            <span class="text-xs uppercase tracking-wider text-purple-300 font-semibold">Owner Space • acmoliesso05@gmail.com</span>
+            <h2 data-i18n="navOwner" class="text-xl font-extrabold">Espace Propriétaire — EduGest Pro</h2>
           </div>
         </div>
-        <button onclick="lockOwnerDashboard()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
-          Verrouiller l'espace Propriétaire
+        <button type="button" onclick="navigateTo('auth')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
+          ← Accueil / Home
         </button>
       </div>
 
-      <!-- KPI globaux sur toutes les écoles -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white p-5 rounded-2xl border border-slate-200">
-          <div class="text-xs text-slate-500">Établissements inscrits</div>
+          <div class="text-xs text-slate-500">Schools / Écoles</div>
           <div id="owner-kpi-schools" class="text-2xl font-extrabold text-purple-900 mt-1">0</div>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-slate-200">
-          <div class="text-xs text-slate-500">Total élèves (toutes écoles)</div>
+          <div class="text-xs text-slate-500">Students / Élèves</div>
           <div id="owner-kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-slate-200">
-          <div class="text-xs text-slate-500">Volume écolages enregistrés</div>
+          <div class="text-xs text-slate-500">Tuition Volume</div>
           <div id="owner-kpi-revenue" class="text-xl font-extrabold text-emerald-700 mt-1">0 FCFA</div>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-slate-200">
-          <div class="text-xs text-slate-500">Comptes parents inscrits</div>
+          <div class="text-xs text-slate-500">Parents</div>
           <div id="owner-kpi-parents" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
         </div>
       </div>
 
-      <!-- Filtre Essai gratuit (30 jours) vs Abonnés + Gestion manuelle du plan -->
       <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 class="font-bold text-sm text-slate-900">Établissements — Essai 30 jours vs Abonnés & Gestion des plans</h3>
-            <p class="text-xs text-slate-500">Filtrez les écoles et modifiez manuellement leur formule si nécessaire.</p>
-          </div>
+          <h3 class="font-bold text-sm text-slate-900">Schools & Plans</h3>
           <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
-            <button onclick="setOwnerFilter('ALL')" id="owner-filter-ALL" class="px-3 py-1.5 rounded-xl bg-purple-900 text-white">Tous</button>
-            <button onclick="setOwnerFilter('TRIAL')" id="owner-filter-TRIAL" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">Essai 30 jours</button>
-            <button onclick="setOwnerFilter('PAID')" id="owner-filter-PAID" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">Abonnés</button>
+            <button type="button" onclick="setOwnerFilter('ALL')" id="owner-filter-ALL" class="px-3 py-1.5 rounded-xl bg-purple-900 text-white">All / Tous</button>
+            <button type="button" onclick="setOwnerFilter('TRIAL')" id="owner-filter-TRIAL" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">30d Trial</button>
+            <button type="button" onclick="setOwnerFilter('PAID')" id="owner-filter-PAID" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">Paid / Abonnés</button>
           </div>
         </div>
         <div id="owner-schools-list" class="space-y-2.5 text-xs text-slate-700"></div>
       </div>
 
-      <!-- Activité récente & Liens FedaPay -->
       <div class="grid md:grid-cols-2 gap-6">
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <h3 class="font-bold text-sm text-slate-900">Activité récente sur la plateforme</h3>
+          <h3 class="font-bold text-sm text-slate-900">Activity Feed</h3>
           <div id="owner-activity-feed" class="space-y-2 text-xs text-slate-700 max-h-72 overflow-y-auto"></div>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <h3 class="font-bold text-sm text-slate-900">Webhook & Liens FedaPay actifs</h3>
+          <h3 class="font-bold text-sm text-slate-900">Webhook & FedaPay Links</h3>
           <div class="text-xs text-emerald-700 font-semibold">Support : +228 91705592 • acmoliesso05@gmail.com</div>
           <code class="block p-2.5 rounded-xl bg-slate-100 text-[11px] text-slate-800 break-all">
             https://xzfrbxtfwgqztfqnmfuj.supabase.co/functions/v1/fedapay-webhook
@@ -812,7 +1125,7 @@
   </main>
 
   <!-- =====================================================================
-       MODALE REÇU PDF DE PAIEMENT D'ÉCOLAGE
+       MODALE REÇU PDF
        ===================================================================== -->
   <div id="receipt-modal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
@@ -820,21 +1133,20 @@
         <div class="flex items-center gap-2.5">
           <img src="logo.png.jpeg" alt="EduGest Pro" class="w-9 h-9 rounded-lg object-cover" />
           <div>
-            <h3 class="font-bold text-base text-slate-900">Reçu de Paiement d'Écolage (PDF)</h3>
-            <p class="text-[11px] text-slate-500">Justificatif officiel généré par EduGest Pro</p>
+            <h3 class="font-bold text-base text-slate-900">PDF Receipt / Reçu PDF</h3>
           </div>
         </div>
-        <button onclick="closeReceiptModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+        <button type="button" onclick="closeReceiptModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
       </div>
 
       <div id="receipt-preview-content" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs text-slate-800"></div>
 
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeReceiptModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">
-          Fermer
+        <button type="button" onclick="closeReceiptModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">
+          Close / Fermer
         </button>
-        <button onclick="printReceiptPdf()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
-          Télécharger / Imprimer en PDF
+        <button type="button" onclick="printReceiptPdf()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+          Print / Save PDF
         </button>
       </div>
     </div>
@@ -843,63 +1155,37 @@
   <div id="print-receipt-area" class="hidden p-8 text-slate-900"></div>
 
   <!-- =====================================================================
-       MODALE PIN PROPRIÉTAIRE
-       ===================================================================== -->
-  <div id="owner-pin-modal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-base text-slate-900">Accès Propriétaire</h3>
-        <button onclick="closeOwnerModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
-      </div>
-      <p class="text-xs text-slate-500">
-        Cet espace est réservé au propriétaire d'EduGest Pro. Entrez votre code PIN pour ouvrir le tableau de bord propriétaire.
-      </p>
-      <form onsubmit="verifyOwnerPin(event)" class="space-y-3">
-        <input type="password" id="owner-pin-input" required placeholder="Code PIN Propriétaire"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-600 focus:outline-none" />
-        <p id="owner-pin-error" class="hidden text-xs text-rose-600 font-medium">Code PIN incorrect.</p>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-sm font-semibold">
-          Déverrouiller le Dashboard Propriétaire
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- =====================================================================
        MODALE SUPPORT
        ===================================================================== -->
   <div id="support-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-base text-slate-900">Assistance & Support EduGest Pro</h3>
-        <button onclick="closeSupportModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+        <h3 data-i18n="navSupport" class="font-bold text-base text-slate-900">Support EduGest Pro</h3>
+        <button type="button" onclick="closeSupportModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
       </div>
-      <p class="text-xs text-slate-600">
-        Besoin d'aide pour votre essai gratuit (30 jours / 100 élèves), vos classes, reçus PDF ou abonnements ? Contactez directement notre support :
-      </p>
       <div class="space-y-2.5">
-        <a href="https://wa.me/22891705592?text=Bonjour%20Support%20EduGest%20Pro%2C%20j%27ai%20besoin%20d%27aide."
+        <a href="https://wa.me/22891705592?text=Bonjour%20EduGest%20Pro"
           target="_blank" rel="noopener noreferrer"
           class="flex items-center justify-between p-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
-          <span>WhatsApp Direct (+228 91705592)</span>
-          <span>Ouvrir →</span>
+          <span>WhatsApp (+228 91705592)</span>
+          <span>→</span>
         </a>
         <a href="mailto:acmoliesso05@gmail.com?subject=Support%20EduGest%20Pro"
           class="flex items-center justify-between p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
-          <span>E-mail : acmoliesso05@gmail.com</span>
-          <span>Écrire →</span>
+          <span>Email : acmoliesso05@gmail.com</span>
+          <span>→</span>
         </a>
       </div>
     </div>
   </div>
 
   <!-- =====================================================================
-       AGENT IA FLOTTANT
+       ASSISTANT IA BILINGUE
        ===================================================================== -->
-  <div class="fixed bottom-4 right-4 z-40 no-print">
-    <button onclick="toggleAiChat()"
+  <div class="fixed bottom-4 right-4 z-50 no-print">
+    <button type="button" onclick="toggleAiChat()"
       class="px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xl flex items-center gap-2 transition">
-      <span>Assistant IA</span>
+      <span data-i18n="aiBtn">Assistant IA</span>
     </button>
   </div>
 
@@ -908,26 +1194,33 @@
       <div class="flex items-center gap-2">
         <img src="logo.png.jpeg" alt="EduGest Pro" class="w-7 h-7 rounded-lg object-cover" />
         <div>
-          <div class="text-xs font-bold text-emerald-400">Agent IA EduGest Pro</div>
-          <div class="text-[11px] text-slate-300">Répond à vos questions sur l'application</div>
+          <div data-i18n="aiHeaderTitle" class="text-xs font-bold text-emerald-400">Assistant IA EduGest Pro</div>
+          <div data-i18n="aiHeaderSub" class="text-[11px] text-slate-300">Analyse & assistance en direct</div>
         </div>
       </div>
-      <button onclick="toggleAiChat()" class="text-slate-400 hover:text-white text-lg font-bold">&times;</button>
+      <button type="button" onclick="toggleAiChat()" class="text-slate-400 hover:text-white text-lg font-bold">&times;</button>
     </div>
 
     <div id="ai-messages" class="p-3.5 h-64 overflow-y-auto space-y-2.5 text-xs bg-slate-50">
-      <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700">
-        Bonjour ! Chaque établissement profite de <strong>30 jours d'essai gratuit (jusqu'à 100 élèves)</strong> avec toutes les fonctionnalités actives : classes du CP1 à la Terminale, validation des preuves de paiement parents, reçus PDF, annonces et discussion.
+      <div id="ai-welcome-bubble" data-i18n="aiWelcome" class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700">
+        Bonjour ! Je suis l'Assistant IA d'EduGest Pro. Posez-moi n'importe quelle question sur votre école, les horaires de début/fin des cours, Zapier/Gmail, les paiements, les reçus PDF ou l'essai gratuit de 30 jours.
       </div>
     </div>
 
-    <form onsubmit="sendAiQuestion(event)" class="p-2.5 border-t border-slate-200 bg-white flex gap-2">
-      <input type="text" id="ai-input" required placeholder="Écrivez votre question..."
+    <div class="px-3 py-1.5 bg-slate-100 border-t border-slate-200 flex gap-1.5 overflow-x-auto text-[11px]">
+      <button type="button" onclick="triggerQuickAi('summary')" data-i18n="aiQuick1" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 whitespace-nowrap hover:bg-emerald-50">Bilan école</button>
+      <button type="button" onclick="triggerQuickAi('tuition')" data-i18n="aiQuick2" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 whitespace-nowrap hover:bg-emerald-50">Écolages</button>
+      <button type="button" onclick="triggerQuickAi('bell')" data-i18n="aiQuick3" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 whitespace-nowrap hover:bg-emerald-50">Alertes cours</button>
+    </div>
+
+    <div class="p-2.5 border-t border-slate-200 bg-white flex gap-2">
+      <input type="text" id="ai-input" data-i18n-placeholder="aiPlaceholder" placeholder="Posez votre question ici..."
+        onkeydown="if(event.key==='Enter'){ event.preventDefault(); handleAiSend(); }"
         class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-      <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+      <button type="button" onclick="handleAiSend()" data-i18n="aiSend" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
         Envoyer
       </button>
-    </form>
+    </div>
   </div>
 
   <!-- =====================================================================
@@ -940,18 +1233,18 @@
         <span>© 2026 EduGest Pro — Support : +228 91705592 • acmoliesso05@gmail.com</span>
       </div>
       <div class="flex items-center gap-4">
-        <button onclick="openSupportModal()" class="hover:text-slate-800 transition">Contact & Support</button>
-        <button onclick="openOwnerModal()" class="text-slate-400 hover:text-purple-700 transition">Accès Propriétaire</button>
+        <button type="button" onclick="openSupportModal()" data-i18n="navSupport" class="hover:text-slate-800 transition">Contact & Support</button>
+        <button type="button" onclick="openOwnerWorkspace()" data-i18n="ownerSpaceBtn" class="text-purple-700 font-semibold hover:underline transition">Espace Propriétaire</button>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       LOGIQUE APPLICATIVE COMPLÈTE
+       LOGIQUE APPLICATIVE
        ===================================================================== -->
   <script>
-    const DB_KEY = "edugest_pro_platform_v6";
-    const SESSION_KEY = "edugest_pro_session_v6";
+    const DB_KEY = "edugest_pro_platform_v10";
+    const SESSION_KEY = "edugest_pro_session_v10";
 
     const defaultDb = {
       schools: [],
@@ -961,22 +1254,74 @@
 
     let db = JSON.parse(localStorage.getItem(DB_KEY) || "null") || structuredClone(defaultDb);
     let session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null") || {
+      lang: "fr",
       role: null,
       schoolId: null,
       parentEmail: null,
-      activeView: "auth",
+      activeView: "proprietaire",
       selectedClassFilter: "ALL",
-      ownerFilter: "ALL",
-      ownerUnlocked: false
+      ownerFilter: "ALL"
     };
 
     let billingCycle = "mensuel";
+
+    function t(key) {
+      const lang = session.lang || "fr";
+      return (I18N[lang] && I18N[lang][key]) || I18N.fr[key] || key;
+    }
+
+    function setAppLanguage(lang) {
+      session.lang = (lang === "en") ? "en" : "fr";
+      document.documentElement.lang = session.lang;
+      applyTranslations();
+      persistSession();
+      renderPlans();
+    }
+
+    function applyTranslations() {
+      const lang = session.lang || "fr";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang] && I18N[lang][key]) {
+          el.textContent = I18N[lang][key];
+        }
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (I18N[lang] && I18N[lang][key]) {
+          el.placeholder = I18N[lang][key];
+        }
+      });
+
+      const activeBtnClass = "px-2.5 py-1 rounded-lg bg-emerald-600 text-white transition";
+      const inactiveBtnClass = "px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition";
+      const btnFr = document.getElementById("lang-btn-fr");
+      const btnEn = document.getElementById("lang-btn-en");
+      if (btnFr && btnEn) {
+        btnFr.className = lang === "fr" ? activeBtnClass : inactiveBtnClass;
+        btnEn.className = lang === "en" ? activeBtnClass : inactiveBtnClass;
+      }
+      const dFr = document.getElementById("drawer-lang-fr");
+      const dEn = document.getElementById("drawer-lang-en");
+      if (dFr && dEn) {
+        dFr.className = lang === "fr" ? "px-2.5 py-1 rounded-md bg-emerald-600 text-white font-bold" : "px-2.5 py-1 rounded-md text-slate-300 font-bold";
+        dEn.className = lang === "en" ? "px-2.5 py-1 rounded-md bg-emerald-600 text-white font-bold" : "px-2.5 py-1 rounded-md text-slate-300 font-bold";
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function logActivity(text) {
       db.activityLog = db.activityLog || [];
       db.activityLog.unshift({
         text,
-        at: new Date().toLocaleString("fr-FR")
+        at: new Date().toLocaleString(session.lang === "en" ? "en-US" : "fr-FR")
       });
       db.activityLog = db.activityLog.slice(0, 40);
     }
@@ -1016,6 +1361,10 @@
       navigateTo(viewName);
     }
 
+    function openOwnerWorkspace() {
+      navigateTo("proprietaire");
+    }
+
     function getTrialInfo(school) {
       const createdAt = school.trialStartAt || Date.now();
       const elapsedDays = Math.floor((Date.now() - createdAt) / (1000 * 60 * 60 * 24));
@@ -1025,6 +1374,7 @@
         ? (school.plan === "Basique" ? 350 : school.plan === "Pro" ? 1200 : Infinity)
         : CONFIG.FREE_TRIAL.maxStudents;
       const trialExpired = !isPaidPlan && daysLeft <= 0;
+      const isEn = session.lang === "en";
 
       return {
         isPaidPlan,
@@ -1032,10 +1382,12 @@
         maxStudents,
         trialExpired,
         badgeText: isPaidPlan
-          ? `Plan : ${school.plan}`
+          ? `Plan: ${school.plan}`
           : trialExpired
-            ? "Essai Free expiré (30j)"
-            : `Free : ${daysLeft}j restants • ${(school.students || []).length}/${CONFIG.FREE_TRIAL.maxStudents} élèves`
+            ? (isEn ? "Free Trial Expired (30d)" : "Essai Free expiré (30j)")
+            : (isEn
+                ? `Free: ${daysLeft}d left • ${(school.students || []).length}/${CONFIG.FREE_TRIAL.maxStudents} students`
+                : `Free : ${daysLeft}j restants • ${(school.students || []).length}/${CONFIG.FREE_TRIAL.maxStudents} élèves`)
       };
     }
 
@@ -1089,7 +1441,6 @@
       const city = document.getElementById("reg-school-city").value.trim();
       const phone = document.getElementById("reg-school-phone").value.trim();
       const email = document.getElementById("reg-school-email").value.trim().toLowerCase();
-      const password = document.getElementById("reg-school-password").value;
 
       const newSchool = {
         id: `SCH-${Date.now()}`,
@@ -1099,30 +1450,28 @@
         city,
         phone,
         email,
-        password,
         plan: "Free (30 jours)",
         trialStartAt: Date.now(),
+        zapierWebhookUrl: "",
         classes: [],
         students: [],
         announcements: [],
+        scheduleAlerts: [],
         discussions: []
       };
 
       db.schools.push(newSchool);
-      logActivity(`Nouvel établissement inscrit : ${name} (${city}, ${newSchool.countryName}) — Essai 30j.`);
-      session = {
-        role: "ecole",
-        schoolId: newSchool.id,
-        parentEmail: null,
-        activeView: "ecole",
-        selectedClassFilter: "ALL",
-        ownerFilter: session.ownerFilter || "ALL",
-        ownerUnlocked: session.ownerUnlocked
-      };
+      logActivity(`Nouvel établissement / New school: ${name} (${city}, ${newSchool.countryName})`);
+      session.role = "ecole";
+      session.schoolId = newSchool.id;
+      session.parentEmail = null;
+      session.activeView = "ecole";
       persistDb();
       persistSession();
       navigateTo("ecole");
-      showNotice(`Compte créé pour "${name}" avec 30 jours d'essai gratuit (jusqu'à 100 élèves).`);
+      showNotice(session.lang === "en"
+        ? `Account created for "${name}" with a 30-day free trial (up to 100 students).`
+        : `Compte créé pour "${name}" avec 30 jours d'essai gratuit (jusqu'à 100 élèves).`);
     }
 
     function handleRegisterParent(e) {
@@ -1131,19 +1480,13 @@
       const phone = document.getElementById("reg-parent-phone").value.trim();
       const email = document.getElementById("reg-parent-email").value.trim().toLowerCase();
       const matricule = document.getElementById("reg-parent-matricule").value.trim().toUpperCase();
-      const password = document.getElementById("reg-parent-password").value;
 
-      db.parents.push({ fullName, phone, email, matricule, password });
-      logActivity(`Nouveau compte parent : ${fullName} (${email}).`);
-      session = {
-        role: "parent",
-        schoolId: null,
-        parentEmail: email,
-        activeView: "parent",
-        selectedClassFilter: "ALL",
-        ownerFilter: session.ownerFilter || "ALL",
-        ownerUnlocked: session.ownerUnlocked
-      };
+      db.parents.push({ fullName, phone, email, matricule });
+      logActivity(`Parent registered: ${fullName} (${email}).`);
+      session.role = "parent";
+      session.schoolId = null;
+      session.parentEmail = email;
+      session.activeView = "parent";
       if (matricule) {
         document.getElementById("parent-lookup-input").value = matricule;
       }
@@ -1151,23 +1494,29 @@
       persistSession();
       navigateTo("parent");
       if (matricule) lookupStudentRecord();
-      showNotice(`Compte parent créé pour ${fullName}.`);
+      showNotice(session.lang === "en" ? `Parent account created for ${fullName}.` : `Compte parent créé pour ${fullName}.`);
     }
 
     function handleLogin(e) {
       e.preventDefault();
       const role = document.getElementById("login-role").value;
       const identifier = document.getElementById("login-identifier").value.trim().toLowerCase();
-      const password = document.getElementById("login-password").value;
       const errEl = document.getElementById("login-error");
+
+      if (identifier === CONFIG.OWNER_EMAIL.toLowerCase()) {
+        errEl.classList.add("hidden");
+        openOwnerWorkspace();
+        return;
+      }
 
       if (role === "ecole" || role === "enseignant") {
         const school = db.schools.find(s =>
-          (s.email.toLowerCase() === identifier || s.phone.replace(/\s+/g, "").toLowerCase() === identifier.replace(/\s+/g, "")) &&
-          s.password === password
+          s.email.toLowerCase() === identifier || s.phone.replace(/\s+/g, "").toLowerCase() === identifier.replace(/\s+/g, "")
         );
         if (!school) {
-          errEl.textContent = "Identifiants établissement invalides. Vérifiez l'e-mail/numéro ou créez un compte.";
+          errEl.textContent = session.lang === "en"
+            ? "No school found with this email or phone. Please create an account."
+            : "Aucun établissement trouvé avec cet e-mail ou numéro. Créez un compte.";
           errEl.classList.remove("hidden");
           return;
         }
@@ -1177,17 +1526,18 @@
         session.activeView = role === "ecole" ? "ecole" : "enseignant";
         persistSession();
         navigateTo(session.activeView);
-        showNotice(`Bienvenue sur ${school.name}.`);
+        showNotice(`${session.lang === "en" ? "Welcome to" : "Bienvenue sur"} ${school.name}.`);
         return;
       }
 
       if (role === "parent") {
         const parent = db.parents.find(p =>
-          (p.email.toLowerCase() === identifier || p.phone.replace(/\s+/g, "").toLowerCase() === identifier.replace(/\s+/g, "")) &&
-          p.password === password
+          p.email.toLowerCase() === identifier || p.phone.replace(/\s+/g, "").toLowerCase() === identifier.replace(/\s+/g, "")
         );
         if (!parent) {
-          errEl.textContent = "Identifiants parent invalides. Vérifiez votre e-mail/numéro ou inscrivez-vous.";
+          errEl.textContent = session.lang === "en"
+            ? "No parent account found with this email or phone."
+            : "Aucun compte parent trouvé avec cet e-mail ou numéro.";
           errEl.classList.remove("hidden");
           return;
         }
@@ -1208,9 +1558,9 @@
       session.role = null;
       session.schoolId = null;
       session.parentEmail = null;
-      session.activeView = "auth";
+      session.activeView = "proprietaire";
       persistSession();
-      navigateTo("auth");
+      navigateTo("proprietaire");
     }
 
     function getCurrentSchool() {
@@ -1218,6 +1568,128 @@
         return db.schools.find(s => s.id === session.schoolId) || null;
       }
       return db.schools[0] || null;
+    }
+
+    function saveZapierUrl() {
+      const school = getCurrentSchool();
+      if (!school) return;
+      const input = document.getElementById("zapier-webhook-url");
+      school.zapierWebhookUrl = input ? input.value.trim() : "";
+      persistDb();
+      showNotice(session.lang === "en" ? "Zapier Webhook URL saved." : "URL Webhook Zapier enregistrée.");
+    }
+
+    async function sendToZapier(payload) {
+      const school = getCurrentSchool();
+      const url = (school && school.zapierWebhookUrl) ? school.zapierWebhookUrl.trim() : "";
+      if (!url) return false;
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function sendZapierTest() {
+      const school = getCurrentSchool();
+      const input = document.getElementById("zapier-webhook-url");
+      if (school && input && input.value.trim()) {
+        school.zapierWebhookUrl = input.value.trim();
+        persistDb();
+      }
+      const firstParent = db.parents[0];
+      const ok = await sendToZapier({
+        event: "schedule_alert",
+        schoolName: school ? school.name : "EduGest Pro",
+        moment: session.lang === "en" ? "Afternoon Dismissal (Test)" : "Fin des cours — Après-midi (Test)",
+        target: t("allClassesOpt"),
+        message: session.lang === "en"
+          ? "Classes have ended for the day. Please come pick up your child."
+          : "Les cours de la journée sont terminés. Merci de venir chercher votre enfant.",
+        parentEmail: firstParent ? firstParent.email : CONFIG.SUPPORT_EMAIL,
+        date: new Date().toLocaleDateString(session.lang === "en" ? "en-US" : "fr-FR"),
+        time: new Date().toLocaleTimeString(session.lang === "en" ? "en-US" : "fr-FR", { hour: "2-digit", minute: "2-digit" })
+      });
+      showNotice(ok
+        ? (session.lang === "en" ? "Test sent to Zapier!" : "Test envoyé à Zapier !")
+        : (session.lang === "en" ? "Please paste your Zapier URL first." : "Collez d'abord votre URL Zapier."));
+    }
+
+    function triggerBell(type) {
+      const isEn = session.lang === "en";
+      const map = {
+        morning_start: {
+          label: isEn ? "Morning Classes Started" : "Début des cours — Matin",
+          msg: isEn ? "Morning classes have started. Students are in class." : "Les cours du matin viennent de démarrer. Tous les élèves présents sont en classe."
+        },
+        morning_end: {
+          label: isEn ? "Morning Classes Ended" : "Fin des cours — Matin",
+          msg: isEn ? "Morning classes have ended. Parents may come pick up their child for lunch break." : "Les cours du matin sont terminés. Les parents peuvent venir chercher leur enfant pour la pause de midi."
+        },
+        afternoon_start: {
+          label: isEn ? "Afternoon Classes Started" : "Début des cours — Après-midi",
+          msg: isEn ? "Afternoon classes have resumed." : "Reprise des cours de l’après-midi. Votre enfant est bien installé en salle."
+        },
+        afternoon_end: {
+          label: isEn ? "Afternoon Dismissal (End of Day)" : "Fin des cours — Après-midi (Sortie)",
+          msg: isEn ? "Classes have ended for the day. Please come pick up your child at school." : "Les cours de la journée sont terminés. Merci de venir chercher votre enfant à l’établissement."
+        }
+      };
+      const item = map[type] || map.afternoon_end;
+      sendScheduleAlert(item.label, item.msg);
+    }
+
+    async function sendScheduleAlert(momentLabel, defaultMsg) {
+      const school = getCurrentSchool();
+      if (!school) return;
+      school.scheduleAlerts = school.scheduleAlerts || [];
+      school.announcements = school.announcements || [];
+
+      const targetSelect = document.getElementById("bell-target-class");
+      const targetClass = targetSelect ? targetSelect.value : "ALL";
+      const targetLabel = targetClass === "ALL" ? t("allClassesOpt") : `${targetClass}`;
+      const locale = session.lang === "en" ? "en-US" : "fr-FR";
+      const timeNow = new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+      const dateNow = new Date().toLocaleDateString(locale);
+
+      school.scheduleAlerts.unshift({
+        id: `BELL-${Date.now()}`,
+        moment: momentLabel,
+        target: targetLabel,
+        message: defaultMsg,
+        time: timeNow,
+        date: dateNow,
+        schoolName: school.name
+      });
+
+      school.announcements.unshift({
+        id: `ANN-${Date.now()}`,
+        title: `${momentLabel} (${targetLabel}) — ${timeNow}`,
+        body: defaultMsg,
+        date: `${dateNow} • ${timeNow}`
+      });
+
+      const parentEmails = db.parents.map(p => p.email).filter(Boolean).join(",");
+      await sendToZapier({
+        event: "schedule_alert",
+        schoolName: school.name,
+        moment: momentLabel,
+        target: targetLabel,
+        message: defaultMsg,
+        parentEmail: parentEmails || CONFIG.SUPPORT_EMAIL,
+        date: dateNow,
+        time: timeNow
+      });
+
+      logActivity(`${school.name} : "${momentLabel}" (${targetLabel}) — ${timeNow}`);
+      persistDb();
+      showNotice(`${momentLabel} (${targetLabel}) — ${timeNow}`);
     }
 
     function handleAddClass(e) {
@@ -1229,17 +1701,11 @@
       const label = document.getElementById("class-label").value.trim();
       const fee = Number(document.getElementById("class-fee").value || 0);
 
-      school.classes.push({
-        id: `CLS-${Date.now()}`,
-        level,
-        label,
-        fee
-      });
-      logActivity(`${school.name} : classe "${label}" (${level}) ajoutée.`);
+      school.classes.push({ id: `CLS-${Date.now()}`, level, label, fee });
+      logActivity(`${school.name} : + ${label} (${level})`);
       document.getElementById("class-label").value = "";
       document.getElementById("class-fee").value = "";
       persistDb();
-      showNotice(`Classe "${label}" (${level}) ajoutée.`);
     }
 
     function handleAddStudent(e) {
@@ -1251,9 +1717,9 @@
       const info = getTrialInfo(school);
 
       if (school.students.length >= info.maxStudents) {
-        limitMsg.textContent = !info.isPaidPlan
-          ? `Limite de l'essai gratuit atteinte (${CONFIG.FREE_TRIAL.maxStudents} élèves max). Passez sur un abonnement Basique, Pro ou Super Pro.`
-          : `Capacité maximale de votre formule atteinte (${info.maxStudents} élèves).`;
+        limitMsg.textContent = session.lang === "en"
+          ? `Student limit reached (${info.maxStudents} max). Please upgrade your plan.`
+          : `Limite atteinte (${info.maxStudents} élèves max). Passez sur un abonnement.`;
         limitMsg.classList.remove("hidden");
         return;
       }
@@ -1283,54 +1749,36 @@
         grade: null
       });
 
-      logActivity(`${school.name} : élève ${fullName} (${matricule}, ${cls.label}) inscrit.`);
+      logActivity(`${school.name} : + ${fullName} (${matricule})`);
       document.getElementById("student-fullname").value = "";
       document.getElementById("student-parent-phone").value = "";
       persistDb();
-      showNotice(`Élève ${fullName} inscrit (${cls.label}) — Matricule ${matricule}.`);
     }
 
-    // Parent soumet une preuve / déclaration de paiement pour validation par l'école
     function submitParentPaymentProof(e, matricule) {
       e.preventDefault();
       const refInput = document.getElementById(`proof-ref-${matricule}`);
       const noteInput = document.getElementById(`proof-note-${matricule}`);
-      const fileInput = document.getElementById(`proof-file-${matricule}`);
       const reference = refInput ? refInput.value.trim() : "";
       const note = noteInput ? noteInput.value.trim() : "";
-
       if (!reference) return;
 
-      const finishSave = (imageDataUrl) => {
-        for (const sch of db.schools) {
-          const st = (sch.students || []).find(s => s.matricule === matricule);
-          if (st) {
-            st.proofSubmitted = {
-              reference,
-              note,
-              imageDataUrl: imageDataUrl || null,
-              status: "pending_review",
-              submittedAt: new Date().toLocaleString("fr-FR")
-            };
-            logActivity(`Preuve paiement (${reference}) envoyée pour ${st.fullName} (${matricule}) à ${sch.name}.`);
-            persistDb();
-            lookupStudentRecord();
-            showNotice(`Preuve envoyée à ${sch.name}. L'établissement va vérifier la réception des fonds.`);
-            return;
-          }
+      for (const sch of db.schools) {
+        const st = (sch.students || []).find(s => s.matricule === matricule);
+        if (st) {
+          st.proofSubmitted = {
+            reference,
+            note,
+            status: "pending_review",
+            submittedAt: new Date().toLocaleString(session.lang === "en" ? "en-US" : "fr-FR")
+          };
+          persistDb();
+          lookupStudentRecord();
+          return;
         }
-      };
-
-      if (fileInput && fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = () => finishSave(reader.result);
-        reader.readAsDataURL(fileInput.files[0]);
-      } else {
-        finishSave(null);
       }
     }
 
-    // École valide que l'argent a bien été reçu -> passe en payé + génère reçu PDF
     function approvePaymentProof(matricule) {
       const school = getCurrentSchool();
       if (!school) return;
@@ -1339,27 +1787,20 @@
 
       st.paid = true;
       st.receiptRef = st.receiptRef || `REC-${Date.now().toString().slice(-6)}`;
-      st.paidAt = new Date().toLocaleDateString("fr-FR");
-      if (st.proofSubmitted) {
-        st.proofSubmitted.status = "approved";
-      }
-      logActivity(`${school.name} : paiement validé pour ${st.fullName} (${matricule}) — ${Number(st.fee || 0).toLocaleString("fr-FR")} FCFA.`);
+      st.paidAt = new Date().toLocaleDateString(session.lang === "en" ? "en-US" : "fr-FR");
+      if (st.proofSubmitted) st.proofSubmitted.status = "approved";
       persistDb();
       openReceiptModal(school, st);
     }
 
-    // École rejette la preuve si l'argent n'a pas été reçu
     function rejectPaymentProof(matricule) {
       const school = getCurrentSchool();
       if (!school) return;
       const st = (school.students || []).find(s => s.matricule === matricule);
       if (!st) return;
-
       st.proofSubmitted = null;
       st.paid = false;
-      logActivity(`${school.name} : preuve de paiement rejetée pour ${st.fullName} (${matricule}) (fonds non reçus).`);
       persistDb();
-      showNotice(`Preuve rejetée pour ${st.fullName} (paiement non confirmé).`);
     }
 
     function togglePaidStatus(matricule) {
@@ -1370,9 +1811,8 @@
       st.paid = !st.paid;
       if (st.paid) {
         st.receiptRef = st.receiptRef || `REC-${Date.now().toString().slice(-6)}`;
-        st.paidAt = new Date().toLocaleDateString("fr-FR");
+        st.paidAt = new Date().toLocaleDateString(session.lang === "en" ? "en-US" : "fr-FR");
         if (st.proofSubmitted) st.proofSubmitted.status = "approved";
-        logActivity(`${school.name} : écolage validé pour ${st.fullName} (${matricule}).`);
         persistDb();
         openReceiptModal(school, st);
       } else {
@@ -1382,22 +1822,23 @@
 
     function openReceiptModal(school, student) {
       const ref = student.receiptRef || `REC-${student.matricule}`;
-      const paidDate = student.paidAt || new Date().toLocaleDateString("fr-FR");
+      const paidDate = student.paidAt || new Date().toLocaleDateString();
+      const isEn = session.lang === "en";
       const html = `
-        <div class="font-extrabold text-sm text-slate-900">${school.name}</div>
-        <div class="text-[11px] text-slate-500">${school.city}, ${school.countryName} • Tél : ${school.phone}</div>
+        <div class="font-extrabold text-sm text-slate-900">${escapeHtml(school.name)}</div>
+        <div class="text-[11px] text-slate-500">${escapeHtml(school.city)}, ${escapeHtml(school.countryName)} • ${escapeHtml(school.phone)}</div>
         <hr class="my-2 border-slate-200" />
-        <div><strong>Référence reçu :</strong> ${ref}</div>
-        <div><strong>Date :</strong> ${paidDate}</div>
-        <div><strong>Élève :</strong> ${student.fullName} (${student.matricule})</div>
-        <div><strong>Classe :</strong> ${student.classLabel} (${student.classLevel || "Scolaire"})</div>
-        <div><strong>Montant réglé :</strong> <span class="text-emerald-700 font-bold">${Number(student.fee || 0).toLocaleString("fr-FR")} FCFA</span></div>
-        <div><strong>Statut :</strong> Payé / Validé par l'établissement</div>
+        <div><strong>${isEn ? "Receipt Ref:" : "Référence reçu :"}</strong> ${escapeHtml(ref)}</div>
+        <div><strong>${isEn ? "Date:" : "Date :"}</strong> ${escapeHtml(paidDate)}</div>
+        <div><strong>${isEn ? "Student:" : "Élève :"}</strong> ${escapeHtml(student.fullName)} (${escapeHtml(student.matricule)})</div>
+        <div><strong>${isEn ? "Class:" : "Classe :"}</strong> ${escapeHtml(student.classLabel)} (${escapeHtml(student.classLevel || "")})</div>
+        <div><strong>${isEn ? "Amount Paid:" : "Montant réglé :"}</strong> <span class="text-emerald-700 font-bold">${Number(student.fee || 0).toLocaleString("fr-FR")} FCFA</span></div>
+        <div><strong>${isEn ? "Status:" : "Statut :"}</strong> ${isEn ? "Paid / Verified by School" : "Payé / Validé par l'établissement"}</div>
       `;
       document.getElementById("receipt-preview-content").innerHTML = html;
       document.getElementById("print-receipt-area").innerHTML = `
         <div style="max-width:640px;margin:0 auto;border:1px solid #cbd5e1;padding:24px;border-radius:12px;font-family:Inter,sans-serif;">
-          <h1 style="font-size:20px;margin:0 0 4px;">REÇU DE PAIEMENT D'ÉCOLAGE — EDUGEST PRO</h1>
+          <h1 style="font-size:20px;margin:0 0 4px;">${isEn ? "TUITION PAYMENT RECEIPT" : "REÇU DE PAIEMENT D'ÉCOLAGE"} — EDUGEST PRO</h1>
           <p style="font-size:12px;color:#475569;margin:0 0 16px;">Support : ${CONFIG.SUPPORT_WHATSAPP_DISPLAY} • ${CONFIG.SUPPORT_EMAIL}</p>
           ${html}
         </div>
@@ -1440,14 +1881,14 @@
       const students = (school && school.students) ? school.students : [];
 
       const filterButtons = [
-        `<button onclick="setClassFilter('ALL')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${session.selectedClassFilter === "ALL" ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}">Toutes les classes (${students.length})</button>`
+        `<button type="button" onclick="setClassFilter('ALL')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${session.selectedClassFilter === "ALL" ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}">${t("allClassesOpt")} (${students.length})</button>`
       ];
 
       classes.forEach(c => {
         const cStudents = students.filter(s => s.classId === c.id || s.classLabel === c.label);
         const active = session.selectedClassFilter === c.label;
         filterButtons.push(
-          `<button onclick="setClassFilter('${c.label.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${active ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}">${c.label} • ${c.level} (${cStudents.length})</button>`
+          `<button type="button" onclick="setClassFilter('${c.label.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${active ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}">${escapeHtml(c.label)} • ${escapeHtml(c.level)} (${cStudents.length})</button>`
         );
       });
 
@@ -1458,59 +1899,60 @@
         : students.filter(s => s.classLabel === session.selectedClassFilter);
 
       heading.textContent = session.selectedClassFilter === "ALL"
-        ? "Tous les élèves de l'établissement"
-        : `Classe : ${session.selectedClassFilter}`;
-      countEl.textContent = `${filtered.length} élève(s)`;
+        ? t("allClassesOpt")
+        : `${session.selectedClassFilter}`;
+      countEl.textContent = `${filtered.length}`;
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-sm text-slate-400">Aucun élève inscrit dans cette sélection.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-sm text-slate-400">—</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(s => `
         <tr>
-          <td class="px-5 py-3 font-mono text-xs font-bold text-slate-800">${s.matricule}</td>
-          <td class="px-5 py-3 font-semibold">${s.fullName}</td>
-          <td class="px-5 py-3">${s.classLabel} <span class="text-xs text-slate-400">(${s.classLevel || ""})</span></td>
-          <td class="px-5 py-3 text-xs">${s.presentToday ? "Présent(e)" : "Absent(e)"}</td>
+          <td class="px-5 py-3 font-mono text-xs font-bold text-slate-800">${escapeHtml(s.matricule)}</td>
+          <td class="px-5 py-3 font-semibold">${escapeHtml(s.fullName)}</td>
+          <td class="px-5 py-3">${escapeHtml(s.classLabel)} <span class="text-xs text-slate-400">(${escapeHtml(s.classLevel || "")})</span></td>
+          <td class="px-5 py-3 text-xs">${s.presentToday ? t("presentLabel") : t("absentLabel")}</td>
           <td class="px-5 py-3 text-xs">${s.grade !== null && s.grade !== undefined ? `${s.grade}/20` : "—"}</td>
           <td class="px-5 py-3">
             <span class="text-xs px-2.5 py-0.5 rounded-full ${s.paid ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-              ${s.paid ? "Réglé" : "En attente"}
+              ${s.paid ? t("statusPaid") : t("statusPending")}
             </span>
           </td>
         </tr>
       `).join("");
     }
 
-    function handleAddAnnouncement(e) {
+    async function handleAddAnnouncement(e) {
       e.preventDefault();
       const school = getCurrentSchool();
       if (!school) return;
       school.announcements = school.announcements || [];
       const title = document.getElementById("announcement-title").value.trim();
       const body = document.getElementById("announcement-body").value.trim();
+      const nowStr = new Date().toLocaleString(session.lang === "en" ? "en-US" : "fr-FR");
 
-      school.announcements.unshift({
-        id: `ANN-${Date.now()}`,
-        title,
-        body,
-        date: new Date().toLocaleString("fr-FR")
+      school.announcements.unshift({ id: `ANN-${Date.now()}`, title, body, date: nowStr });
+      await sendToZapier({
+        event: "announcement",
+        schoolName: school.name,
+        moment: title,
+        target: t("allClassesOpt"),
+        message: body,
+        parentEmail: db.parents.map(p => p.email).filter(Boolean).join(",") || CONFIG.SUPPORT_EMAIL,
+        date: new Date().toLocaleDateString(),
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
       });
-      logActivity(`${school.name} : annonce "${title}" publiée aux parents.`);
       document.getElementById("announcement-title").value = "";
       document.getElementById("announcement-body").value = "";
       persistDb();
-      showNotice("Annonce publiée à destination des parents.");
     }
 
     function handleSendDiscussion(e) {
       e.preventDefault();
       const school = getCurrentSchool();
-      if (!school) {
-        showNotice("Connectez-vous ou inscrivez un établissement pour publier dans la discussion.");
-        return;
-      }
+      if (!school) return;
       school.discussions = school.discussions || [];
       const channel = document.getElementById("discussion-channel").value;
       const customAuthor = document.getElementById("discussion-author").value.trim();
@@ -1518,10 +1960,10 @@
       if (!text) return;
 
       const roleLabel = session.role === "enseignant"
-        ? "Enseignant"
+        ? (session.lang === "en" ? "Teacher" : "Enseignant")
         : session.role === "parent"
           ? "Parent"
-          : "Direction";
+          : (session.lang === "en" ? "Principal" : "Direction");
 
       school.discussions.push({
         id: `MSG-${Date.now()}`,
@@ -1529,7 +1971,7 @@
         role: roleLabel,
         author: customAuthor || roleLabel,
         text,
-        time: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
       });
 
       document.getElementById("discussion-input").value = "";
@@ -1545,17 +1987,17 @@
         : [];
 
       if (messages.length === 0) {
-        box.innerHTML = `<p class="text-slate-400 italic">Aucun message dans ce salon pour le moment. Lancez la conversation ci-dessous.</p>`;
+        box.innerHTML = `<p class="text-slate-400 italic">—</p>`;
         return;
       }
 
       box.innerHTML = messages.map(m => `
         <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1">
           <div class="flex items-center justify-between text-[11px]">
-            <span class="font-bold text-slate-900">${m.author} <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${m.role}</span></span>
-            <span class="text-slate-400">${m.time}</span>
+            <span class="font-bold text-slate-900">${escapeHtml(m.author)} <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${escapeHtml(m.role)}</span></span>
+            <span class="text-slate-400">${escapeHtml(m.time)}</span>
           </div>
-          <p class="text-slate-700">${m.text}</p>
+          <p class="text-slate-700">${escapeHtml(m.text)}</p>
         </div>
       `).join("");
       box.scrollTop = box.scrollHeight;
@@ -1582,6 +2024,7 @@
     function lookupStudentRecord() {
       const code = document.getElementById("parent-lookup-input").value.trim().toUpperCase();
       const out = document.getElementById("parent-lookup-output");
+      const isEn = session.lang === "en";
       let foundSchool = null;
       let foundStudent = null;
 
@@ -1595,7 +2038,7 @@
       }
 
       if (!foundStudent) {
-        out.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 text-rose-700 text-xs font-medium">Aucun dossier élève trouvé pour le matricule <strong>${code || "saisi"}</strong>.</div>`;
+        out.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 text-rose-700 text-xs font-medium">${isEn ? "No student found for ID" : "Aucun élève trouvé pour le matricule"} <strong>${escapeHtml(code)}</strong>.</div>`;
         return;
       }
 
@@ -1603,38 +2046,35 @@
 
       out.innerHTML = `
         <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2.5 text-xs text-slate-800">
-          <div class="font-bold text-sm text-slate-900">${foundStudent.fullName} (${foundStudent.matricule})</div>
-          <div>Établissement : <strong>${foundSchool.name}</strong> (${foundSchool.city}, ${foundSchool.countryName}) • Tél école : <strong>${foundSchool.phone}</strong></div>
-          <div>Classe : <strong>${foundStudent.classLabel}</strong></div>
-          <div>Présence du jour : <strong>${foundStudent.presentToday ? "Présent(e)" : "Absent(e)"}</strong></div>
-          <div>Note enregistrée : <strong>${foundStudent.grade !== null && foundStudent.grade !== undefined ? `${foundStudent.grade} / 20` : "Non saisie"}</strong></div>
-          <div>Montant écolage : <strong>${Number(foundStudent.fee || 0).toLocaleString("fr-FR")} FCFA</strong> — Statut : <strong>${foundStudent.paid ? "Payé / Validé" : proofPending ? "Preuve envoyée (en attente de validation)" : "En attente"}</strong></div>
+          <div class="font-bold text-sm text-slate-900">${escapeHtml(foundStudent.fullName)} (${escapeHtml(foundStudent.matricule)})</div>
+          <div>${isEn ? "School:" : "Établissement :"} <strong>${escapeHtml(foundSchool.name)}</strong> (${escapeHtml(foundSchool.city)})</div>
+          <div>${isEn ? "Class:" : "Classe :"} <strong>${escapeHtml(foundStudent.classLabel)}</strong></div>
+          <div>${isEn ? "Attendance:" : "Présence :"} <strong>${foundStudent.presentToday ? t("presentLabel") : t("absentLabel")}</strong></div>
+          <div>${isEn ? "Grade:" : "Note :"} <strong>${foundStudent.grade !== null && foundStudent.grade !== undefined ? `${foundStudent.grade} / 20` : "—"}</strong></div>
+          <div>${isEn ? "Tuition:" : "Écolage :"} <strong>${Number(foundStudent.fee || 0).toLocaleString("fr-FR")} FCFA</strong> — <strong>${foundStudent.paid ? t("statusPaid") : t("statusPending")}</strong></div>
 
           ${foundStudent.paid ? `
             <div class="pt-2">
-              <button onclick="openReceiptByMatricule('${foundStudent.matricule}')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold">
-                Voir / Télécharger le Reçu PDF
+              <button type="button" onclick="openReceiptByMatricule('${foundStudent.matricule}')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold">
+                ${isEn ? "View / Download PDF Receipt" : "Voir / Télécharger le Reçu PDF"}
               </button>
             </div>
           ` : proofPending ? `
             <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950">
-              Preuve envoyée (Réf : <strong>${foundStudent.proofSubmitted.reference}</strong>) le ${foundStudent.proofSubmitted.submittedAt}. En attente de confirmation par l'établissement.
+              ${isEn ? "Payment proof submitted (Ref:" : "Preuve envoyée (Réf :"} <strong>${escapeHtml(foundStudent.proofSubmitted.reference)}</strong>).
             </div>
           ` : `
             <form onsubmit="submitParentPaymentProof(event, '${foundStudent.matricule}')" class="pt-2 border-t border-emerald-200 space-y-2">
-              <div class="font-bold text-slate-900">Envoyer votre preuve de paiement à l'établissement :</div>
+              <div class="font-bold text-slate-900">${isEn ? "Submit payment proof to school:" : "Envoyer votre preuve de paiement à l'établissement :"}</div>
               <div class="grid sm:grid-cols-2 gap-2">
-                <input type="text" id="proof-ref-${foundStudent.matricule}" required placeholder="Réf. transaction Mobile Money / reçu"
+                <input type="text" id="proof-ref-${foundStudent.matricule}" required placeholder="Transaction Ref"
                   class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
-                <input type="text" id="proof-note-${foundStudent.matricule}" placeholder="Numéro expéditeur / remarque"
+                <input type="text" id="proof-note-${foundStudent.matricule}" placeholder="Note"
                   class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <input type="file" id="proof-file-${foundStudent.matricule}" accept="image/*" class="text-[11px] text-slate-600" />
-                <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
-                  Soumettre la preuve à l'école
-                </button>
-              </div>
+              <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+                ${isEn ? "Submit Proof" : "Soumettre la preuve"}
+              </button>
             </form>
           `}
         </div>
@@ -1650,20 +2090,11 @@
       const school = db.schools.find(s => s.id === schoolId);
       if (!school) return;
       school.plan = newPlan;
-      if (newPlan === "Free (30 jours)") {
-        school.trialStartAt = Date.now();
-      }
-      logActivity(`Propriétaire : plan de ${school.name} réglé sur "${newPlan}".`);
+      if (newPlan === "Free (30 jours)") school.trialStartAt = Date.now();
       persistDb();
-      showNotice(`Plan de "${school.name}" mis à jour : ${newPlan}.`);
     }
 
     function navigateTo(viewName) {
-      if (viewName === "proprietaire" && !session.ownerUnlocked) {
-        openOwnerModal();
-        return;
-      }
-
       session.activeView = viewName;
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
 
@@ -1673,7 +2104,9 @@
         if (el) el.classList.add("hidden");
         const subBtn = document.getElementById(`subnav-${v}`);
         if (subBtn) {
-          subBtn.className = "px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100";
+          subBtn.className = v === "proprietaire"
+            ? "px-3 py-1.5 rounded-lg whitespace-nowrap text-purple-900 bg-purple-100 hover:bg-purple-200"
+            : "px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100";
         }
       });
 
@@ -1681,44 +2114,13 @@
       if (target) target.classList.remove("hidden");
       const activeSub = document.getElementById(`subnav-${viewName}`);
       if (activeSub) {
-        activeSub.className = "px-3 py-1.5 rounded-lg whitespace-nowrap bg-slate-900 text-white";
+        activeSub.className = viewName === "proprietaire"
+          ? "px-3 py-1.5 rounded-lg whitespace-nowrap bg-purple-900 text-white"
+          : "px-3 py-1.5 rounded-lg whitespace-nowrap bg-slate-900 text-white";
       }
 
       if (viewName === "classes") renderClassDirectory();
       if (viewName === "discussion") renderDiscussions();
-    }
-
-    function openOwnerModal() {
-      if (session.ownerUnlocked) {
-        navigateTo("proprietaire");
-        return;
-      }
-      document.getElementById("owner-pin-error").classList.add("hidden");
-      document.getElementById("owner-pin-input").value = "";
-      document.getElementById("owner-pin-modal").classList.remove("hidden");
-    }
-
-    function closeOwnerModal() {
-      document.getElementById("owner-pin-modal").classList.add("hidden");
-    }
-
-    function verifyOwnerPin(e) {
-      e.preventDefault();
-      const entered = document.getElementById("owner-pin-input").value.trim();
-      if (entered === CONFIG.CREATOR_PIN) {
-        session.ownerUnlocked = true;
-        persistSession();
-        closeOwnerModal();
-        navigateTo("proprietaire");
-      } else {
-        document.getElementById("owner-pin-error").classList.remove("hidden");
-      }
-    }
-
-    function lockOwnerDashboard() {
-      session.ownerUnlocked = false;
-      persistSession();
-      navigateTo("auth");
     }
 
     function openSupportModal() {
@@ -1745,12 +2147,14 @@
 
     function renderPlans() {
       const container = document.getElementById("plans-container");
+      const isEn = session.lang === "en";
       container.innerHTML = SUBSCRIPTION_PLANS.map(plan => {
         const price = billingCycle === "mensuel" ? plan.monthlyPrice : plan.annualPrice;
-        const unit = billingCycle === "mensuel" ? "/ mois" : "/ an";
+        const unit = billingCycle === "mensuel" ? (isEn ? "/ month" : "/ mois") : (isEn ? "/ year" : "/ an");
         const key = `${plan.id}_${billingCycle}`;
         const url = CONFIG.FEDAPAY_LINKS[key];
         const cardStyle = plan.popular ? "border-2 border-emerald-500 shadow-md" : "border border-slate-200 shadow-sm";
+        const feats = isEn ? plan.featuresEn : plan.features;
 
         return `
           <div class="bg-white rounded-2xl p-6 ${cardStyle} flex flex-col justify-between space-y-5">
@@ -1758,21 +2162,21 @@
               <div class="flex items-center justify-between">
                 <h3 class="text-lg font-extrabold text-slate-900">${plan.name}</h3>
                 <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${plan.popular ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-700"}">
-                  ${plan.badge}
+                  ${isEn ? plan.badgeEn : plan.badge}
                 </span>
               </div>
-              <p class="text-xs text-slate-500">${plan.desc}</p>
+              <p class="text-xs text-slate-500">${isEn ? plan.descEn : plan.desc}</p>
               <div class="pt-2">
                 <span class="text-2xl font-extrabold text-slate-900">${price.toLocaleString("fr-FR")} FCFA</span>
                 <span class="text-xs text-slate-500 font-medium">${unit}</span>
               </div>
               <ul class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-700">
-                ${plan.features.map(f => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>${f}</span></li>`).join("")}
+                ${feats.map(f => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>${f}</span></li>`).join("")}
               </ul>
             </div>
             <a href="${url}" target="_blank" rel="noopener noreferrer"
               class="block text-center w-full py-2.5 rounded-xl ${plan.popular ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-slate-900 hover:bg-slate-800 text-white"} text-xs font-bold transition">
-              Souscrire (${plan.name} ${billingCycle})
+              ${isEn ? "Subscribe" : "Souscrire"} (${plan.name})
             </a>
           </div>
         `;
@@ -1780,43 +2184,82 @@
     }
 
     function toggleAiChat() {
-      document.getElementById("ai-chat-panel").classList.toggle("hidden");
+      const panel = document.getElementById("ai-chat-panel");
+      if (!panel) return;
+      const isHidden = panel.classList.contains("hidden");
+      if (isHidden) {
+        panel.classList.remove("hidden");
+        const input = document.getElementById("ai-input");
+        if (input) setTimeout(() => input.focus(), 50);
+      } else {
+        panel.classList.add("hidden");
+      }
     }
 
-    function buildAiAnswer(q) {
-      const text = q.toLowerCase();
-      if (text.includes("free") || text.includes("essai") || text.includes("gratuit") || text.includes("30")) {
-        return "Chaque nouvel établissement bénéficie d'un essai gratuit de 30 jours jusqu'à 100 élèves avec toutes les fonctionnalités actives avant de choisir un abonnement.";
-      }
-      if (text.includes("preuve") || text.includes("valider") || text.includes("pdf") || text.includes("paiement")) {
-        return "Le parent envoie sa référence/capture de paiement depuis l'Espace Parent, l'école vérifie et clique sur 'Valider réception' dans le Tableau École, puis le Reçu PDF est disponible.";
-      }
-      if (text.includes("classe") || text.includes("cp1") || text.includes("terminale")) {
-        return "Ouvrez le menu des trois barres puis 'Élèves par Classe' pour afficher les élèves inscrits par classe du CP1 à la Terminale.";
-      }
-      if (text.includes("support") || text.includes("whatsapp") || text.includes("email")) {
-        return "Contactez le support EduGest Pro sur WhatsApp au +228 91705592 ou par e-mail à acmoliesso05@gmail.com.";
-      }
-      return "Je peux vous aider sur l'essai gratuit de 30 jours (100 élèves max), la validation des paiements parents, les reçus PDF, les classes, les annonces, la discussion ou les formules FedaPay.";
+    function triggerQuickAi(topic) {
+      const input = document.getElementById("ai-input");
+      if (!input) return;
+      const isEn = session.lang === "en";
+      const prompts = {
+        summary: isEn ? "School summary" : "Bilan complet de mon école",
+        tuition: isEn ? "Tuition and payment proofs status" : "État des écolages et preuves",
+        bell: isEn ? "How to notify class start and dismissal?" : "Comment notifier fin des cours ?"
+      };
+      input.value = prompts[topic] || topic;
+      handleAiSend();
     }
 
-    function sendAiQuestion(e) {
-      e.preventDefault();
+    function generateSmartAiReply(question) {
+      const q = question.toLowerCase();
+      const school = getCurrentSchool();
+      const isEn = session.lang === "en";
+
+      if (q.includes("bilan") || q.includes("résumé") || q.includes("summary") || q.includes("stat") || q.includes("combien") || q.includes("how many")) {
+        if (!school) {
+          return isEn
+            ? `Owner overview: ${db.schools.length} school(s), ${db.parents.length} parent(s).`
+            : `Vue propriétaire : ${db.schools.length} établissement(s), ${db.parents.length} parent(s).`;
+        }
+        const students = school.students || [];
+        const classes = school.classes || [];
+        const paid = students.filter(s => s.paid).length;
+        const revenue = students.filter(s => s.paid).reduce((a, s) => a + Number(s.fee || 0), 0);
+        return isEn
+          ? `Summary for <strong>${escapeHtml(school.name)}</strong>: ${classes.length} class(es), ${students.length} student(s), ${paid} paid (${revenue.toLocaleString("fr-FR")} FCFA).`
+          : `Bilan de <strong>${escapeHtml(school.name)}</strong> : ${classes.length} classe(s), ${students.length} élève(s), ${paid} réglé(s) (${revenue.toLocaleString("fr-FR")} FCFA).`;
+      }
+
+      return isEn
+        ? `I received your question ("${escapeHtml(question)}"). Ask me about school summary, tuition, class alerts, or Zapier/Gmail.`
+        : `J'ai bien noté votre question (« ${escapeHtml(question)} »). Demandez-moi : bilan école, écolages, alertes cours ou Zapier/Gmail.`;
+    }
+
+    function handleAiSend() {
       const input = document.getElementById("ai-input");
       const box = document.getElementById("ai-messages");
+      if (!input || !box) return;
+
       const question = input.value.trim();
       if (!question) return;
 
-      box.innerHTML += `<div class="p-2.5 rounded-xl bg-emerald-600 text-white ml-6">${question}</div>`;
-      const reply = buildAiAnswer(question);
-      box.innerHTML += `<div class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 mr-6">${reply}</div>`;
+      const userBubble = document.createElement("div");
+      userBubble.className = "p-2.5 rounded-xl bg-emerald-600 text-white ml-6";
+      userBubble.textContent = question;
+      box.appendChild(userBubble);
+
+      const botBubble = document.createElement("div");
+      botBubble.className = "p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 mr-6 leading-relaxed";
+      botBubble.innerHTML = generateSmartAiReply(question);
+      box.appendChild(botBubble);
+
       input.value = "";
       box.scrollTop = box.scrollHeight;
     }
 
     function renderAll() {
+      applyTranslations();
       const statusEl = document.getElementById("header-session-status");
-      const subnav = document.getElementById("quick-subnav");
+      const schoolSubnav = document.getElementById("school-subnav-items");
       const drawerSchool = document.getElementById("drawer-school-section");
       const drawerParent = document.getElementById("drawer-parent-section");
       const drawerComm = document.getElementById("drawer-community-section");
@@ -1824,51 +2267,83 @@
 
       const currentSchool = getCurrentSchool();
       const isConnected = Boolean(session.role);
+      const isEn = session.lang === "en";
 
       if (isConnected) {
-        subnav.classList.remove("hidden");
+        schoolSubnav.classList.remove("hidden");
+        schoolSubnav.classList.add("flex");
         drawerLogout.classList.remove("hidden");
         drawerComm.classList.remove("hidden");
       } else {
-        subnav.classList.add("hidden");
+        schoolSubnav.classList.add("hidden");
+        schoolSubnav.classList.remove("flex");
         drawerLogout.classList.add("hidden");
         drawerComm.classList.add("hidden");
       }
 
       if ((session.role === "ecole" || session.role === "enseignant") && currentSchool) {
-        statusEl.textContent = `${session.role === "ecole" ? "École" : "Enseignant"} : ${currentSchool.name} (${currentSchool.city})`;
+        statusEl.textContent = `${session.role === "ecole" ? (isEn ? "School" : "École") : (isEn ? "Teacher" : "Enseignant")} : ${currentSchool.name} (${currentSchool.city})`;
         drawerSchool.classList.remove("hidden");
         drawerParent.classList.add("hidden");
       } else if (session.role === "parent") {
-        statusEl.textContent = `Parent connecté (${session.parentEmail || ""})`;
+        statusEl.textContent = `Parent (${session.parentEmail || ""})`;
         drawerParent.classList.remove("hidden");
         drawerSchool.classList.add("hidden");
       } else {
-        statusEl.textContent = "Session non connectée — Espace neutre";
+        statusEl.textContent = `${t("navOwner")} • ${CONFIG.OWNER_EMAIL}`;
         drawerSchool.classList.add("hidden");
         drawerParent.classList.add("hidden");
       }
+
+      const allScheduleAlerts = db.schools.flatMap(sch =>
+        (sch.scheduleAlerts || []).map(a => ({ ...a, schoolName: sch.name }))
+      );
+      document.getElementById("parent-schedule-badge").textContent = `${allScheduleAlerts.length}`;
+      const parentAlertsBox = document.getElementById("parent-schedule-alerts-list");
+      parentAlertsBox.innerHTML = allScheduleAlerts.length === 0
+        ? `<p class="italic text-slate-400">—</p>`
+        : allScheduleAlerts.slice(0, 8).map(a => `
+            <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-slate-900">${escapeHtml(a.moment)} • <span class="text-sky-800">${escapeHtml(a.schoolName)}</span> (${escapeHtml(a.target)})</div>
+                <div class="text-slate-700 mt-0.5">${escapeHtml(a.message)}</div>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-sky-900 shrink-0">${escapeHtml(a.date)} • ${escapeHtml(a.time)}</span>
+            </div>
+          `).join("");
 
       if (currentSchool) {
         currentSchool.classes = currentSchool.classes || [];
         currentSchool.students = currentSchool.students || [];
         currentSchool.announcements = currentSchool.announcements || [];
+        currentSchool.scheduleAlerts = currentSchool.scheduleAlerts || [];
         currentSchool.discussions = currentSchool.discussions || [];
+
+        const zapInput = document.getElementById("zapier-webhook-url");
+        const zapBadge = document.getElementById("zapier-status-badge");
+        if (zapInput && document.activeElement !== zapInput) {
+          zapInput.value = currentSchool.zapierWebhookUrl || "";
+        }
+        if (zapBadge) {
+          zapBadge.textContent = currentSchool.zapierWebhookUrl
+            ? (isEn ? "Zapier Connected" : "Zapier connecté")
+            : (isEn ? "Not configured" : "Non configuré");
+          zapBadge.className = currentSchool.zapierWebhookUrl
+            ? "text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800"
+            : "text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700";
+        }
+
+        const bellTarget = document.getElementById("bell-target-class");
+        if (bellTarget) {
+          bellTarget.innerHTML = `<option value="ALL">${t("allClassesOpt")}</option>` +
+            currentSchool.classes.map(c => `<option value="${escapeHtml(c.label)}">${escapeHtml(c.label)} (${escapeHtml(c.level)})</option>`).join("");
+        }
 
         const info = getTrialInfo(currentSchool);
         document.getElementById("ecole-dash-title").textContent = currentSchool.name;
         document.getElementById("ecole-dash-meta").textContent =
-          `${currentSchool.city}, ${currentSchool.countryName} • Tél : ${currentSchool.phone} • ${currentSchool.email}`;
+          `${currentSchool.city}, ${currentSchool.countryName} • ${currentSchool.phone} • ${currentSchool.email}`;
         document.getElementById("ecole-plan-badge").textContent = info.badgeText;
-
-        const trialTextEl = document.getElementById("ecole-trial-text");
-        if (info.isPaidPlan) {
-          trialTextEl.textContent = `Abonnement ${currentSchool.plan} actif — toutes les fonctionnalités sont débloquées.`;
-        } else if (info.trialExpired) {
-          trialTextEl.textContent = "Votre essai gratuit de 30 jours est arrivé à échéance. Souscrivez à Basique, Pro ou Super Pro pour continuer.";
-        } else {
-          trialTextEl.textContent = `Essai gratuit actif : ${info.daysLeft} jour(s) restant(s) sur 30 • ${currentSchool.students.length}/${CONFIG.FREE_TRIAL.maxStudents} élève(s) utilisé(s).`;
-        }
 
         const paidStudents = currentSchool.students.filter(s => s.paid);
         const revenue = paidStudents.reduce((acc, s) => acc + Number(s.fee || 0), 0);
@@ -1880,109 +2355,99 @@
         document.getElementById("kpi-paid").textContent = paidStudents.length;
         document.getElementById("kpi-revenue").textContent = `${revenue.toLocaleString("fr-FR")} FCFA`;
 
-        // Preuves envoyées par les parents à valider côté école
         const pendingProofs = currentSchool.students.filter(
           s => s.proofSubmitted && s.proofSubmitted.status === "pending_review" && !s.paid
         );
-        document.getElementById("pending-proofs-badge").textContent = `${pendingProofs.length} en attente`;
+        document.getElementById("pending-proofs-badge").textContent = `${pendingProofs.length}`;
         const proofsBox = document.getElementById("school-payment-proofs-list");
 
-        if (pendingProofs.length === 0) {
-          proofsBox.innerHTML = `<p class="italic text-slate-400">Aucune preuve de paiement en attente de validation.</p>`;
-        } else {
-          proofsBox.innerHTML = pendingProofs.map(s => `
-            <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
-              <div class="space-y-1">
-                <div class="font-bold text-slate-900">${s.fullName} (${s.matricule} • ${s.classLabel}) — ${Number(s.fee || 0).toLocaleString("fr-FR")} FCFA</div>
-                <div class="text-slate-700">Référence : <strong>${s.proofSubmitted.reference}</strong> • Envoyé le ${s.proofSubmitted.submittedAt}</div>
-                ${s.proofSubmitted.note ? `<div class="text-slate-600">Note : ${s.proofSubmitted.note}</div>` : ""}
-                ${s.proofSubmitted.imageDataUrl ? `<img src="${s.proofSubmitted.imageDataUrl}" alt="Preuve paiement" class="w-28 h-28 object-cover rounded-lg border border-slate-300 mt-1" />` : ""}
+        proofsBox.innerHTML = pendingProofs.length === 0
+          ? `<p class="italic text-slate-400">—</p>`
+          : pendingProofs.map(s => `
+              <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="font-bold text-slate-900">${escapeHtml(s.fullName)} (${escapeHtml(s.matricule)} • ${escapeHtml(s.classLabel)}) — ${Number(s.fee || 0).toLocaleString("fr-FR")} FCFA</div>
+                  <div class="text-slate-700">Ref: <strong>${escapeHtml(s.proofSubmitted.reference)}</strong> • ${escapeHtml(s.proofSubmitted.submittedAt)}</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="approvePaymentProof('${s.matricule}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
+                    ${isEn ? "Approve" : "Valider"}
+                  </button>
+                  <button type="button" onclick="rejectPaymentProof('${s.matricule}')" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-semibold">
+                    ${isEn ? "Reject" : "Refuser"}
+                  </button>
+                </div>
               </div>
-              <div class="flex items-center gap-2">
-                <button onclick="approvePaymentProof('${s.matricule}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
-                  Valider réception
-                </button>
-                <button onclick="rejectPaymentProof('${s.matricule}')" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-semibold">
-                  Refuser
-                </button>
-              </div>
-            </div>
-          `).join("");
-        }
+            `).join("");
 
         const classesList = document.getElementById("ecole-classes-list");
         const studentClassSelect = document.getElementById("student-class");
 
         if (currentSchool.classes.length === 0) {
-          classesList.innerHTML = `<p class="italic text-slate-400">Aucune classe créée pour cet établissement.</p>`;
-          studentClassSelect.innerHTML = `<option value="">-- Créez une classe d'abord --</option>`;
+          classesList.innerHTML = `<p class="italic text-slate-400">—</p>`;
+          studentClassSelect.innerHTML = `<option value="">--</option>`;
         } else {
           classesList.innerHTML = currentSchool.classes.map(c => `
             <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
-              <span><strong>${c.label}</strong> (${c.level})</span>
+              <span><strong>${escapeHtml(c.label)}</strong> (${escapeHtml(c.level)})</span>
               <span class="text-slate-600">${Number(c.fee).toLocaleString("fr-FR")} FCFA</span>
             </div>
           `).join("");
-          studentClassSelect.innerHTML = `<option value="">-- Choisir la classe --</option>` +
-            currentSchool.classes.map(c => `<option value="${c.id}">${c.label} (${c.level})</option>`).join("");
+          studentClassSelect.innerHTML = currentSchool.classes.map(c => `<option value="${c.id}">${escapeHtml(c.label)} (${escapeHtml(c.level)})</option>`).join("");
         }
 
         const tbody = document.getElementById("ecole-students-tbody");
-        document.getElementById("ecole-students-count").textContent = `${currentSchool.students.length} élève(s)`;
-        if (currentSchool.students.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">Aucun élève inscrit pour le moment.</td></tr>`;
-        } else {
-          tbody.innerHTML = currentSchool.students.map(s => `
-            <tr>
-              <td class="px-5 py-3 font-mono text-xs">${s.matricule}</td>
-              <td class="px-5 py-3 font-semibold">${s.fullName}</td>
-              <td class="px-5 py-3">${s.classLabel}</td>
-              <td class="px-5 py-3">
-                <span class="text-xs px-2.5 py-0.5 rounded-full ${s.paid ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-                  ${s.paid ? "Réglé" : "En attente"}
-                </span>
-              </td>
-              <td class="px-5 py-3 text-right space-x-1.5 whitespace-nowrap">
-                <button onclick="togglePaidStatus('${s.matricule}')" class="text-xs px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-50">
-                  ${s.paid ? "Marquer en attente" : "Valider écolage"}
-                </button>
-                ${s.paid ? `<button onclick="openReceiptByMatricule('${s.matricule}')" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold">Reçu PDF</button>` : ""}
-              </td>
-            </tr>
-          `).join("");
-        }
+        document.getElementById("ecole-students-count").textContent = `${currentSchool.students.length}`;
+        tbody.innerHTML = currentSchool.students.length === 0
+          ? `<tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">—</td></tr>`
+          : currentSchool.students.map(s => `
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">${escapeHtml(s.matricule)}</td>
+                <td class="px-5 py-3 font-semibold">${escapeHtml(s.fullName)}</td>
+                <td class="px-5 py-3">${escapeHtml(s.classLabel)}</td>
+                <td class="px-5 py-3">
+                  <span class="text-xs px-2.5 py-0.5 rounded-full ${s.paid ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+                    ${s.paid ? t("statusPaid") : t("statusPending")}
+                  </span>
+                </td>
+                <td class="px-5 py-3 text-right space-x-1.5 whitespace-nowrap">
+                  <button type="button" onclick="togglePaidStatus('${s.matricule}')" class="text-xs px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-50">
+                    ${s.paid ? (isEn ? "Set Pending" : "En attente") : (isEn ? "Mark Paid" : "Valider")}
+                  </button>
+                  ${s.paid ? `<button type="button" onclick="openReceiptByMatricule('${s.matricule}')" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold">PDF</button>` : ""}
+                </td>
+              </tr>
+            `).join("");
 
         const teacherBox = document.getElementById("teacher-students-list");
-        if (currentSchool.students.length === 0) {
-          teacherBox.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-xs text-slate-500">Aucun élève inscrit dans l'établissement pour le moment.</div>`;
-        } else {
-          teacherBox.innerHTML = currentSchool.students.map(s => `
-            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div>
-                <span class="font-bold">${s.fullName}</span> <span class="text-xs text-slate-500">(${s.matricule} • ${s.classLabel})</span>
+        teacherBox.innerHTML = currentSchool.students.length === 0
+          ? `<div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-xs text-slate-500">—</div>`
+          : currentSchool.students.map(s => `
+              <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div>
+                  <span class="font-bold">${escapeHtml(s.fullName)}</span> <span class="text-xs text-slate-500">(${escapeHtml(s.matricule)} • ${escapeHtml(s.classLabel)})</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="togglePresence('${currentSchool.id}', '${s.matricule}')"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold ${s.presentToday ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+                    ${s.presentToday ? t("presentLabel") : t("absentLabel")}
+                  </button>
+                  <input type="number" min="0" max="20" step="0.5" value="${s.grade ?? ""}" placeholder="/20"
+                    onchange="saveGrade('${currentSchool.id}', '${s.matricule}', this.value)"
+                    class="w-24 px-2 py-1 rounded-lg border border-slate-300 text-xs" />
+                </div>
               </div>
-              <div class="flex items-center gap-2">
-                <button onclick="togglePresence('${currentSchool.id}', '${s.matricule}')"
-                  class="px-2.5 py-1 rounded-lg text-xs font-semibold ${s.presentToday ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
-                  ${s.presentToday ? "Présent" : "Absent"}
-                </button>
-                <input type="number" min="0" max="20" step="0.5" value="${s.grade ?? ""}" placeholder="Note/20"
-                  onchange="saveGrade('${currentSchool.id}', '${s.matricule}', this.value)"
-                  class="w-24 px-2 py-1 rounded-lg border border-slate-300 text-xs" />
-              </div>
-            </div>
-          `).join("");
-        }
+            `).join("");
 
         const annHtml = currentSchool.announcements.length === 0
-          ? `<p class="italic text-slate-400">Aucune annonce publiée pour le moment.</p>`
+          ? `<p class="italic text-slate-400">—</p>`
           : currentSchool.announcements.map(a => `
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
                 <div class="flex items-center justify-between">
-                  <strong class="text-slate-900">${a.title}</strong>
-                  <span class="text-[11px] text-slate-400">${a.date}</span>
+                  <strong class="text-slate-900">${escapeHtml(a.title)}</strong>
+                  <span class="text-[11px] text-slate-400">${escapeHtml(a.date)}</span>
                 </div>
-                <p class="text-slate-700">${a.body}</p>
+                <p class="text-slate-700">${escapeHtml(a.body)}</p>
               </div>
             `).join("");
         document.getElementById("school-announcements-list").innerHTML = annHtml;
@@ -1992,7 +2457,6 @@
       renderClassDirectory();
       renderDiscussions();
 
-      // KPI globaux Propriétaire
       const totalStudentsAll = db.schools.reduce((sum, s) => sum + ((s.students || []).length), 0);
       const totalRevenueAll = db.schools.reduce((sum, s) =>
         sum + (s.students || []).filter(st => st.paid).reduce((r, st) => r + Number(st.fee || 0), 0), 0
@@ -2003,15 +2467,6 @@
       document.getElementById("owner-kpi-revenue").textContent = `${totalRevenueAll.toLocaleString("fr-FR")} FCFA`;
       document.getElementById("owner-kpi-parents").textContent = db.parents.length;
 
-      ["ALL", "TRIAL", "PAID"].forEach(ft => {
-        const btn = document.getElementById(`owner-filter-${ft}`);
-        if (btn) {
-          btn.className = session.ownerFilter === ft
-            ? "px-3 py-1.5 rounded-xl bg-purple-900 text-white"
-            : "px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200";
-        }
-      });
-
       const filteredSchools = db.schools.filter(sch => {
         const info = getTrialInfo(sch);
         if (session.ownerFilter === "TRIAL") return !info.isPaidPlan;
@@ -2020,21 +2475,16 @@
       });
 
       const ownerSchoolsList = document.getElementById("owner-schools-list");
-      if (filteredSchools.length === 0) {
-        ownerSchoolsList.innerHTML = `<p class="italic text-slate-400">Aucun établissement dans cette catégorie.</p>`;
-      } else {
-        ownerSchoolsList.innerHTML = filteredSchools.map(sch => {
-          const info = getTrialInfo(sch);
-          const schoolPaidSum = (sch.students || []).filter(st => st.paid).reduce((r, st) => r + Number(st.fee || 0), 0);
-          return `
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div class="font-bold text-slate-900">${sch.name} <span class="text-xs font-normal text-emerald-700">(${info.badgeText})</span></div>
-                <div class="text-[11px] text-slate-500">${sch.city}, ${sch.countryName} • ${sch.email} • ${sch.phone}</div>
-                <div class="text-[11px] text-slate-700 mt-0.5">${(sch.classes || []).length} classe(s) • ${(sch.students || []).length} élève(s) • Écolages : ${schoolPaidSum.toLocaleString("fr-FR")} FCFA</div>
-              </div>
-              <div class="flex items-center gap-2">
-                <label class="text-[11px] text-slate-500">Plan :</label>
+      ownerSchoolsList.innerHTML = filteredSchools.length === 0
+        ? `<p class="italic text-slate-400">—</p>`
+        : filteredSchools.map(sch => {
+            const info = getTrialInfo(sch);
+            return `
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-slate-900">${escapeHtml(sch.name)} <span class="text-xs font-normal text-emerald-700">(${escapeHtml(info.badgeText)})</span></div>
+                  <div class="text-[11px] text-slate-500">${escapeHtml(sch.city)}, ${escapeHtml(sch.countryName)} • ${escapeHtml(sch.email)}</div>
+                </div>
                 <select onchange="setSchoolPlanManually('${sch.id}', this.value)"
                   class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
                   <option value="Free (30 jours)" ${sch.plan === "Free (30 jours)" ? "selected" : ""}>Free (30 jours)</option>
@@ -2043,32 +2493,28 @@
                   <option value="Super Pro" ${sch.plan === "Super Pro" ? "selected" : ""}>Super Pro</option>
                 </select>
               </div>
-            </div>
-          `;
-        }).join("");
-      }
+            `;
+          }).join("");
 
       const activityBox = document.getElementById("owner-activity-feed");
       const logs = db.activityLog || [];
       activityBox.innerHTML = logs.length === 0
-        ? `<p class="italic text-slate-400">Aucune activité récente enregistrée.</p>`
+        ? `<p class="italic text-slate-400">—</p>`
         : logs.map(item => `
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="text-slate-800">${item.text}</div>
-              <div class="text-[10px] text-slate-400 mt-0.5">${item.at}</div>
+              <div class="text-slate-800">${escapeHtml(item.text)}</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(item.at)}</div>
             </div>
           `).join("");
 
       document.getElementById("owner-fedapay-links").innerHTML = Object.entries(CONFIG.FEDAPAY_LINKS)
-        .map(([k, u]) => `<li><strong>${k} :</strong> <span class="text-slate-600">${u}</span></li>`).join("");
+        .map(([k, u]) => `<li><strong>${escapeHtml(k)} :</strong> <span class="text-slate-600">${escapeHtml(u)}</span></li>`).join("");
     }
 
     initSelects();
     renderPlans();
     renderAll();
-    if (session.activeView && session.activeView !== "auth") {
-      navigateTo(session.activeView);
-    }
+    navigateTo(session.activeView || "proprietaire");
   </script>
 </body>
 </html>
