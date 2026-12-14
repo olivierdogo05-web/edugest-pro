@@ -39,7 +39,8 @@
       SUPPORT_WHATSAPP_WA: "22891705592",
       FREE_TRIAL: {
         days: 30,
-        maxStudents: 100
+        maxStudents: 100,
+        fullFeaturesUnlocked: true
       },
       FEDAPAY_LINKS: {
         basique_mensuel: "https://me.fedapay.com/edugest-basique-mois",
@@ -57,19 +58,19 @@
 
     const I18N = {
       fr: {
-        headerBadge: "Essai 30j • 100 élèves",
+        headerBadge: "Essai 30j • 100% Fonctions",
         neutralSession: "Session non connectée — Espace neutre",
-        tariffsBtn: "30j Free & Tarifs",
         supportBtn: "Support",
         ownerSpaceBtn: "Espace Propriétaire",
         menuTitle: "Menu EduGest Pro",
-        menuSub: "Toutes les fonctionnalités",
+        menuSub: "100% des fonctionnalités actives",
         secAccount: "Compte & Accès",
         navAuth: "Connexion / Inscription",
         secSchool: "Gestion Établissement",
         navSchool: "Tableau École & Alertes Cours",
         navClasses: "Élèves par Classe (CP1 → Terminale)",
         navTeacher: "Espace Enseignant (Présences & Notes)",
+        navSchedule: "Emploi du Temps & Cahier de Texte",
         navAnnouncements: "Annonces & Horaires Cours → Parents",
         secParent: "Espace Famille",
         navParent: "Suivi Élève, Alertes Cours & Annonces",
@@ -83,13 +84,14 @@
         subEcole: "Tableau École",
         subClasses: "Élèves par Classe",
         subTeacher: "Enseignants",
+        subSchedule: "Emploi & Cahier",
         subAnn: "Annonces & Horaires Cours",
         subDisc: "Discussion",
         subParent: "Espace Parent",
         subOwner: "Espace Propriétaire",
-        heroTag: "Essai Gratuit 30 Jours • Jusqu'à 100 Élèves • Toutes Fonctionnalités Actives",
-        heroTitle: "Testez EduGest Pro gratuitement pendant 30 jours avant de choisir votre abonnement.",
-        heroDesc: "Chaque établissement démarre sur son espace dédié avec 30 jours d'essai gratuit jusqu'à 100 élèves, notifications automatiques de début et fin des cours (matin & après-midi) par e-mail aux parents, gestion par classe (CP1 à Terminale), reçus PDF et espace de discussion.",
+        heroTag: "Essai Gratuit 30 Jours • 100% des Fonctionnalités Débloquées",
+        heroTitle: "Testez EduGest Pro gratuitement pendant 30 jours avec toutes les fonctionnalités actives.",
+        heroDesc: "Plateforme fiable pour les écoles d'Afrique de l'Ouest : essai gratuit 30 jours à 100% des fonctions, alertes début/fin de cours, présence/absence/assiduité/notes saisies sans erreur, tranches d'écolage sécurisées, emploi du temps, cahier de texte et export CSV propre.",
         loginTitle: "Se connecter",
         loginSub: "Connectez-vous avec votre compte (e-mail et mot de passe).",
         accountType: "Type de compte",
@@ -109,13 +111,13 @@
         phoneLabel: "Numéro de téléphone / Mobile Money *",
         officialEmailLabel: "Adresse e-mail officielle *",
         passwordMinLabel: "Mot de passe *",
-        regSchoolSubmit: "Démarrer mon essai gratuit (30 jours • 100 élèves)",
+        regSchoolSubmit: "Démarrer mon essai gratuit (30 jours • 100% fonctions)",
         parentNameLabel: "Nom complet du parent *",
         parentPhoneLabel: "Numéro de téléphone *",
         parentEmailLabel: "Adresse e-mail *",
         parentMatLabel: "Matricule de l'élève (si connu)",
         regParentSubmit: "Créer mon compte Parent",
-        schoolSpaceTag: "Espace Établissement Isolé",
+        schoolSpaceTag: "Espace Établissement Isolé • 100% Fonctions Actives",
         viewByClassBtn: "Voir par classe (CP1 → Terminale)",
         plansBtn: "Abonnements",
         bellTag: "Alerte Parents en Temps Réel (Envoi E-mail Automatique)",
@@ -133,29 +135,32 @@
         kpiClasses: "Classes créées",
         kpiStudents: "Élèves / Quota",
         kpiPaid: "Écolages réglés",
-        kpiRevenue: "Recettes enregistrées",
+        kpiRevenue: "Recettes encaissées",
         addClassTitle: "Créer une classe (Niveaux Afrique de l'Ouest)",
         addClassBtn: "Ajouter classe",
         addStudentTitle: "Inscrire un nouvel élève",
         addStudentBtn: "Inscrire l'élève & Générer matricule",
         proofsTitle: "Preuves & Reçus envoyés par les parents (À vérifier)",
         proofsSub: "Vérifiez si l'argent a bien été reçu avant de valider et débloquer le reçu PDF.",
-        registryTitle: "Registre des élèves & Reçus PDF",
+        registryTitle: "Registre des élèves, Tranches d'écolage & Reçus PDF",
         thMatricule: "Matricule",
         thStudent: "Élève",
         thClass: "Classe",
-        thFee: "Écolage",
-        thActions: "Validation & Reçu PDF",
-        thPresence: "Présence",
+        thFee: "Écolage & Tranches",
+        thActions: "Validation, Fiche & Reçu PDF",
         thGrade: "Note / 20",
         statusPaid: "Réglé",
+        statusPartial: "Partiel",
         statusPending: "En attente",
-        presentLabel: "Présent(e)",
-        absentLabel: "Absent(e)",
+        presentLabel: "Présence",
+        absentLabel: "Absence",
+        assiduiteLabel: "Assiduité",
+        noteLabel: "Note",
+        unratedLabel: "Non renseignée",
         aiBtn: "Assistant IA",
         aiHeaderTitle: "Assistant IA EduGest Pro",
         aiHeaderSub: "Analyse & assistance en direct",
-        aiWelcome: "Bonjour ! Je suis l'Assistant IA d'EduGest Pro. Posez-moi n'importe quelle question sur votre école, les horaires de début/fin des cours, les paiements, les reçus PDF ou l'essai gratuit de 30 jours.",
+        aiWelcome: "Bonjour ! Je suis l'Assistant IA d'EduGest Pro. Posez-moi n'importe quelle question sur votre école, les horaires de début/fin des cours, les tranches d'écolage, les reçus PDF ou l'essai gratuit de 30 jours.",
         aiQuick1: "Bilan école",
         aiQuick2: "Écolages",
         aiQuick3: "Alertes cours",
@@ -163,19 +168,19 @@
         aiSend: "Envoyer"
       },
       en: {
-        headerBadge: "30-Day Trial • 100 Students",
+        headerBadge: "30-Day Trial • 100% Features",
         neutralSession: "Not signed in — Neutral workspace",
-        tariffsBtn: "30d Free & Pricing",
         supportBtn: "Support",
         ownerSpaceBtn: "Owner Space",
         menuTitle: "EduGest Pro Menu",
-        menuSub: "All features",
+        menuSub: "100% features unlocked",
         secAccount: "Account & Access",
         navAuth: "Sign In / Sign Up",
         secSchool: "School Management",
         navSchool: "School Dashboard & Class Alerts",
         navClasses: "Students by Class (CP1 → Terminale)",
-        navTeacher: "Teacher Portal (Attendance & Grades)",
+        navTeacher: "Teacher Portal (Attendance, Diligence & Grades)",
+        navSchedule: "Timetable & Class Notebook",
         navAnnouncements: "Announcements & Class Bell → Parents",
         secParent: "Family Portal",
         navParent: "Student Tracking, Class Alerts & News",
@@ -189,13 +194,14 @@
         subEcole: "School Dashboard",
         subClasses: "Students by Class",
         subTeacher: "Teachers",
+        subSchedule: "Timetable & Notebook",
         subAnn: "Announcements & Bell",
         subDisc: "Discussion",
         subParent: "Parent Portal",
         subOwner: "Owner Space",
-        heroTag: "30-Day Free Trial • Up to 100 Students • All Features Unlocked",
-        heroTitle: "Try EduGest Pro free for 30 days before choosing your subscription plan.",
-        heroDesc: "Every school starts in its isolated workspace with a 30-day free trial up to 100 students, automatic email notifications for morning & afternoon class start/end, class directories (CP1 to Terminale), PDF receipts, and school discussions.",
+        heroTag: "30-Day Free Trial • 100% of Features Unlocked",
+        heroTitle: "Try EduGest Pro free for 30 days with all features unlocked.",
+        heroDesc: "Reliable West African school platform: 30-day free trial with 100% features unlocked, class start/end alerts, validated attendance/diligence/grade entry, capped installment tuition, timetable, class notebook & clean CSV export.",
         loginTitle: "Sign In",
         loginSub: "Sign in with your account (email and password).",
         accountType: "Account type",
@@ -215,13 +221,13 @@
         phoneLabel: "Phone / Mobile Money Number *",
         officialEmailLabel: "Official Email Address *",
         passwordMinLabel: "Password *",
-        regSchoolSubmit: "Start my free trial (30 days • 100 students)",
+        regSchoolSubmit: "Start my free trial (30 days • 100% features)",
         parentNameLabel: "Parent Full Name *",
         parentPhoneLabel: "Phone Number *",
         parentEmailLabel: "Email Address *",
         parentMatLabel: "Student ID / Matricule (if known)",
         regParentSubmit: "Create Parent Account",
-        schoolSpaceTag: "Isolated School Workspace",
+        schoolSpaceTag: "Isolated School Workspace • 100% Features Unlocked",
         viewByClassBtn: "View by class (CP1 → Terminale)",
         plansBtn: "Subscriptions",
         bellTag: "Real-Time Parent Alerts (Automatic Email)",
@@ -239,29 +245,32 @@
         kpiClasses: "Classes created",
         kpiStudents: "Students / Quota",
         kpiPaid: "Tuition paid",
-        kpiRevenue: "Recorded revenue",
+        kpiRevenue: "Collected revenue",
         addClassTitle: "Create a Class (West Africa Levels)",
         addClassBtn: "Add Class",
         addStudentTitle: "Enroll a New Student",
         addStudentBtn: "Enroll Student & Generate ID",
         proofsTitle: "Payment Proofs Sent by Parents (To Verify)",
         proofsSub: "Confirm funds were received before approving and unlocking the PDF receipt.",
-        registryTitle: "Student Registry & PDF Receipts",
+        registryTitle: "Student Registry, Installments & PDF Receipts",
         thMatricule: "Student ID",
         thStudent: "Student",
         thClass: "Class",
-        thFee: "Tuition",
-        thActions: "Approval & PDF Receipt",
-        thPresence: "Attendance",
+        thFee: "Tuition & Balance",
+        thActions: "Approval, Summary & PDF Receipt",
         thGrade: "Grade / 20",
         statusPaid: "Paid",
+        statusPartial: "Partial",
         statusPending: "Pending",
-        presentLabel: "Present",
-        absentLabel: "Absent",
+        presentLabel: "Présence",
+        absentLabel: "Absence",
+        assiduiteLabel: "Assiduité",
+        noteLabel: "Note",
+        unratedLabel: "Not entered",
         aiBtn: "AI Assistant",
         aiHeaderTitle: "EduGest Pro AI Assistant",
         aiHeaderSub: "Live analytics & help",
-        aiWelcome: "Hello! I am the EduGest Pro AI Assistant. Ask me anything about your school stats, morning/afternoon class dismissal alerts, tuition payments, PDF receipts, or the 30-day free trial.",
+        aiWelcome: "Hello! I am the EduGest Pro AI Assistant. Ask me anything about your school stats, class alerts, installments, PDF receipts, or the 30-day free trial.",
         aiQuick1: "School summary",
         aiQuick2: "Tuition status",
         aiQuick3: "Class alerts",
@@ -298,70 +307,70 @@
       {
         id: "basique",
         name: "Basique",
-        badge: "Démarrage",
-        badgeEn: "Starter",
+        badge: "Démarrage • 100% Fonctions",
+        badgeEn: "Starter • 100% Features",
         maxStudents: 350,
-        desc: "Jusqu'à 350 élèves et classes illimitées : gestion par classe (CP1 à Terminale), notifications horaires cours, reçus PDF et espace parent.",
-        descEn: "Up to 350 students and unlimited classes: class management (CP1 to Terminale), class start/end alerts, PDF receipts, and parent portal.",
+        desc: "100% des fonctionnalités actives jusqu'à 350 élèves et classes illimitées.",
+        descEn: "100% of features active up to 350 students and unlimited classes.",
         monthlyPrice: 15000,
         annualPrice: 150000,
         features: [
-          "Jusqu'à 350 élèves & classes illimitées",
-          "Notifications début & fin des cours (Matin / Après-midi)",
-          "Reçus d'écolage PDF, annonces & discussion",
-          "Espace parent & suivi pédagogique"
+          "100% des fonctionnalités débloquées jusqu'à 350 élèves",
+          "Présence (vert), Absence (rouge), Assiduité (orange) & Note / 20",
+          "Tranches d'écolage sécurisées, emploi du temps & cahier de texte",
+          "Notifications début & fin des cours, reçus PDF & export CSV"
         ],
         featuresEn: [
-          "Up to 350 students & unlimited classes",
-          "Morning & afternoon class start/dismissal alerts",
-          "PDF tuition receipts, announcements & discussion",
-          "Parent portal & academic tracking"
+          "100% of features unlocked up to 350 students",
+          "Présence (green), Absence (red), Assiduité (orange) & Grade / 20",
+          "Capped installments, timetable & class notebook",
+          "Class start/dismissal alerts, PDF receipts & CSV export"
         ]
       },
       {
         id: "pro",
         name: "Pro",
-        badge: "Le plus choisi",
-        badgeEn: "Most Popular",
+        badge: "Le plus choisi • 100% Fonctions",
+        badgeEn: "Most Popular • 100% Features",
         popular: true,
         maxStudents: 1200,
-        desc: "Jusqu'à 1 200 élèves et classes illimitées : tout Basique + validation des paiements parents, alertes horaires par classe et reçus PDF.",
-        descEn: "Up to 1,200 students and unlimited classes: everything in Basique + parent payment proof approval, class bell alerts, and PDF receipts.",
+        desc: "100% des fonctionnalités actives jusqu'à 1 200 élèves et classes illimitées.",
+        descEn: "100% of features active up to 1,200 students and unlimited classes.",
         monthlyPrice: 30000,
         annualPrice: 300000,
         features: [
-          "Jusqu'à 1 200 élèves & classes illimitées",
-          "Alertes horaires début/fin cours & sortie des élèves",
-          "Validation des preuves de paiement & reçus PDF",
-          "Suivi des présences, notes & espace parent"
+          "100% des fonctionnalités débloquées jusqu'à 1 200 élèves",
+          "Alertes horaires début/fin cours & billets de sortie",
+          "Validation des preuves de paiement, tranches & reçus PDF",
+          "Suivi des présences, assiduité, notes & espace parent"
         ],
         featuresEn: [
-          "Up to 1,200 students & unlimited classes",
-          "Real-time class start & dismissal alerts",
-          "Parent payment proof verification & PDF receipts",
-          "Attendance, grades & parent portal"
+          "100% of features unlocked up to 1,200 students",
+          "Real-time class start/dismissal alerts & exit slips",
+          "Parent payment proof verification, installments & PDF receipts",
+          "Attendance, diligence, grades & parent portal"
         ]
       },
       {
         id: "superpro",
         name: "Super Pro",
-        badge: "Multi-cycles",
-        badgeEn: "Multi-campus",
+        badge: "Multi-cycles • Illimité",
+        badgeEn: "Multi-campus • Unlimited",
         maxStudents: Infinity,
-        desc: "Élèves, classes, enseignants et multi-cycles illimités : comptabilité scolaire complète et assistance prioritaire 7j/7.",
-        descEn: "Unlimited students, classes, teachers, and cycles: complete school accounting and 7/7 priority support.",
+        desc: "100% des fonctionnalités actives sans limite d'élèves, classes ou enseignants.",
+        descEn: "100% of features active with unlimited students, classes, and teachers.",
         monthlyPrice: 55000,
         annualPrice: 550000,
         features: [
           "Élèves, classes, enseignants & multi-cycles illimités",
           "Multi-comptes direction, enseignants & parents",
-          "Notifications horaires illimitées, reçus PDF & discussion",
+          "Tranches, emploi du temps, reçus PDF & exports illimités",
           "Assistance prioritaire WhatsApp & téléphone 7j/7"
         ],
         featuresEn: [
           "Unlimited students, classes, teachers & cycles",
           "Multi-account principal, teacher & parent access",
-          "Unlimited class bell alerts, PDF receipts & discussion",
+          "Installments, timetables, PDF receipts & unlimited exports",
           "Priority WhatsApp & phone support 7/7"
         ]
       }
@@ -388,7 +397,7 @@
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="font-bold text-base sm:text-lg tracking-tight truncate">EduGest Pro</h1>
             <span data-i18n="headerBadge" class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-medium">
-              Essai 30j • 100 élèves
+              Essai 30j • 100% Fonctions
             </span>
           </div>
           <p id="header-session-status" class="text-xs text-slate-400 truncate">
@@ -400,13 +409,9 @@
       <div class="flex items-center gap-2 shrink-0">
         <div class="inline-flex bg-slate-800 p-0.5 rounded-xl border border-slate-700 text-[11px] font-bold">
           <button type="button" id="lang-btn-fr" onclick="setAppLanguage('fr')"
-            class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white transition">
-            FR
-          </button>
+            class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white transition">FR</button>
           <button type="button" id="lang-btn-en" onclick="setAppLanguage('en')"
-            class="px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">
-            EN
-          </button>
+            class="px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">EN</button>
         </div>
 
         <button type="button" id="header-owner-btn" onclick="openOwnerWorkspace()" data-i18n="ownerSpaceBtn"
@@ -434,7 +439,7 @@
           <img src="logo.png.jpeg" alt="EduGest Pro" class="w-9 h-9 rounded-lg object-cover border border-slate-700" />
           <div>
             <div data-i18n="menuTitle" class="font-bold text-sm">Menu EduGest Pro</div>
-            <div data-i18n="menuSub" class="text-[11px] text-emerald-400">Toutes les fonctionnalités</div>
+            <div data-i18n="menuSub" class="text-[11px] text-emerald-400">100% des fonctionnalités actives</div>
           </div>
         </div>
         <button type="button" onclick="toggleDrawer()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
@@ -472,6 +477,10 @@
         </button>
         <button type="button" onclick="selectDrawerView('enseignant')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
           <span data-i18n="navTeacher">Espace Enseignant (Présences & Notes)</span>
+          <span class="text-emerald-400">→</span>
+        </button>
+        <button type="button" onclick="selectDrawerView('emploi')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
+          <span data-i18n="navSchedule">Emploi du Temps & Cahier de Texte</span>
           <span class="text-emerald-400">→</span>
         </button>
         <button type="button" onclick="selectDrawerView('annonces')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-800 flex items-center justify-between">
@@ -528,24 +537,13 @@
         Espace Propriétaire
       </button>
       <span id="school-subnav-items" class="hidden items-center gap-2">
-        <button type="button" onclick="navigateTo('ecole')" id="subnav-ecole" data-i18n="subEcole" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
-          Tableau École
-        </button>
-        <button type="button" onclick="navigateTo('classes')" id="subnav-classes" data-i18n="subClasses" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
-          Élèves par Classe
-        </button>
-        <button type="button" onclick="navigateTo('enseignant')" id="subnav-enseignant" data-i18n="subTeacher" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
-          Enseignants
-        </button>
-        <button type="button" onclick="navigateTo('annonces')" id="subnav-annonces" data-i18n="subAnn" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
-          Annonces & Horaires Cours
-        </button>
-        <button type="button" onclick="navigateTo('discussion')" id="subnav-discussion" data-i18n="subDisc" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
-          Discussion
-        </button>
-        <button type="button" onclick="navigateTo('parent')" id="subnav-parent" data-i18n="subParent" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">
-          Espace Parent
-        </button>
+        <button type="button" onclick="navigateTo('ecole')" id="subnav-ecole" data-i18n="subEcole" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">Tableau École</button>
+        <button type="button" onclick="navigateTo('classes')" id="subnav-classes" data-i18n="subClasses" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">Élèves par Classe</button>
+        <button type="button" onclick="navigateTo('enseignant')" id="subnav-enseignant" data-i18n="subTeacher" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">Enseignants</button>
+        <button type="button" onclick="navigateTo('emploi')" id="subnav-emploi" data-i18n="subSchedule" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">Emploi & Cahier</button>
+        <button type="button" onclick="navigateTo('annonces')" id="subnav-annonces" data-i18n="subAnn" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">Annonces & Horaires Cours</button>
+        <button type="button" onclick="navigateTo('discussion')" id="subnav-discussion" data-i18n="subDisc" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">Discussion</button>
+        <button type="button" onclick="navigateTo('parent')" id="subnav-parent" data-i18n="subParent" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:bg-slate-100">Espace Parent</button>
       </span>
     </div>
   </div>
@@ -567,13 +565,13 @@
           class="w-20 h-20 md:w-24 md:h-24 rounded-2xl object-cover border-2 border-emerald-400/40 shadow-xl shrink-0" />
         <div class="max-w-3xl space-y-2">
           <span data-i18n="heroTag" class="inline-block text-xs uppercase tracking-wider font-semibold text-emerald-400">
-            Essai Gratuit 30 Jours • Jusqu'à 100 Élèves • Toutes Fonctionnalités Actives
+            Essai Gratuit 30 Jours • 100% des Fonctionnalités Débloquées
           </span>
           <h2 data-i18n="heroTitle" class="text-2xl md:text-3xl font-extrabold leading-tight">
-            Testez EduGest Pro gratuitement pendant 30 jours avant de choisir votre abonnement.
+            Testez EduGest Pro gratuitement pendant 30 jours avec toutes les fonctionnalités actives.
           </h2>
           <p data-i18n="heroDesc" class="text-slate-300 text-sm">
-            Chaque établissement démarre sur son espace dédié avec 30 jours d'essai gratuit jusqu'à 100 élèves, notifications automatiques de début et fin des cours (matin & après-midi) par e-mail aux parents, gestion par classe (CP1 à Terminale), reçus PDF et espace de discussion.
+            Plateforme fiable pour les écoles d'Afrique de l'Ouest : essai gratuit 30 jours à 100% des fonctions, alertes début/fin de cours, présence/absence/assiduité/notes saisies sans erreur, tranches d'écolage sécurisées, emploi du temps, cahier de texte et export CSV propre.
           </p>
         </div>
       </div>
@@ -581,9 +579,7 @@
       <div class="grid lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <h3 data-i18n="loginTitle" class="text-lg font-bold text-slate-900">Se connecter</h3>
-          <p data-i18n="loginSub" class="text-xs text-slate-500">
-            Connectez-vous avec votre compte (e-mail et mot de passe).
-          </p>
+          <p data-i18n="loginSub" class="text-xs text-slate-500">Connectez-vous avec votre compte (e-mail et mot de passe).</p>
 
           <form onsubmit="handleLogin(event)" class="space-y-3">
             <div>
@@ -621,13 +617,9 @@
             <h3 data-i18n="registerTitle" class="text-lg font-bold text-slate-900">Créer un compte</h3>
             <div class="inline-flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
               <button type="button" id="reg-tab-ecole" onclick="switchRegisterTab('ecole')" data-i18n="tabRegSchool"
-                class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white">
-                Inscription Établissement (30j Free)
-              </button>
+                class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white">Inscription Établissement (30j Free)</button>
               <button type="button" id="reg-tab-parent" onclick="switchRegisterTab('parent')" data-i18n="tabRegParent"
-                class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">
-                Inscription Parent
-              </button>
+                class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">Inscription Parent</button>
             </div>
           </div>
 
@@ -674,7 +666,7 @@
             </div>
 
             <button type="submit" id="btn-submit-school" data-i18n="regSchoolSubmit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
-              Démarrer mon essai gratuit (30 jours • 100 élèves)
+              Démarrer mon essai gratuit (30 jours • 100% fonctions)
             </button>
           </form>
 
@@ -723,14 +715,17 @@
     <section id="view-ecole" class="hidden fade-in space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span data-i18n="schoolSpaceTag" class="text-xs font-semibold uppercase text-emerald-600">Espace Établissement Isolé</span>
+          <span data-i18n="schoolSpaceTag" class="text-xs font-semibold uppercase text-emerald-600">Espace Établissement Isolé • 100% Fonctions Actives</span>
           <h2 id="ecole-dash-title" class="text-xl font-extrabold text-slate-900">Établissement</h2>
           <p id="ecole-dash-meta" class="text-xs text-slate-500"></p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <span id="ecole-plan-badge" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-900">
-            Free : 30 jours • 100 élèves max
+            Free 30j • 100% Fonctions
           </span>
+          <button type="button" onclick="exportStudentsCsv()" class="px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold">
+            Export CSV Élèves & Écolages
+          </button>
           <button type="button" onclick="navigateTo('classes')" data-i18n="viewByClassBtn" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
             Voir par classe (CP1 → Terminale)
           </button>
@@ -753,26 +748,19 @@
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs font-bold">
-          <button type="button" onclick="triggerBell('morning_start')"
-            class="p-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-left transition shadow-sm">
+          <button type="button" onclick="triggerBell('morning_start')" class="p-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-left transition shadow-sm">
             <div data-i18n="btnMorningStart">🌅 Début cours (Matin)</div>
             <div data-i18n="subMorningStart" class="text-[11px] font-normal text-emerald-100 mt-0.5">Notifier l'entrée du matin</div>
           </button>
-
-          <button type="button" onclick="triggerBell('morning_end')"
-            class="p-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-left transition shadow-sm">
+          <button type="button" onclick="triggerBell('morning_end')" class="p-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-left transition shadow-sm">
             <div data-i18n="btnMorningEnd">☀️ Fin cours (Matin)</div>
             <div data-i18n="subMorningEnd" class="text-[11px] font-normal text-amber-950 mt-0.5">Sortie de midi / pause</div>
           </button>
-
-          <button type="button" onclick="triggerBell('afternoon_start')"
-            class="p-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-left transition shadow-sm">
+          <button type="button" onclick="triggerBell('afternoon_start')" class="p-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-left transition shadow-sm">
             <div data-i18n="btnAfternoonStart">🌤️ Début cours (Après-midi)</div>
             <div data-i18n="subAfternoonStart" class="text-[11px] font-normal text-sky-100 mt-0.5">Reprise de l'après-midi</div>
           </button>
-
-          <button type="button" onclick="triggerBell('afternoon_end')"
-            class="p-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-left transition shadow-sm">
+          <button type="button" onclick="triggerBell('afternoon_end')" class="p-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-left transition shadow-sm">
             <div data-i18n="btnAfternoonEnd">🌆 Fin cours (Après-midi)</div>
             <div data-i18n="subAfternoonEnd" class="text-[11px] font-normal text-rose-100 mt-0.5">Appel aux parents pour sortie</div>
           </button>
@@ -793,8 +781,44 @@
           <div id="kpi-paid" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-slate-200">
-          <div data-i18n="kpiRevenue" class="text-xs text-slate-500">Recettes enregistrées</div>
+          <div data-i18n="kpiRevenue" class="text-xs text-slate-500">Recettes encaissées</div>
           <div id="kpi-revenue" class="text-xl font-extrabold text-slate-900 mt-1">0 FCFA</div>
+        </div>
+      </div>
+
+      <!-- RÉGLAGE SÉCURISÉ DES TRANCHES EN POURCENTAGE -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-sm text-slate-900">Répartition des tranches d'écolage (%)</h3>
+            <p id="installment-warning-text" class="text-xs text-slate-500">
+              Chaque tranche calcule un montant arrondi en FCFA sans dépasser le reste dû.
+            </p>
+          </div>
+          <span id="installment-total-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">
+            Total : 100%
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 text-xs">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Tranche 1 (%)</label>
+            <input type="number" id="tranche-1-pct" min="0" max="100" value="40"
+              onchange="updateInstallmentPercents()"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Tranche 2 (%)</label>
+            <input type="number" id="tranche-2-pct" min="0" max="100" value="30"
+              onchange="updateInstallmentPercents()"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Tranche 3 (%)</label>
+            <input type="number" id="tranche-3-pct" min="0" max="100" value="30"
+              onchange="updateInstallmentPercents()"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+          </div>
         </div>
       </div>
 
@@ -808,7 +832,7 @@
                 class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div class="flex gap-2">
-              <input type="number" id="class-fee" required min="0" placeholder="FCFA"
+              <input type="number" id="class-fee" required min="0" placeholder="Écolage annuel (FCFA)"
                 class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
               <button type="submit" data-i18n="addClassBtn" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
                 Ajouter classe
@@ -848,8 +872,8 @@
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 data-i18n="registryTitle" class="font-bold text-sm text-slate-900">Registre des élèves & Reçus PDF</h3>
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <h3 data-i18n="registryTitle" class="font-bold text-sm text-slate-900">Registre des élèves, Tranches d'écolage & Reçus PDF</h3>
           <span id="ecole-students-count" class="text-xs text-slate-500">0</span>
         </div>
         <div class="overflow-x-auto">
@@ -859,8 +883,8 @@
                 <th data-i18n="thMatricule" class="px-5 py-3">Matricule</th>
                 <th data-i18n="thStudent" class="px-5 py-3">Élève</th>
                 <th data-i18n="thClass" class="px-5 py-3">Classe</th>
-                <th data-i18n="thFee" class="px-5 py-3">Écolage</th>
-                <th data-i18n="thActions" class="px-5 py-3 text-right">Validation & Reçu PDF</th>
+                <th data-i18n="thFee" class="px-5 py-3">Écolage & Tranches</th>
+                <th data-i18n="thActions" class="px-5 py-3 text-right">Validation, Fiche & Reçu PDF</th>
               </tr>
             </thead>
             <tbody id="ecole-students-tbody" class="divide-y divide-slate-100"></tbody>
@@ -875,7 +899,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">CP1 → Terminale</h2>
-            <p class="text-xs text-slate-500">Filtrez par classe / Filter by class</p>
+            <p class="text-xs text-slate-500">Filtrez par classe et imprimez les fiches ou reçus groupés</p>
           </div>
           <button type="button" onclick="navigateTo('ecole')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">
             ← <span data-i18n="subEcole">Tableau École</span>
@@ -883,6 +907,17 @@
         </div>
 
         <div id="class-filter-tabs" class="flex flex-wrap gap-1.5 pt-1"></div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="printClassBatch('summaries')"
+            class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+            Imprimer fiches de suivi (Classe)
+          </button>
+          <button type="button" onclick="printClassBatch('receipts')"
+            class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+            Imprimer reçus réglés (Classe)
+          </button>
+        </div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -895,9 +930,8 @@
             <thead class="bg-slate-50 text-xs uppercase text-slate-500">
               <tr>
                 <th data-i18n="thMatricule" class="px-5 py-3">Matricule</th>
-                <th data-i18n="thStudent" class="px-5 py-3">Élève</th>
+                <th data-i18n="thStudent" class="px-5 py-3">Élève & Suivi</th>
                 <th data-i18n="thClass" class="px-5 py-3">Classe</th>
-                <th data-i18n="thPresence" class="px-5 py-3">Présence</th>
                 <th data-i18n="thGrade" class="px-5 py-3">Note / 20</th>
                 <th data-i18n="thFee" class="px-5 py-3">Écolage</th>
               </tr>
@@ -913,7 +947,8 @@
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 data-i18n="navTeacher" class="text-lg font-bold text-slate-900">Espace Enseignant — Présences & Notes</h2>
+            <h2 data-i18n="navTeacher" class="text-lg font-bold text-slate-900">Espace Enseignant — Présences, Assiduité & Notes</h2>
+            <p class="text-xs text-slate-500">Saisie directe d'une note entre 0 et 20 (aucun calcul automatique non vérifié).</p>
           </div>
           <div class="flex flex-wrap gap-1.5 text-xs font-bold">
             <button type="button" onclick="triggerBell('morning_start')" data-i18n="btnMorningStart" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white">🌅 Début Matin</button>
@@ -922,7 +957,48 @@
             <button type="button" onclick="triggerBell('afternoon_end')" data-i18n="btnAfternoonEnd" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white">🌆 Fin Après-midi</button>
           </div>
         </div>
-        <div id="teacher-students-list" class="space-y-2 text-sm"></div>
+        <div id="teacher-students-list" class="space-y-3 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- VUE 3B : EMPLOI DU TEMPS & CAHIER DE TEXTE -->
+    <section id="view-emploi" class="hidden fade-in space-y-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <h2 class="text-base font-extrabold text-slate-900">Emploi du temps par classe</h2>
+          <form onsubmit="handleAddTimetableSlot(event)" class="space-y-2.5 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="tt-class" required placeholder="Classe (ex: CM1, 3ème)" class="px-3 py-2 rounded-xl border border-slate-300" />
+              <select id="tt-day" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                <option>Lundi</option><option>Mardi</option><option>Mercredi</option>
+                <option>Jeudi</option><option>Vendredi</option><option>Samedi</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="tt-time" required placeholder="Horaire (ex: 08h00 - 10h00)" class="px-3 py-2 rounded-xl border border-slate-300" />
+              <input type="text" id="tt-subject" required placeholder="Matière (ex: Mathématiques)" class="px-3 py-2 rounded-xl border border-slate-300" />
+            </div>
+            <button type="submit" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">
+              Ajouter au créneau
+            </button>
+          </form>
+          <div id="timetable-list" class="space-y-2 text-xs"></div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <h2 class="text-base font-extrabold text-slate-900">Cahier de texte & Devoirs</h2>
+          <form onsubmit="handleAddNotebookEntry(event)" class="space-y-2.5 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="nb-class" required placeholder="Classe (ex: 6ème A)" class="px-3 py-2 rounded-xl border border-slate-300" />
+              <input type="text" id="nb-subject" required placeholder="Matière (ex: Français)" class="px-3 py-2 rounded-xl border border-slate-300" />
+            </div>
+            <textarea id="nb-content" required rows="2" placeholder="Chapitre / Leçon du jour et devoirs à faire..." class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
+            <button type="submit" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
+              Enregistrer dans le cahier de texte
+            </button>
+          </form>
+          <div id="notebook-list" class="space-y-2 text-xs"></div>
+        </div>
       </div>
     </section>
 
@@ -940,7 +1016,7 @@
       </div>
 
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h2 data-i18n="navParent" class="text-lg font-bold text-slate-900">Espace Parent — Suivi Scolaire, Preuve de Paiement & Reçu PDF</h2>
+        <h2 data-i18n="navParent" class="text-lg font-bold text-slate-900">Espace Parent — Suivi Scolaire, Tranches, Preuve & Reçu PDF</h2>
         <div class="flex flex-wrap gap-2 max-w-md">
           <input type="text" id="parent-lookup-input" placeholder="ELV-001"
             class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
@@ -1017,28 +1093,24 @@
     <section id="view-abonnements" class="hidden fade-in space-y-6">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <span data-i18n="heroTag" class="text-xs font-bold uppercase tracking-wider text-emerald-600">
-          Essai Gratuit 30 Jours (100 Élèves) & Formules FCFA
+          Essai Gratuit 30 Jours • 100% des Fonctionnalités Débloquées
         </span>
         <h2 data-i18n="heroTitle" class="text-2xl md:text-3xl font-extrabold text-slate-900">
-          Essayez gratuitement pendant 30 jours, puis choisissez votre formule
+          Testez EduGest Pro gratuitement pendant 30 jours avec toutes les fonctionnalités actives.
         </h2>
 
         <div class="pt-3 inline-flex items-center bg-slate-200 p-1 rounded-xl">
           <button type="button" id="btn-cycle-mensuel" onclick="setBillingCycle('mensuel')"
-            class="px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm">
-            Mensuel / Monthly
-          </button>
+            class="px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm">Mensuel / Monthly</button>
           <button type="button" id="btn-cycle-annuel" onclick="setBillingCycle('annuel')"
-            class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600">
-            Annuel / Annual (-2 months)
-          </button>
+            class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600">Annuel / Annual (-2 months)</button>
         </div>
       </div>
 
       <div id="plans-container" class="grid md:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- VUE 6 : ESPACE PROPRIÉTAIRE (UNIQUEMENT QUAND CONNECTÉ AVEC CONFIG.OWNER_EMAIL VIA SUPABASE AUTH) -->
+    <!-- VUE 6 : ESPACE PROPRIÉTAIRE -->
     <section id="view-proprietaire" class="hidden fade-in space-y-6">
       <div class="bg-purple-950 text-white rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
@@ -1063,7 +1135,7 @@
           <div id="owner-kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-slate-200">
-          <div class="text-xs text-slate-500">Tuition Volume</div>
+          <div class="text-xs text-slate-500">Collected Volume</div>
           <div id="owner-kpi-revenue" class="text-xl font-extrabold text-emerald-700 mt-1">0 FCFA</div>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-slate-200">
@@ -1109,7 +1181,7 @@
   </main>
 
   <!-- =====================================================================
-       MODALE REÇU PDF
+       MODALE REÇU PDF & FICHE ÉLÈVE
        ===================================================================== -->
   <div id="receipt-modal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
@@ -1117,7 +1189,7 @@
         <div class="flex items-center gap-2.5">
           <img src="logo.png.jpeg" alt="EduGest Pro" class="w-9 h-9 rounded-lg object-cover" />
           <div>
-            <h3 class="font-bold text-base text-slate-900">PDF Receipt / Reçu PDF</h3>
+            <h3 id="receipt-modal-title" class="font-bold text-base text-slate-900">Document PDF / Reçu PDF</h3>
           </div>
         </div>
         <button type="button" onclick="closeReceiptModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
@@ -1187,7 +1259,7 @@
 
     <div id="ai-messages" class="p-3.5 h-64 overflow-y-auto space-y-2.5 text-xs bg-slate-50">
       <div id="ai-welcome-bubble" data-i18n="aiWelcome" class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700">
-        Bonjour ! Je suis l'Assistant IA d'EduGest Pro. Posez-moi n'importe quelle question sur votre école, les horaires de début/fin des cours, les paiements, les reçus PDF ou l'essai gratuit de 30 jours.
+        Bonjour ! Je suis l'Assistant IA d'EduGest Pro. Posez-moi n'importe quelle question sur votre école, les horaires de début/fin des cours, les tranches d'écolage, les reçus PDF ou l'essai gratuit de 30 jours.
       </div>
     </div>
 
@@ -1223,11 +1295,11 @@
   </footer>
 
   <!-- =====================================================================
-       LOGIQUE APPLICATIVE ANTI-DOUBLONS + ZAPIER AUTOMATIQUE
+       LOGIQUE APPLICATIVE SÉCURISÉE (ZÉRO CALCUL DOUTEUX, TRANCHES VERROUILLÉES)
        ===================================================================== -->
   <script>
-    const DB_KEY = "edugest_pro_platform_v11";
-    const SESSION_KEY = "edugest_pro_session_v11";
+    const DB_KEY = "edugest_pro_platform_v14";
+    const SESSION_KEY = "edugest_pro_session_v14";
 
     const defaultDb = {
       schools: [],
@@ -1239,15 +1311,62 @@
     let authUser = null;
     let isSubmittingRegistration = false;
 
+    function safeNumber(val, fallback = 0) {
+      const n = Number(val);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function normalizeGradeValue(raw) {
+      if (raw === "" || raw === null || raw === undefined) return null;
+      const n = Number(raw);
+      if (!Number.isFinite(n)) return null;
+      return Math.min(20, Math.max(0, Math.round(n * 100) / 100));
+    }
+
+    function formatGradeDisplay(raw) {
+      const g = normalizeGradeValue(raw);
+      return g !== null ? `${g} / 20` : `— / 20 (${t("unratedLabel")})`;
+    }
+
+    function normalizeStudentRecord(st) {
+      let status = st.trackingStatus;
+      if (!["presence", "absence", "assiduite"].includes(status)) {
+        status = (st.presentToday === false) ? "absence" : "presence";
+      }
+      const totalFee = Math.max(0, Math.round(safeNumber(st.fee, 0)));
+      const rawPaid = (st.amountPaid !== undefined && st.amountPaid !== null)
+        ? safeNumber(st.amountPaid, 0)
+        : (st.paid ? totalFee : 0);
+      const amountPaid = Math.min(totalFee, Math.max(0, Math.round(rawPaid)));
+      const paid = totalFee > 0 ? amountPaid >= totalFee : Boolean(st.paid);
+
+      return {
+        ...st,
+        trackingStatus: status,
+        presentToday: status !== "absence",
+        grade: normalizeGradeValue(st.grade),
+        fee: totalFee,
+        amountPaid,
+        paid,
+        exitNote: String(st.exitNote || "").trim()
+      };
+    }
+
     (function normalizeExistingRecords() {
       const seenSchoolEmails = new Set();
       db.schools = (db.schools || []).filter(s => {
         const key = (s.email || s.name || "").trim().toLowerCase();
         if (!key || seenSchoolEmails.has(key)) return false;
         seenSchoolEmails.add(key);
-        if (!s.zapierWebhookUrl) {
-          s.zapierWebhookUrl = CONFIG.DEFAULT_ZAPIER_WEBHOOK_URL;
-        }
+        if (!s.zapierWebhookUrl) s.zapierWebhookUrl = CONFIG.DEFAULT_ZAPIER_WEBHOOK_URL;
+        s.installmentConfig = {
+          t1: Math.min(100, Math.max(0, Math.round(safeNumber(s.installmentConfig?.t1, 40)))),
+          t2: Math.min(100, Math.max(0, Math.round(safeNumber(s.installmentConfig?.t2, 30)))),
+          t3: Math.min(100, Math.max(0, Math.round(safeNumber(s.installmentConfig?.t3, 30))))
+        };
+        s.students = (s.students || []).map(normalizeStudentRecord);
+        s.timetable = s.timetable || [];
+        s.notebook = s.notebook || [];
         return true;
       });
       const seenParentEmails = new Set();
@@ -1285,6 +1404,169 @@
       return (I18N[lang] && I18N[lang][key]) || I18N.fr[key] || key;
     }
 
+    function getSchoolInstallments(school) {
+      const cfg = (school && school.installmentConfig) || { t1: 40, t2: 30, t3: 30 };
+      const t1 = Math.min(100, Math.max(0, Math.round(safeNumber(cfg.t1, 40))));
+      const t2 = Math.min(100, Math.max(0, Math.round(safeNumber(cfg.t2, 30))));
+      const t3 = Math.min(100, Math.max(0, Math.round(safeNumber(cfg.t3, 30))));
+      return { t1, t2, t3, sum: t1 + t2 + t3 };
+    }
+
+    function getFeeStatusInfo(student) {
+      const total = Math.max(0, Math.round(safeNumber(student.fee, 0)));
+      const paidAmt = Math.min(total, Math.max(0, Math.round(safeNumber(student.amountPaid, student.paid ? total : 0))));
+      const balance = Math.max(0, total - paidAmt);
+      if (total > 0 && paidAmt >= total) {
+        return { label: t("statusPaid"), cls: "bg-emerald-100 text-emerald-800", total, paidAmt, balance };
+      }
+      if (paidAmt > 0 && balance > 0) {
+        return { label: t("statusPartial"), cls: "bg-sky-100 text-sky-800", total, paidAmt, balance };
+      }
+      return { label: t("statusPending"), cls: "bg-amber-100 text-amber-800", total, paidAmt, balance };
+    }
+
+    function renderStudentTrackingBlock(student, options = {}) {
+      const { editable = false, schoolId = "" } = options;
+      const status = ["presence", "absence", "assiduite"].includes(student.trackingStatus)
+        ? student.trackingStatus
+        : (student.presentToday === false ? "absence" : "presence");
+      const gradeText = formatGradeDisplay(student.grade);
+
+      const presenceClass = status === "presence"
+        ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
+        : "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100";
+      const absenceClass = status === "absence"
+        ? "bg-rose-600 text-white border-rose-600 shadow-xs"
+        : "bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100";
+      const assiduiteClass = status === "assiduite"
+        ? "bg-amber-500 text-slate-950 border-amber-500 shadow-xs"
+        : "bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100";
+
+      if (!editable) {
+        const noteExtra = student.exitNote ? ` • Billet/Motif : ${escapeHtml(student.exitNote)}` : "";
+        return `
+          <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+            <span class="px-2.5 py-0.5 rounded-full border ${presenceClass}">${t("presentLabel")}</span>
+            <span class="px-2.5 py-0.5 rounded-full border ${absenceClass}">${t("absentLabel")}</span>
+            <span class="px-2.5 py-0.5 rounded-full border ${assiduiteClass}">${t("assiduiteLabel")}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200">${t("noteLabel")} : ${escapeHtml(gradeText)}</span>
+          </div>
+          ${noteExtra ? `<div class="mt-1 text-[11px] text-slate-600">${noteExtra}</div>` : ""}
+        `;
+      }
+
+      return `
+        <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" onclick="setStudentTracking('${schoolId}', '${student.matricule}', 'presence')"
+            class="px-3 py-1 rounded-lg border font-bold transition ${presenceClass}">${t("presentLabel")}</button>
+          <button type="button" onclick="setStudentTracking('${schoolId}', '${student.matricule}', 'absence')"
+            class="px-3 py-1 rounded-lg border font-bold transition ${absenceClass}">${t("absentLabel")}</button>
+          <button type="button" onclick="setStudentTracking('${schoolId}', '${student.matricule}', 'assiduite')"
+            class="px-3 py-1 rounded-lg border font-bold transition ${assiduiteClass}">${t("assiduiteLabel")}</button>
+          <div class="inline-flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
+            <span class="font-bold text-slate-700">${t("noteLabel")} :</span>
+            <input type="number" min="0" max="20" step="0.5" value="${student.grade ?? ""}" placeholder="0 - 20"
+              onchange="saveGrade('${schoolId}', '${student.matricule}', this.value)"
+              class="w-20 px-2 py-0.5 rounded border border-slate-300 bg-white text-xs font-semibold" />
+            <span class="text-[11px] text-slate-500 font-semibold">/ 20</span>
+          </div>
+          <input type="text" value="${escapeHtml(student.exitNote || "")}" placeholder="Motif / Billet de sortie..."
+            onchange="saveExitNote('${schoolId}', '${student.matricule}', this.value)"
+            class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs flex-1 min-w-40" />
+        </div>
+      `;
+    }
+
+    function setStudentTracking(schoolId, matricule, nextStatus) {
+      const school = db.schools.find(s => s.id === schoolId);
+      if (!school) return;
+      const st = (school.students || []).find(s => s.matricule === matricule);
+      if (!st) return;
+      st.trackingStatus = nextStatus;
+      st.presentToday = nextStatus !== "absence";
+      persistDb();
+    }
+
+    function saveExitNote(schoolId, matricule, val) {
+      const school = db.schools.find(s => s.id === schoolId);
+      if (!school) return;
+      const st = (school.students || []).find(s => s.matricule === matricule);
+      if (!st) return;
+      st.exitNote = String(val || "").trim();
+      persistDb();
+    }
+
+    function updateInstallmentPercents() {
+      const school = getCurrentSchool();
+      const t1 = Math.min(100, Math.max(0, Math.round(safeNumber(document.getElementById("tranche-1-pct")?.value, 40))));
+      const t2 = Math.min(100, Math.max(0, Math.round(safeNumber(document.getElementById("tranche-2-pct")?.value, 30))));
+      const t3 = Math.min(100, Math.max(0, Math.round(safeNumber(document.getElementById("tranche-3-pct")?.value, 30))));
+      const sum = t1 + t2 + t3;
+
+      const badge = document.getElementById("installment-total-badge");
+      const warn = document.getElementById("installment-warning-text");
+      if (badge) {
+        badge.textContent = `Total : ${sum}%`;
+        badge.className = sum === 100
+          ? "text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900"
+          : "text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900";
+      }
+      if (warn) {
+        warn.textContent = sum === 100
+          ? "Répartition valide à 100% : chaque tranche est arrondie et plafonnée au reste dû."
+          : `Attention : le total est de ${sum}% (recommandé : 100%). Le versement reste plafonné au solde dû.`;
+      }
+
+      if (school) {
+        school.installmentConfig = { t1, t2, t3 };
+        persistDb();
+      }
+    }
+
+    function payTrancheByPercent(matricule, trancheIndex) {
+      const school = getCurrentSchool();
+      if (!school) return;
+      const st = (school.students || []).find(s => s.matricule === matricule);
+      if (!st) return;
+
+      const info = getFeeStatusInfo(st);
+      if (info.balance <= 0) {
+        showNotice("L'écolage de cet élève est déjà intégralement réglé.");
+        return;
+      }
+
+      const pcts = getSchoolInstallments(school);
+      const chosenPct = trancheIndex === 1 ? pcts.t1 : trancheIndex === 2 ? pcts.t2 : pcts.t3;
+      const rawTranche = Math.round((info.total * chosenPct) / 100);
+      const added = Math.min(info.balance, Math.max(0, rawTranche));
+      if (added <= 0) {
+        showNotice("Le montant calculé pour cette tranche est de 0 FCFA.");
+        return;
+      }
+
+      st.amountPaid = Math.min(info.total, info.paidAmt + added);
+      st.paid = info.total > 0 ? st.amountPaid >= info.total : true;
+      st.receiptRef = st.receiptRef || `REC-${Date.now().toString().slice(-6)}`;
+      st.paidAt = new Date().toLocaleDateString(session.lang === "en" ? "en-US" : "fr-FR");
+      persistDb();
+      openReceiptModal(school, st);
+    }
+
+    function payFullBalance(matricule) {
+      const school = getCurrentSchool();
+      if (!school) return;
+      const st = (school.students || []).find(s => s.matricule === matricule);
+      if (!st) return;
+      const info = getFeeStatusInfo(st);
+      if (info.balance <= 0) return;
+      st.amountPaid = info.total;
+      st.paid = true;
+      st.receiptRef = st.receiptRef || `REC-${Date.now().toString().slice(-6)}`;
+      st.paidAt = new Date().toLocaleDateString(session.lang === "en" ? "en-US" : "fr-FR");
+      persistDb();
+      openReceiptModal(school, st);
+    }
+
     function setAppLanguage(lang) {
       session.lang = (lang === "en") ? "en" : "fr";
       document.documentElement.lang = session.lang;
@@ -1297,15 +1579,11 @@
       const lang = session.lang || "fr";
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
-        if (I18N[lang] && I18N[lang][key]) {
-          el.textContent = I18N[lang][key];
-        }
+        if (I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
       });
       document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
         const key = el.getAttribute("data-i18n-placeholder");
-        if (I18N[lang] && I18N[lang][key]) {
-          el.placeholder = I18N[lang][key];
-        }
+        if (I18N[lang] && I18N[lang][key]) el.placeholder = I18N[lang][key];
       });
 
       const activeBtnClass = "px-2.5 py-1 rounded-lg bg-emerald-600 text-white transition";
@@ -1330,6 +1608,11 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function csvCell(val) {
+      const s = String(val ?? "").replace(/[\r\n]+/g, " ").trim();
+      return `"${s.replace(/"/g, '""')}"`;
     }
 
     function logActivity(text) {
@@ -1433,9 +1716,7 @@
         sbClient.auth.onAuthStateChange((_event, newSession) => {
           syncAuthSession(newSession ? newSession.user : null);
         });
-      } catch (_err) {
-        // Ignore network errors when offline
-      }
+      } catch (_err) {}
     }
 
     function getTrialInfo(school) {
@@ -1446,21 +1727,19 @@
       const maxStudents = isPaidPlan
         ? (school.plan === "Basique" ? 350 : school.plan === "Pro" ? 1200 : Infinity)
         : CONFIG.FREE_TRIAL.maxStudents;
-      const trialExpired = !isPaidPlan && daysLeft <= 0;
       const isEn = session.lang === "en";
 
       return {
         isPaidPlan,
         daysLeft,
         maxStudents,
-        trialExpired,
+        trialExpired: false,
+        fullFeaturesUnlocked: true,
         badgeText: isPaidPlan
-          ? `Plan: ${school.plan}`
-          : trialExpired
-            ? (isEn ? "Free Trial Expired (30d)" : "Essai Free expiré (30j)")
-            : (isEn
-                ? `Free: ${daysLeft}d left • ${(school.students || []).length}/${CONFIG.FREE_TRIAL.maxStudents} students`
-                : `Free : ${daysLeft}j restants • ${(school.students || []).length}/${CONFIG.FREE_TRIAL.maxStudents} élèves`)
+          ? `Plan: ${school.plan} • 100%`
+          : (isEn
+              ? `Free Trial (${daysLeft}d left) • 100% Features • ${(school.students || []).length}/${CONFIG.FREE_TRIAL.maxStudents}`
+              : `Essai Free (${daysLeft}j) • 100% Fonctions • ${(school.students || []).length}/${CONFIG.FREE_TRIAL.maxStudents}`)
       };
     }
 
@@ -1471,7 +1750,6 @@
           `<option value="${c.code}">${c.name} (${c.dial})</option>`
         ).join("");
       }
-
       const levelEl = document.getElementById("class-level");
       if (levelEl) {
         levelEl.innerHTML = SCHOOL_LEVELS.map(l => `<option value="${l}">${l}</option>`).join("");
@@ -1520,14 +1798,12 @@
       const phone = document.getElementById("reg-school-phone").value.trim();
       const email = document.getElementById("reg-school-email").value.trim().toLowerCase();
 
-      const existingSchool = db.schools.find(
-        s => (s.email || "").trim().toLowerCase() === email
-      );
+      const existingSchool = db.schools.find(s => (s.email || "").trim().toLowerCase() === email);
       if (existingSchool) {
         showRegisterError(
           isEn
-            ? `An account with email "${email}" already exists (${existingSchool.name}). Please use "Sign In" on the left.`
-            : `Un compte avec l'adresse "${email}" existe déjà (${existingSchool.name}). Utilisez le formulaire « Se connecter » à gauche.`
+            ? `An account with email "${email}" already exists (${existingSchool.name}). Please use "Sign In".`
+            : `Un compte avec l'adresse "${email}" existe déjà (${existingSchool.name}). Utilisez « Se connecter ».`
         );
         return;
       }
@@ -1548,11 +1824,14 @@
           plan: "Free (30 jours)",
           trialStartAt: Date.now(),
           zapierWebhookUrl: CONFIG.DEFAULT_ZAPIER_WEBHOOK_URL,
+          installmentConfig: { t1: 40, t2: 30, t3: 30 },
           classes: [],
           students: [],
           announcements: [],
           scheduleAlerts: [],
-          discussions: []
+          discussions: [],
+          timetable: [],
+          notebook: []
         };
 
         db.schools.push(newSchool);
@@ -1570,8 +1849,8 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
         showNotice(
           isEn
-            ? `Account created for "${name}" with a 30-day free trial (up to 100 students).`
-            : `Compte créé pour "${name}" avec 30 jours d'essai gratuit (jusqu'à 100 élèves).`
+            ? `Account created for "${name}" with 30-day free trial and 100% features unlocked.`
+            : `Compte créé pour "${name}" avec 30 jours d'essai gratuit et 100% des fonctionnalités actives.`
         );
       } finally {
         isSubmittingRegistration = false;
@@ -1590,14 +1869,12 @@
       const email = document.getElementById("reg-parent-email").value.trim().toLowerCase();
       const matricule = document.getElementById("reg-parent-matricule").value.trim().toUpperCase();
 
-      const existingParent = db.parents.find(
-        p => (p.email || "").trim().toLowerCase() === email
-      );
+      const existingParent = db.parents.find(p => (p.email || "").trim().toLowerCase() === email);
       if (existingParent) {
         showRegisterError(
           isEn
-            ? `A parent account with email "${email}" already exists. Please use "Sign In" on the left.`
-            : `Un compte parent avec l'adresse "${email}" existe déjà. Utilisez « Se connecter » à gauche.`
+            ? `A parent account with email "${email}" already exists. Please use "Sign In".`
+            : `Un compte parent avec l'adresse "${email}" existe déjà. Utilisez « Se connecter ».`
         );
         return;
       }
@@ -1614,9 +1891,7 @@
         session.schoolId = null;
         session.parentEmail = email;
         session.activeView = "parent";
-        if (matricule) {
-          document.getElementById("parent-lookup-input").value = matricule;
-        }
+        if (matricule) document.getElementById("parent-lookup-input").value = matricule;
 
         document.getElementById("form-register-parent").reset();
         persistDb();
@@ -1624,7 +1899,6 @@
         navigateTo("parent");
         window.scrollTo({ top: 0, behavior: "smooth" });
         if (matricule) lookupStudentRecord();
-        showNotice(isEn ? `Parent account created for ${fullName}.` : `Compte parent créé pour ${fullName}.`);
       } finally {
         isSubmittingRegistration = false;
         if (submitBtn) submitBtn.disabled = false;
@@ -1645,21 +1919,14 @@
           errEl.classList.remove("hidden");
           return;
         }
-        const { data, error } = await sbClient.auth.signInWithPassword({
-          email: identifier,
-          password
-        });
+        const { data, error } = await sbClient.auth.signInWithPassword({ email: identifier, password });
         if (error || !data || !data.user) {
-          errEl.textContent = error
-            ? error.message
-            : (isEn ? "Supabase Auth sign-in failed." : "Échec de connexion Supabase Auth.");
+          errEl.textContent = error ? error.message : (isEn ? "Supabase Auth sign-in failed." : "Échec de connexion Supabase Auth.");
           errEl.classList.remove("hidden");
           return;
         }
         if (data.user.email.trim().toLowerCase() !== CONFIG.OWNER_EMAIL.trim().toLowerCase()) {
-          errEl.textContent = isEn
-            ? "This account does not have owner privileges."
-            : "Ce compte n'a pas les droits propriétaire.";
+          errEl.textContent = isEn ? "This account does not have owner privileges." : "Ce compte n'a pas les droits propriétaire.";
           errEl.classList.remove("hidden");
           return;
         }
@@ -1671,16 +1938,13 @@
         session.activeView = "proprietaire";
         persistSession();
         navigateTo("proprietaire");
-        showNotice(isEn ? "Signed in as Owner via Supabase Auth." : "Connecté en tant que Propriétaire via Supabase Auth.");
         return;
       }
 
       if (role === "ecole" || role === "enseignant") {
         const school = db.schools.find(s => s.email.toLowerCase() === identifier);
         if (!school) {
-          errEl.textContent = isEn
-            ? "No school found with this email. Please create an account."
-            : "Aucun établissement trouvé avec cet e-mail. Créez un compte.";
+          errEl.textContent = isEn ? "No school found with this email." : "Aucun établissement trouvé avec cet e-mail.";
           errEl.classList.remove("hidden");
           return;
         }
@@ -1691,16 +1955,13 @@
         session.activeView = role === "ecole" ? "ecole" : "enseignant";
         persistSession();
         navigateTo(session.activeView);
-        showNotice(`${isEn ? "Welcome to" : "Bienvenue sur"} ${school.name}.`);
         return;
       }
 
       if (role === "parent") {
         const parent = db.parents.find(p => p.email.toLowerCase() === identifier);
         if (!parent) {
-          errEl.textContent = isEn
-            ? "No parent account found with this email."
-            : "Aucun compte parent trouvé avec cet e-mail.";
+          errEl.textContent = isEn ? "No parent account found with this email." : "Aucun compte parent trouvé avec cet e-mail.";
           errEl.classList.remove("hidden");
           return;
         }
@@ -1709,9 +1970,7 @@
         session.schoolId = null;
         session.parentEmail = parent.email;
         session.activeView = "parent";
-        if (parent.matricule) {
-          document.getElementById("parent-lookup-input").value = parent.matricule;
-        }
+        if (parent.matricule) document.getElementById("parent-lookup-input").value = parent.matricule;
         persistSession();
         navigateTo("parent");
         if (parent.matricule) lookupStudentRecord();
@@ -1720,11 +1979,7 @@
 
     async function logoutSession() {
       if (sbClient && authUser) {
-        try {
-          await sbClient.auth.signOut();
-        } catch (_err) {
-          // Ignore network errors
-        }
+        try { await sbClient.auth.signOut(); } catch (_err) {}
       }
       authUser = null;
       session.role = null;
@@ -1737,10 +1992,7 @@
     }
 
     function getCurrentSchool() {
-      if (session.schoolId) {
-        return db.schools.find(s => s.id === session.schoolId) || null;
-      }
-      return null;
+      return session.schoolId ? (db.schools.find(s => s.id === session.schoolId) || null) : null;
     }
 
     async function sendToZapier(payload) {
@@ -1765,19 +2017,19 @@
       const map = {
         morning_start: {
           label: isEn ? "Morning Classes Started" : "Début des cours — Matin",
-          msg: isEn ? "Morning classes have started. Students are in class." : "Les cours du matin viennent de démarrer. Tous les élèves présents sont en classe."
+          msg: isEn ? "Morning classes have started." : "Les cours du matin viennent de démarrer."
         },
         morning_end: {
           label: isEn ? "Morning Classes Ended" : "Fin des cours — Matin",
-          msg: isEn ? "Morning classes have ended. Parents may come pick up their child for lunch break." : "Les cours du matin sont terminés. Les parents peuvent venir chercher leur enfant pour la pause de midi."
+          msg: isEn ? "Morning classes have ended. Midday pickup." : "Les cours du matin sont terminés. Sortie de midi."
         },
         afternoon_start: {
           label: isEn ? "Afternoon Classes Started" : "Début des cours — Après-midi",
-          msg: isEn ? "Afternoon classes have resumed." : "Reprise des cours de l’après-midi. Votre enfant est bien installé en salle."
+          msg: isEn ? "Afternoon classes have resumed." : "Reprise des cours de l'après-midi."
         },
         afternoon_end: {
           label: isEn ? "Afternoon Dismissal (End of Day)" : "Fin des cours — Après-midi (Sortie)",
-          msg: isEn ? "Classes have ended for the day. Please come pick up your child at school." : "Les cours de la journée sont terminés. Merci de venir chercher votre enfant à l’établissement."
+          msg: isEn ? "Classes have ended for the day." : "Les cours de la journée sont terminés."
         }
       };
       const item = map[type] || map.afternoon_end;
@@ -1792,7 +2044,7 @@
 
       const targetSelect = document.getElementById("bell-target-class");
       const targetClass = targetSelect ? targetSelect.value : "ALL";
-      const targetLabel = targetClass === "ALL" ? t("allClassesOpt") : `${targetClass}`;
+      const targetLabel = targetClass === "ALL" ? t("allClassesOpt") : targetClass;
       const locale = session.lang === "en" ? "en-US" : "fr-FR";
       const timeNow = new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
       const dateNow = new Date().toLocaleDateString(locale);
@@ -1814,14 +2066,13 @@
         date: `${dateNow} • ${timeNow}`
       });
 
-      const parentEmails = db.parents.map(p => p.email).filter(Boolean).join(",");
       await sendToZapier({
         event: "schedule_alert",
         schoolName: school.name,
         moment: momentLabel,
         target: targetLabel,
         message: defaultMsg,
-        parentEmail: parentEmails || CONFIG.SUPPORT_EMAIL,
+        parentEmail: db.parents.map(p => p.email).filter(Boolean).join(",") || CONFIG.SUPPORT_EMAIL,
         date: dateNow,
         time: timeNow
       });
@@ -1838,8 +2089,7 @@
       school.classes = school.classes || [];
       const level = document.getElementById("class-level").value;
       const label = document.getElementById("class-label").value.trim();
-      const fee = Number(document.getElementById("class-fee").value || 0);
-
+      const fee = Math.max(0, Math.round(safeNumber(document.getElementById("class-fee").value, 0)));
       school.classes.push({ id: `CLS-${Date.now()}`, level, label, fee });
       logActivity(`${school.name} : + ${label} (${level})`);
       document.getElementById("class-label").value = "";
@@ -1857,8 +2107,8 @@
 
       if (school.students.length >= info.maxStudents) {
         limitMsg.textContent = session.lang === "en"
-          ? `Student limit reached (${info.maxStudents} max). Please upgrade your plan.`
-          : `Limite atteinte (${info.maxStudents} élèves max). Passez sur un abonnement.`;
+          ? `Student limit reached (${info.maxStudents} max).`
+          : `Limite atteinte (${info.maxStudents} élèves max).`;
         limitMsg.classList.remove("hidden");
         return;
       }
@@ -1878,20 +2128,67 @@
         classId: cls.id,
         classLevel: cls.level,
         classLabel: cls.label,
-        fee: cls.fee,
+        fee: Math.max(0, Math.round(safeNumber(cls.fee, 0))),
+        amountPaid: 0,
         parentPhone,
         paid: false,
         proofSubmitted: null,
         receiptRef: null,
         paidAt: null,
+        trackingStatus: "presence",
         presentToday: true,
-        grade: null
+        grade: null,
+        exitNote: ""
       });
 
       logActivity(`${school.name} : + ${fullName} (${matricule})`);
       document.getElementById("student-fullname").value = "";
       document.getElementById("student-parent-phone").value = "";
       persistDb();
+    }
+
+    function exportStudentsCsv() {
+      const school = getCurrentSchool();
+      if (!school) return;
+      const rows = [
+        [
+          "Matricule",
+          "Eleve",
+          "Classe",
+          "Niveau",
+          "Statut_Suivi",
+          "Note_Sur_20",
+          "Ecolage_Total_FCFA",
+          "Verse_FCFA",
+          "Reste_FCFA",
+          "Statut_Paiement"
+        ]
+      ];
+      (school.students || []).forEach(raw => {
+        const s = normalizeStudentRecord(raw);
+        const feeInfo = getFeeStatusInfo(s);
+        const noteExport = s.grade !== null ? String(s.grade) : t("unratedLabel");
+        rows.push([
+          s.matricule,
+          s.fullName,
+          s.classLabel,
+          s.classLevel || "",
+          s.trackingStatus,
+          noteExport,
+          feeInfo.total,
+          feeInfo.paidAmt,
+          feeInfo.balance,
+          feeInfo.label
+        ]);
+      });
+      const csv = rows.map(r => r.map(csvCell).join(";")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${school.name.toLowerCase().replace(/[^a-z0-9]+/g, "_")}_eleves_ecolages.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     function submitParentPaymentProof(e, matricule) {
@@ -1924,6 +2221,7 @@
       const st = (school.students || []).find(s => s.matricule === matricule);
       if (!st) return;
 
+      st.amountPaid = Math.max(0, Math.round(safeNumber(st.fee, 0)));
       st.paid = true;
       st.receiptRef = st.receiptRef || `REC-${Date.now().toString().slice(-6)}`;
       st.paidAt = new Date().toLocaleDateString(session.lang === "en" ? "en-US" : "fr-FR");
@@ -1938,7 +2236,6 @@
       const st = (school.students || []).find(s => s.matricule === matricule);
       if (!st) return;
       st.proofSubmitted = null;
-      st.paid = false;
       persistDb();
     }
 
@@ -1947,32 +2244,41 @@
       if (!school) return;
       const st = school.students.find(s => s.matricule === matricule);
       if (!st) return;
-      st.paid = !st.paid;
-      if (st.paid) {
+      const total = Math.max(0, Math.round(safeNumber(st.fee, 0)));
+      if (!st.paid) {
+        st.amountPaid = total;
+        st.paid = true;
         st.receiptRef = st.receiptRef || `REC-${Date.now().toString().slice(-6)}`;
         st.paidAt = new Date().toLocaleDateString(session.lang === "en" ? "en-US" : "fr-FR");
         if (st.proofSubmitted) st.proofSubmitted.status = "approved";
         persistDb();
         openReceiptModal(school, st);
       } else {
+        st.amountPaid = 0;
+        st.paid = false;
         persistDb();
       }
     }
 
     function openReceiptModal(school, student) {
-      const ref = student.receiptRef || `REC-${student.matricule}`;
-      const paidDate = student.paidAt || new Date().toLocaleDateString();
+      const st = normalizeStudentRecord(student);
+      const ref = st.receiptRef || `REC-${st.matricule}`;
+      const paidDate = st.paidAt || new Date().toLocaleDateString();
       const isEn = session.lang === "en";
+      const feeInfo = getFeeStatusInfo(st);
+
+      document.getElementById("receipt-modal-title").textContent = isEn ? "PDF Receipt" : "Reçu PDF";
       const html = `
         <div class="font-extrabold text-sm text-slate-900">${escapeHtml(school.name)}</div>
         <div class="text-[11px] text-slate-500">${escapeHtml(school.city)}, ${escapeHtml(school.countryName)} • ${escapeHtml(school.phone)}</div>
         <hr class="my-2 border-slate-200" />
         <div><strong>${isEn ? "Receipt Ref:" : "Référence reçu :"}</strong> ${escapeHtml(ref)}</div>
         <div><strong>${isEn ? "Date:" : "Date :"}</strong> ${escapeHtml(paidDate)}</div>
-        <div><strong>${isEn ? "Student:" : "Élève :"}</strong> ${escapeHtml(student.fullName)} (${escapeHtml(student.matricule)})</div>
-        <div><strong>${isEn ? "Class:" : "Classe :"}</strong> ${escapeHtml(student.classLabel)} (${escapeHtml(student.classLevel || "")})</div>
-        <div><strong>${isEn ? "Amount Paid:" : "Montant réglé :"}</strong> <span class="text-emerald-700 font-bold">${Number(student.fee || 0).toLocaleString("fr-FR")} FCFA</span></div>
-        <div><strong>${isEn ? "Status:" : "Statut :"}</strong> ${isEn ? "Paid / Verified by School" : "Payé / Validé par l'établissement"}</div>
+        <div><strong>${isEn ? "Student:" : "Élève :"}</strong> ${escapeHtml(st.fullName)} (${escapeHtml(st.matricule)})</div>
+        <div><strong>${isEn ? "Class:" : "Classe :"}</strong> ${escapeHtml(st.classLabel)} (${escapeHtml(st.classLevel || "")})</div>
+        <div><strong>${isEn ? "Total Tuition:" : "Écolage total :"}</strong> ${feeInfo.total.toLocaleString("fr-FR")} FCFA</div>
+        <div><strong>${isEn ? "Amount Paid:" : "Montant versé :"}</strong> <span class="text-emerald-700 font-bold">${feeInfo.paidAmt.toLocaleString("fr-FR")} FCFA</span></div>
+        <div><strong>${isEn ? "Remaining Balance:" : "Reste à payer :"}</strong> ${feeInfo.balance.toLocaleString("fr-FR")} FCFA</div>
       `;
       document.getElementById("receipt-preview-content").innerHTML = html;
       document.getElementById("print-receipt-area").innerHTML = `
@@ -1983,6 +2289,89 @@
         </div>
       `;
       document.getElementById("receipt-modal").classList.remove("hidden");
+    }
+
+    function openStudentSummaryModal(matricule) {
+      const school = getCurrentSchool();
+      if (!school) return;
+      const raw = (school.students || []).find(s => s.matricule === matricule);
+      if (!raw) return;
+      const st = normalizeStudentRecord(raw);
+      const isEn = session.lang === "en";
+      const feeInfo = getFeeStatusInfo(st);
+
+      document.getElementById("receipt-modal-title").textContent = isEn ? "Student Record (PDF)" : "Fiche de Suivi Élève (PDF)";
+      const html = `
+        <div class="font-extrabold text-sm text-slate-900">${escapeHtml(school.name)}</div>
+        <div class="text-[11px] text-slate-500">${escapeHtml(school.city)}, ${escapeHtml(school.countryName)}</div>
+        <hr class="my-2 border-slate-200" />
+        <div><strong>${isEn ? "Student:" : "Élève :"}</strong> ${escapeHtml(st.fullName)} (${escapeHtml(st.matricule)})</div>
+        <div><strong>${isEn ? "Class:" : "Classe :"}</strong> ${escapeHtml(st.classLabel)} (${escapeHtml(st.classLevel || "")})</div>
+        <div><strong>${isEn ? "Tracking Status:" : "État de suivi :"}</strong> ${escapeHtml(st.trackingStatus)}</div>
+        <div><strong>${isEn ? "Recorded Grade:" : "Note saisie :"}</strong> <span class="font-bold text-slate-900">${escapeHtml(formatGradeDisplay(st.grade))}</span></div>
+        <div><strong>${isEn ? "Tuition:" : "Écolage :"}</strong> ${feeInfo.paidAmt.toLocaleString("fr-FR")} / ${feeInfo.total.toLocaleString("fr-FR")} FCFA (${escapeHtml(feeInfo.label)})</div>
+        ${st.exitNote ? `<div><strong>${isEn ? "Note / Exit slip:" : "Motif / Billet :"}</strong> ${escapeHtml(st.exitNote)}</div>` : ""}
+      `;
+      document.getElementById("receipt-preview-content").innerHTML = html;
+      document.getElementById("print-receipt-area").innerHTML = `
+        <div style="max-width:640px;margin:0 auto;border:1px solid #cbd5e1;padding:24px;border-radius:12px;font-family:Inter,sans-serif;">
+          <h1 style="font-size:20px;margin:0 0 4px;">${isEn ? "STUDENT RECORD" : "FICHE DE SUIVI ÉLÈVE"} — EDUGEST PRO</h1>
+          <p style="font-size:12px;color:#475569;margin:0 0 16px;">Support : ${CONFIG.SUPPORT_WHATSAPP_DISPLAY} • ${CONFIG.SUPPORT_EMAIL}</p>
+          ${html}
+        </div>
+      `;
+      document.getElementById("receipt-modal").classList.remove("hidden");
+    }
+
+    function printClassBatch(mode) {
+      const school = getCurrentSchool();
+      const printArea = document.getElementById("print-receipt-area");
+      if (!school || !printArea) return;
+
+      const selectedClass = session.selectedClassFilter || "ALL";
+      let list = (school.students || [])
+        .map(normalizeStudentRecord)
+        .filter(s => selectedClass === "ALL" ? true : s.classLabel === selectedClass);
+
+      if (mode === "receipts") {
+        list = list.filter(s => getFeeStatusInfo(s).paidAmt > 0);
+      }
+
+      if (list.length === 0) {
+        showNotice("Aucun élève correspondant à imprimer pour cette sélection.");
+        return;
+      }
+
+      const pagesHtml = list.map((st, idx) => {
+        const pageBreak = idx < list.length - 1 ? "page-break-after: always;" : "";
+        const feeInfo = getFeeStatusInfo(st);
+
+        if (mode === "receipts") {
+          return `
+            <div style="max-width:680px;margin:0 auto 24px;border:1px solid #cbd5e1;padding:20px;border-radius:12px;font-family:Inter,sans-serif;${pageBreak}">
+              <h2 style="margin:0 0 4px;font-size:18px;">REÇU D'ÉCOLAGE — ${escapeHtml(school.name)}</h2>
+              <p style="margin:0 0 12px;font-size:12px;color:#475569;">Réf : ${escapeHtml(st.receiptRef || `REC-${st.matricule}`)} • Classe : ${escapeHtml(st.classLabel)}</p>
+              <p style="margin:4px 0;font-size:13px;"><strong>Élève :</strong> ${escapeHtml(st.fullName)} (${escapeHtml(st.matricule)})</p>
+              <p style="margin:4px 0;font-size:13px;"><strong>Écolage total :</strong> ${feeInfo.total.toLocaleString("fr-FR")} FCFA</p>
+              <p style="margin:4px 0;font-size:13px;"><strong>Montant versé :</strong> ${feeInfo.paidAmt.toLocaleString("fr-FR")} FCFA</p>
+              <p style="margin:4px 0;font-size:13px;"><strong>Reste à payer :</strong> ${feeInfo.balance.toLocaleString("fr-FR")} FCFA</p>
+            </div>
+          `;
+        }
+
+        return `
+          <div style="max-width:680px;margin:0 auto 24px;border:1px solid #cbd5e1;padding:20px;border-radius:12px;font-family:Inter,sans-serif;${pageBreak}">
+            <h2 style="margin:0 0 4px;font-size:18px;">FICHE DE SUIVI — ${escapeHtml(school.name)}</h2>
+            <p style="margin:0 0 12px;font-size:12px;color:#475569;">Classe : ${escapeHtml(st.classLabel)} (${escapeHtml(st.classLevel || "")})</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>Élève :</strong> ${escapeHtml(st.fullName)} (${escapeHtml(st.matricule)})</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>Suivi :</strong> ${escapeHtml(st.trackingStatus)}</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>Note saisie :</strong> ${escapeHtml(formatGradeDisplay(st.grade))}</p>
+          </div>
+        `;
+      }).join("");
+
+      printArea.innerHTML = pagesHtml;
+      window.print();
     }
 
     function openReceiptByMatricule(matricule) {
@@ -2003,6 +2392,42 @@
       window.print();
     }
 
+    function handleAddTimetableSlot(e) {
+      e.preventDefault();
+      const school = getCurrentSchool();
+      if (!school) return;
+      school.timetable = school.timetable || [];
+      school.timetable.unshift({
+        id: `TT-${Date.now()}`,
+        className: document.getElementById("tt-class").value.trim(),
+        day: document.getElementById("tt-day").value,
+        time: document.getElementById("tt-time").value.trim(),
+        subject: document.getElementById("tt-subject").value.trim()
+      });
+      document.getElementById("tt-class").value = "";
+      document.getElementById("tt-time").value = "";
+      document.getElementById("tt-subject").value = "";
+      persistDb();
+    }
+
+    function handleAddNotebookEntry(e) {
+      e.preventDefault();
+      const school = getCurrentSchool();
+      if (!school) return;
+      school.notebook = school.notebook || [];
+      school.notebook.unshift({
+        id: `NB-${Date.now()}`,
+        className: document.getElementById("nb-class").value.trim(),
+        subject: document.getElementById("nb-subject").value.trim(),
+        content: document.getElementById("nb-content").value.trim(),
+        date: new Date().toLocaleDateString(session.lang === "en" ? "en-US" : "fr-FR")
+      });
+      document.getElementById("nb-class").value = "";
+      document.getElementById("nb-subject").value = "";
+      document.getElementById("nb-content").value = "";
+      persistDb();
+    }
+
     function setClassFilter(filterValue) {
       session.selectedClassFilter = filterValue;
       persistSession();
@@ -2017,7 +2442,7 @@
       const countEl = document.getElementById("selected-class-count");
 
       const classes = (school && school.classes) ? school.classes : [];
-      const students = (school && school.students) ? school.students : [];
+      const students = (school && school.students) ? school.students.map(normalizeStudentRecord) : [];
 
       const filterButtons = [
         `<button type="button" onclick="setClassFilter('ALL')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${session.selectedClassFilter === "ALL" ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}">${t("allClassesOpt")} (${students.length})</button>`
@@ -2037,30 +2462,31 @@
         ? students
         : students.filter(s => s.classLabel === session.selectedClassFilter);
 
-      heading.textContent = session.selectedClassFilter === "ALL"
-        ? t("allClassesOpt")
-        : `${session.selectedClassFilter}`;
+      heading.textContent = session.selectedClassFilter === "ALL" ? t("allClassesOpt") : session.selectedClassFilter;
       countEl.textContent = `${filtered.length}`;
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-sm text-slate-400">—</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">—</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map(s => `
-        <tr>
-          <td class="px-5 py-3 font-mono text-xs font-bold text-slate-800">${escapeHtml(s.matricule)}</td>
-          <td class="px-5 py-3 font-semibold">${escapeHtml(s.fullName)}</td>
-          <td class="px-5 py-3">${escapeHtml(s.classLabel)} <span class="text-xs text-slate-400">(${escapeHtml(s.classLevel || "")})</span></td>
-          <td class="px-5 py-3 text-xs">${s.presentToday ? t("presentLabel") : t("absentLabel")}</td>
-          <td class="px-5 py-3 text-xs">${s.grade !== null && s.grade !== undefined ? `${s.grade}/20` : "—"}</td>
-          <td class="px-5 py-3">
-            <span class="text-xs px-2.5 py-0.5 rounded-full ${s.paid ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-              ${s.paid ? t("statusPaid") : t("statusPending")}
-            </span>
-          </td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = filtered.map(s => {
+        const feeInfo = getFeeStatusInfo(s);
+        return `
+          <tr>
+            <td class="px-5 py-3 font-mono text-xs font-bold text-slate-800 align-top">${escapeHtml(s.matricule)}</td>
+            <td class="px-5 py-3 align-top">
+              <div class="font-bold text-slate-900">${escapeHtml(s.fullName)}</div>
+              ${renderStudentTrackingBlock(s, { editable: false })}
+            </td>
+            <td class="px-5 py-3 align-top">${escapeHtml(s.classLabel)} <span class="text-xs text-slate-400">(${escapeHtml(s.classLevel || "")})</span></td>
+            <td class="px-5 py-3 text-xs font-bold align-top">${escapeHtml(formatGradeDisplay(s.grade))}</td>
+            <td class="px-5 py-3 align-top">
+              <span class="text-xs px-2.5 py-0.5 rounded-full ${feeInfo.cls}">${feeInfo.label}</span>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
     async function handleAddAnnouncement(e) {
@@ -2100,9 +2526,7 @@
 
       const roleLabel = session.role === "enseignant"
         ? (session.lang === "en" ? "Teacher" : "Enseignant")
-        : session.role === "parent"
-          ? "Parent"
-          : (session.lang === "en" ? "Principal" : "Direction");
+        : session.role === "parent" ? "Parent" : (session.lang === "en" ? "Principal" : "Direction");
 
       school.discussions.push({
         id: `MSG-${Date.now()}`,
@@ -2142,21 +2566,12 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    function togglePresence(schoolId, matricule) {
-      const school = db.schools.find(s => s.id === schoolId);
-      if (!school) return;
-      const st = school.students.find(s => s.matricule === matricule);
-      if (!st) return;
-      st.presentToday = !st.presentToday;
-      persistDb();
-    }
-
     function saveGrade(schoolId, matricule, val) {
       const school = db.schools.find(s => s.id === schoolId);
       if (!school) return;
       const st = school.students.find(s => s.matricule === matricule);
       if (!st) return;
-      st.grade = val === "" ? null : Number(val);
+      st.grade = normalizeGradeValue(val);
       persistDb();
     }
 
@@ -2171,7 +2586,7 @@
         const st = (sch.students || []).find(s => s.matricule.toUpperCase() === code);
         if (st) {
           foundSchool = sch;
-          foundStudent = st;
+          foundStudent = normalizeStudentRecord(st);
           break;
         }
       }
@@ -2182,23 +2597,25 @@
       }
 
       const proofPending = foundStudent.proofSubmitted && foundStudent.proofSubmitted.status === "pending_review" && !foundStudent.paid;
+      const feeInfo = getFeeStatusInfo(foundStudent);
 
       out.innerHTML = `
         <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2.5 text-xs text-slate-800">
           <div class="font-bold text-sm text-slate-900">${escapeHtml(foundStudent.fullName)} (${escapeHtml(foundStudent.matricule)})</div>
+          ${renderStudentTrackingBlock(foundStudent, { editable: false })}
           <div>${isEn ? "School:" : "Établissement :"} <strong>${escapeHtml(foundSchool.name)}</strong> (${escapeHtml(foundSchool.city)})</div>
           <div>${isEn ? "Class:" : "Classe :"} <strong>${escapeHtml(foundStudent.classLabel)}</strong></div>
-          <div>${isEn ? "Attendance:" : "Présence :"} <strong>${foundStudent.presentToday ? t("presentLabel") : t("absentLabel")}</strong></div>
-          <div>${isEn ? "Grade:" : "Note :"} <strong>${foundStudent.grade !== null && foundStudent.grade !== undefined ? `${foundStudent.grade} / 20` : "—"}</strong></div>
-          <div>${isEn ? "Tuition:" : "Écolage :"} <strong>${Number(foundStudent.fee || 0).toLocaleString("fr-FR")} FCFA</strong> — <strong>${foundStudent.paid ? t("statusPaid") : t("statusPending")}</strong></div>
+          <div>${isEn ? "Tuition:" : "Écolage :"} <strong>${feeInfo.total.toLocaleString("fr-FR")} FCFA</strong> • ${isEn ? "Paid:" : "Versé :"} <strong>${feeInfo.paidAmt.toLocaleString("fr-FR")} FCFA</strong> • ${isEn ? "Balance:" : "Reste :"} <strong>${feeInfo.balance.toLocaleString("fr-FR")} FCFA</strong> — <strong>${feeInfo.label}</strong></div>
 
-          ${foundStudent.paid ? `
+          ${feeInfo.paidAmt > 0 ? `
             <div class="pt-2">
               <button type="button" onclick="openReceiptByMatricule('${foundStudent.matricule}')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold">
                 ${isEn ? "View / Download PDF Receipt" : "Voir / Télécharger le Reçu PDF"}
               </button>
             </div>
-          ` : proofPending ? `
+          ` : null}
+
+          ${!foundStudent.paid && (proofPending ? `
             <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950">
               ${isEn ? "Payment proof submitted (Ref:" : "Preuve envoyée (Réf :"} <strong>${escapeHtml(foundStudent.proofSubmitted.reference)}</strong>).
             </div>
@@ -2208,14 +2625,14 @@
               <div class="grid sm:grid-cols-2 gap-2">
                 <input type="text" id="proof-ref-${foundStudent.matricule}" required placeholder="Transaction Ref"
                   class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
-                <input type="text" id="proof-note-${foundStudent.matricule}" placeholder="Note"
+                <input type="text" id="proof-note-${foundStudent.matricule}" placeholder="Tranche / Note"
                   class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
               </div>
               <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
                 ${isEn ? "Submit Proof" : "Soumettre la preuve"}
               </button>
             </form>
-          `}
+          `)}
         </div>
       `;
     }
@@ -2234,14 +2651,11 @@
     }
 
     function navigateTo(viewName) {
-      if (viewName === "proprietaire" && !isOwnerAuthenticated()) {
-        viewName = "auth";
-      }
-
+      if (viewName === "proprietaire" && !isOwnerAuthenticated()) viewName = "auth";
       session.activeView = viewName;
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
 
-      const allViews = ["auth", "ecole", "classes", "enseignant", "parent", "annonces", "discussion", "abonnements", "proprietaire"];
+      const allViews = ["auth", "ecole", "classes", "enseignant", "emploi", "parent", "annonces", "discussion", "abonnements", "proprietaire"];
       allViews.forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.add("hidden");
@@ -2266,13 +2680,8 @@
       if (viewName === "discussion") renderDiscussions();
     }
 
-    function openSupportModal() {
-      document.getElementById("support-modal").classList.remove("hidden");
-    }
-
-    function closeSupportModal() {
-      document.getElementById("support-modal").classList.add("hidden");
-    }
+    function openSupportModal() { document.getElementById("support-modal").classList.remove("hidden"); }
+    function closeSupportModal() { document.getElementById("support-modal").classList.add("hidden"); }
 
     function setBillingCycle(cycle) {
       billingCycle = cycle;
@@ -2360,16 +2769,15 @@
       if (q.includes("bilan") || q.includes("résumé") || q.includes("summary") || q.includes("stat") || q.includes("combien") || q.includes("how many")) {
         if (!school) {
           return isEn
-            ? "No school is signed in yet. Create a school account (30-day free trial) to view live statistics."
-            : "Aucun établissement n'est encore connecté. Créez un compte établissement (essai gratuit 30 jours) pour voir les statistiques en direct.";
+            ? "No school is signed in yet. Create a school account (30-day free trial with 100% features) to view live statistics."
+            : "Aucun établissement n'est encore connecté. Créez un compte établissement (essai gratuit 30 jours avec 100% des fonctionnalités) pour voir les statistiques en direct.";
         }
-        const students = school.students || [];
+        const students = (school.students || []).map(normalizeStudentRecord);
         const classes = school.classes || [];
-        const paid = students.filter(s => s.paid).length;
-        const revenue = students.filter(s => s.paid).reduce((a, s) => a + Number(s.fee || 0), 0);
+        const revenue = students.reduce((a, s) => a + getFeeStatusInfo(s).paidAmt, 0);
         return isEn
-          ? `Summary for <strong>${escapeHtml(school.name)}</strong>: ${classes.length} class(es), ${students.length} student(s), ${paid} paid (${revenue.toLocaleString("fr-FR")} FCFA).`
-          : `Bilan de <strong>${escapeHtml(school.name)}</strong> : ${classes.length} classe(s), ${students.length} élève(s), ${paid} réglé(s) (${revenue.toLocaleString("fr-FR")} FCFA).`;
+          ? `Summary for <strong>${escapeHtml(school.name)}</strong>: ${classes.length} class(es), ${students.length} student(s), ${revenue.toLocaleString("fr-FR")} FCFA collected.`
+          : `Bilan de <strong>${escapeHtml(school.name)}</strong> : ${classes.length} classe(s), ${students.length} élève(s), ${revenue.toLocaleString("fr-FR")} FCFA encaissés.`;
       }
 
       return isEn
@@ -2381,7 +2789,6 @@
       const input = document.getElementById("ai-input");
       const box = document.getElementById("ai-messages");
       if (!input || !box) return;
-
       const question = input.value.trim();
       if (!question) return;
 
@@ -2472,10 +2879,34 @@
 
       if (currentSchool) {
         currentSchool.classes = currentSchool.classes || [];
-        currentSchool.students = currentSchool.students || [];
+        currentSchool.students = (currentSchool.students || []).map(normalizeStudentRecord);
         currentSchool.announcements = currentSchool.announcements || [];
         currentSchool.scheduleAlerts = currentSchool.scheduleAlerts || [];
         currentSchool.discussions = currentSchool.discussions || [];
+        currentSchool.timetable = currentSchool.timetable || [];
+        currentSchool.notebook = currentSchool.notebook || [];
+
+        const pcts = getSchoolInstallments(currentSchool);
+        const t1Input = document.getElementById("tranche-1-pct");
+        const t2Input = document.getElementById("tranche-2-pct");
+        const t3Input = document.getElementById("tranche-3-pct");
+        if (t1Input && document.activeElement !== t1Input) t1Input.value = pcts.t1;
+        if (t2Input && document.activeElement !== t2Input) t2Input.value = pcts.t2;
+        if (t3Input && document.activeElement !== t3Input) t3Input.value = pcts.t3;
+
+        const badge = document.getElementById("installment-total-badge");
+        const warn = document.getElementById("installment-warning-text");
+        if (badge) {
+          badge.textContent = `Total : ${pcts.sum}%`;
+          badge.className = pcts.sum === 100
+            ? "text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900"
+            : "text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900";
+        }
+        if (warn) {
+          warn.textContent = pcts.sum === 100
+            ? "Répartition valide à 100% : chaque tranche est arrondie et plafonnée au reste dû."
+            : `Attention : le total est de ${pcts.sum}% (recommandé : 100%). Le versement reste plafonné au solde dû.`;
+        }
 
         const bellTarget = document.getElementById("bell-target-class");
         if (bellTarget) {
@@ -2489,8 +2920,8 @@
           `${currentSchool.city}, ${currentSchool.countryName} • ${currentSchool.phone} • ${currentSchool.email}`;
         document.getElementById("ecole-plan-badge").textContent = info.badgeText;
 
-        const paidStudents = currentSchool.students.filter(s => s.paid);
-        const revenue = paidStudents.reduce((acc, s) => acc + Number(s.fee || 0), 0);
+        const paidStudents = currentSchool.students.filter(s => getFeeStatusInfo(s).paidAmt > 0);
+        const revenue = currentSchool.students.reduce((acc, s) => acc + getFeeStatusInfo(s).paidAmt, 0);
 
         document.getElementById("kpi-classes").textContent = currentSchool.classes.length;
         document.getElementById("kpi-students").textContent = info.maxStudents === Infinity
@@ -2504,13 +2935,12 @@
         );
         document.getElementById("pending-proofs-badge").textContent = `${pendingProofs.length}`;
         const proofsBox = document.getElementById("school-payment-proofs-list");
-
         proofsBox.innerHTML = pendingProofs.length === 0
           ? `<p class="italic text-slate-400">—</p>`
           : pendingProofs.map(s => `
               <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
                 <div class="space-y-1">
-                  <div class="font-bold text-slate-900">${escapeHtml(s.fullName)} (${escapeHtml(s.matricule)} • ${escapeHtml(s.classLabel)}) — ${Number(s.fee || 0).toLocaleString("fr-FR")} FCFA</div>
+                  <div class="font-bold text-slate-900">${escapeHtml(s.fullName)} (${escapeHtml(s.matricule)} • ${escapeHtml(s.classLabel)}) — ${Math.max(0, Math.round(safeNumber(s.fee, 0))).toLocaleString("fr-FR")} FCFA</div>
                   <div class="text-slate-700">Ref: <strong>${escapeHtml(s.proofSubmitted.reference)}</strong> • ${escapeHtml(s.proofSubmitted.submittedAt)}</div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -2534,7 +2964,7 @@
           classesList.innerHTML = currentSchool.classes.map(c => `
             <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
               <span><strong>${escapeHtml(c.label)}</strong> (${escapeHtml(c.level)})</span>
-              <span class="text-slate-600">${Number(c.fee).toLocaleString("fr-FR")} FCFA</span>
+              <span class="text-slate-600">${Math.max(0, Math.round(safeNumber(c.fee, 0))).toLocaleString("fr-FR")} FCFA</span>
             </div>
           `).join("");
           studentClassSelect.innerHTML = currentSchool.classes.map(c => `<option value="${c.id}">${escapeHtml(c.label)} (${escapeHtml(c.level)})</option>`).join("");
@@ -2544,42 +2974,87 @@
         document.getElementById("ecole-students-count").textContent = `${currentSchool.students.length}`;
         tbody.innerHTML = currentSchool.students.length === 0
           ? `<tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">—</td></tr>`
-          : currentSchool.students.map(s => `
-              <tr>
-                <td class="px-5 py-3 font-mono text-xs">${escapeHtml(s.matricule)}</td>
-                <td class="px-5 py-3 font-semibold">${escapeHtml(s.fullName)}</td>
-                <td class="px-5 py-3">${escapeHtml(s.classLabel)}</td>
-                <td class="px-5 py-3">
-                  <span class="text-xs px-2.5 py-0.5 rounded-full ${s.paid ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-                    ${s.paid ? t("statusPaid") : t("statusPending")}
-                  </span>
-                </td>
-                <td class="px-5 py-3 text-right space-x-1.5 whitespace-nowrap">
-                  <button type="button" onclick="togglePaidStatus('${s.matricule}')" class="text-xs px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-50">
-                    ${s.paid ? (isEn ? "Set Pending" : "En attente") : (isEn ? "Mark Paid" : "Valider")}
-                  </button>
-                  ${s.paid ? `<button type="button" onclick="openReceiptByMatricule('${s.matricule}')" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold">PDF</button>` : ""}
-                </td>
-              </tr>
-            `).join("");
+          : currentSchool.students.map(s => {
+              const feeInfo = getFeeStatusInfo(s);
+              return `
+                <tr>
+                  <td class="px-5 py-3 font-mono text-xs align-top">${escapeHtml(s.matricule)}</td>
+                  <td class="px-5 py-3 align-top">
+                    <div class="font-bold text-slate-900">${escapeHtml(s.fullName)}</div>
+                    ${renderStudentTrackingBlock(s, { editable: false })}
+                  </td>
+                  <td class="px-5 py-3 align-top">${escapeHtml(s.classLabel)}</td>
+                  <td class="px-5 py-3 align-top text-xs space-y-1">
+                    <div><span class="px-2.5 py-0.5 rounded-full font-bold ${feeInfo.cls}">${feeInfo.label}</span></div>
+                    <div class="text-slate-700">${feeInfo.paidAmt.toLocaleString("fr-FR")} / ${feeInfo.total.toLocaleString("fr-FR")} FCFA</div>
+                    ${feeInfo.balance > 0 ? `<div class="text-rose-700 font-semibold">${isEn ? "Balance:" : "Reste:"} ${feeInfo.balance.toLocaleString("fr-FR")} FCFA</div>` : ""}
+                  </td>
+                  <td class="px-5 py-3 text-right space-y-1.5 align-top">
+                    <div class="flex flex-wrap justify-end gap-1.5">
+                      ${feeInfo.balance > 0 ? `
+                        <button type="button" onclick="payTrancheByPercent('${s.matricule}', 1)"
+                          class="text-xs px-2 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 font-semibold">T1 (${pcts.t1}%)</button>
+                        <button type="button" onclick="payTrancheByPercent('${s.matricule}', 2)"
+                          class="text-xs px-2 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 font-semibold">T2 (${pcts.t2}%)</button>
+                        <button type="button" onclick="payTrancheByPercent('${s.matricule}', 3)"
+                          class="text-xs px-2 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 font-semibold">T3 (${pcts.t3}%)</button>
+                        <button type="button" onclick="payFullBalance('${s.matricule}')"
+                          class="text-xs px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-50 font-semibold">
+                          ${isEn ? "Pay Balance" : "Solder"}
+                        </button>
+                      ` : `
+                        <button type="button" onclick="togglePaidStatus('${s.matricule}')"
+                          class="text-xs px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-50">
+                          ${isEn ? "Reset" : "Réinitialiser"}
+                        </button>
+                      `}
+                      <button type="button" onclick="openStudentSummaryModal('${s.matricule}')"
+                        class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-white font-semibold">
+                        ${isEn ? "Summary" : "Fiche"}
+                      </button>
+                      ${feeInfo.paidAmt > 0 ? `
+                        <button type="button" onclick="openReceiptByMatricule('${s.matricule}')"
+                          class="text-xs px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold">PDF</button>
+                      ` : ""}
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join("");
 
         const teacherBox = document.getElementById("teacher-students-list");
         teacherBox.innerHTML = currentSchool.students.length === 0
           ? `<div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-xs text-slate-500">—</div>`
           : currentSchool.students.map(s => `
-              <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div>
-                  <span class="font-bold">${escapeHtml(s.fullName)}</span> <span class="text-xs text-slate-500">(${escapeHtml(s.matricule)} • ${escapeHtml(s.classLabel)})</span>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-bold text-slate-900">${escapeHtml(s.fullName)}</div>
+                  <div class="text-xs text-slate-500 font-semibold">${escapeHtml(s.matricule)} • ${escapeHtml(s.classLabel)}</div>
                 </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="togglePresence('${currentSchool.id}', '${s.matricule}')"
-                    class="px-2.5 py-1 rounded-lg text-xs font-semibold ${s.presentToday ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
-                    ${s.presentToday ? t("presentLabel") : t("absentLabel")}
-                  </button>
-                  <input type="number" min="0" max="20" step="0.5" value="${s.grade ?? ""}" placeholder="/20"
-                    onchange="saveGrade('${currentSchool.id}', '${s.matricule}', this.value)"
-                    class="w-24 px-2 py-1 rounded-lg border border-slate-300 text-xs" />
+                ${renderStudentTrackingBlock(s, { editable: true, schoolId: currentSchool.id })}
+              </div>
+            `).join("");
+
+        const ttBox = document.getElementById("timetable-list");
+        ttBox.innerHTML = currentSchool.timetable.length === 0
+          ? `<p class="italic text-slate-400">—</p>`
+          : currentSchool.timetable.map(slot => `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div><strong>${escapeHtml(slot.className)}</strong> • ${escapeHtml(slot.day)} (${escapeHtml(slot.time)})</div>
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 font-bold">${escapeHtml(slot.subject)}</span>
+              </div>
+            `).join("");
+
+        const nbBox = document.getElementById("notebook-list");
+        nbBox.innerHTML = currentSchool.notebook.length === 0
+          ? `<p class="italic text-slate-400">—</p>`
+          : currentSchool.notebook.map(entry => `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <div class="flex items-center justify-between">
+                  <strong>${escapeHtml(entry.className)} • ${escapeHtml(entry.subject)}</strong>
+                  <span class="text-[11px] text-slate-400">${escapeHtml(entry.date)}</span>
                 </div>
+                <p class="text-slate-700">${escapeHtml(entry.content)}</p>
               </div>
             `).join("");
 
@@ -2603,7 +3078,7 @@
 
       const totalStudentsAll = db.schools.reduce((sum, s) => sum + ((s.students || []).length), 0);
       const totalRevenueAll = db.schools.reduce((sum, s) =>
-        sum + (s.students || []).filter(st => st.paid).reduce((r, st) => r + Number(st.fee || 0), 0), 0
+        sum + (s.students || []).map(normalizeStudentRecord).reduce((r, st) => r + getFeeStatusInfo(st).paidAmt, 0), 0
       );
 
       document.getElementById("owner-kpi-schools").textContent = db.schools.length;
